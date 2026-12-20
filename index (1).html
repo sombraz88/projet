@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="Organize, acompanhe e realize seus projetos pessoais e residenciais.">
+  <title>My Space | Planos e Projetos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="overview" aria-label="My Space - Visão geral">
+        <span class="brand-icon"><i data-lucide="layers-3"></i></span>
+        <span><strong>MY SPACE</strong><small>PLANOS & PROJETOS</small></span>
+      </a>
+      <div class="nav-label">ESPAÇO DE TRABALHO</div>
+      <nav class="main-nav">
+        <a href="#" class="nav-link active" data-view="overview"><i data-lucide="layout-dashboard"></i><span>Visão geral</span></a>
+        <a href="#" class="nav-link" data-view="projects"><i data-lucide="folder-kanban"></i><span>Projetos</span></a>
+        <a href="#" class="nav-link" data-view="pending"><i data-lucide="list-todo"></i><span>Pendentes</span><span class="nav-count" id="pendingNavCount">0</span></a>
+        <a href="#" class="nav-link" data-view="completed"><i data-lucide="badge-check"></i><span>Concluídos</span><span class="nav-count" id="completedCount">0</span></a>
+      </nav>
+      <div class="sidebar-bottom"><div class="sidebar-note"><span class="note-icon"><i data-lucide="sparkles"></i></span><strong>MY SPACE</strong><p>Seus planos organizados em um só lugar.</p></div><span class="sidebar-caption">MY SPACE · PLANOS & PROJETOS</span></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><span class="eyebrow">CENTRAL DE ORGANIZAÇÃO</span><h1 id="pageTitle">Visão geral</h1><p id="pageSubtitle">Seus projetos, em um só lugar.</p></div><button class="top-add-button" id="quickAdd"><i data-lucide="plus"></i><span>Novo projeto</span></button></header>
+      <section class="stats" aria-label="Resumo financeiro e de projetos">
+        <article class="stat-card stat-planned"><div class="stat-top"><span class="stat-icon"><i data-lucide="wallet"></i></span><span class="stat-tag">PLANEJADO</span></div><p>Total previsto</p><h3 id="totalProjetos">R$ 0,00</h3></article>
+        <article class="stat-card stat-realized"><div class="stat-top"><span class="stat-icon"><i data-lucide="badge-check"></i></span><span class="stat-tag">REALIZADO</span></div><p>Total efetivamente gasto</p><h3 id="concluidosProjetos">R$ 0,00</h3></article>
+        <article class="stat-card stat-progress"><div class="stat-top"><span class="stat-icon"><i data-lucide="hourglass"></i></span><span class="stat-tag">EM ABERTO</span></div><p>Valor pendente</p><h3 id="andamentoProjetos">R$ 0,00</h3></article>
+        <article class="stat-card stat-pending"><div class="stat-top"><span class="stat-icon"><i data-lucide="clipboard-list"></i></span><span class="stat-tag">AGUARDANDO</span></div><p>Projetos pendentes</p><h3 id="planejamentoProjetos">0</h3></article>
+        <article class="stat-card stat-completed"><div class="stat-top"><span class="stat-icon"><i data-lucide="check-check"></i></span><span class="stat-tag">FINALIZADOS</span></div><p>Projetos concluídos</p><h3 id="completedCountCard">0</h3></article>
+      </section>
+      <section class="utility-bar" aria-label="Ferramentas"><div class="search-wrap"><i data-lucide="search"></i><input id="globalSearch" type="search" placeholder="Pesquisar projeto, material ou serviço..."></div><div class="backup-actions"><button class="secondary-button" id="exportBackup"><i data-lucide="download"></i> Backup</button><label class="secondary-button import-label" for="importBackup"><i data-lucide="upload"></i> Restaurar</label><input id="importBackup" type="file" accept="application/json,.json" hidden></div><div id="searchResults"></div></section>
+      <section class="workspace" id="workspace"><div id="app"></div></section>
+      <footer class="page-footer"><span>MY SPACE</span><span>Planejamento claro. Realizações possíveis.</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
