@@ -268,12 +268,26 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      transition: border-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+      position: relative;
     }
 
     .card:hover {
       border-color: var(--border-strong);
       transform: translateY(-1px);
+    }
+
+    .card.dragging {
+      opacity: 0.55;
+      transform: scale(1.02);
+      border-color: var(--accent);
+      box-shadow: var(--shadow);
+      z-index: 15;
+    }
+
+    .card.drag-over {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(36, 183, 214, 0.35);
     }
 
     .card-cover {
@@ -297,6 +311,43 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+
+    .card-top-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .drag-handle {
+      cursor: grab;
+      touch-action: none; /* permite arrastar no celular sem rolar a tela */
+      user-select: none;
+      -webkit-user-select: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-3);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .drag-handle:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .badge {
@@ -362,6 +413,13 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .move-btns {
+      display: inline-flex;
+      gap: 4px;
+      margin-left: auto;
     }
 
     .btn-sm {
@@ -579,6 +637,7 @@
       <div class="controls">
         <input id="searchInput" class="input search" type="search" placeholder="Buscar projeto, obra, item..." />
         <select id="sortSelect" class="select" title="Ordenar">
+          <option value="manual">Ordem manual</option>
           <option value="recent">Mais recentes</option>
           <option value="previsto_desc">Maior previsto</option>
           <option value="realizado_desc">Maior realizado</option>
@@ -757,6 +816,7 @@
       items: [
         {
           id: "demo-1",
+          order: 0,
           title: "Reforma da cozinha e bancada",
           category: "obras",
           priority: "prioridade",
@@ -778,6 +838,7 @@
         },
         {
           id: "demo-2",
+          order: 1,
           title: "Plano do automóvel",
           category: "automoveis",
           priority: "normal",
@@ -839,8 +900,9 @@
     function migrateAndValidate(raw) {
       const base = defaultState();
       if (!raw || typeof raw !== "object" || !Array.isArray(raw.items)) return base;
-      const items = raw.items.map((it) => ({
+      const items = raw.items.map((it, idx) => ({
         id: String(it.id || uid()),
+        order: Number.isFinite(Number(it.order)) ? Number(it.order) : idx,
         title: String(it.title || "Sem título").trim(),
         category: Object.keys(CAT_LABELS).includes(it.category) ? it.category : "pessoal",
         priority: it.priority === "prioridade" ? "prioridade" : "normal",
@@ -885,7 +947,7 @@
       tab: "painel",
       cat: "todas",
       search: "",
-      sort: "recent",
+      sort: "manual",
       lastDeleted: null,
       toastTimer: null
     };
@@ -895,6 +957,57 @@
       if (markDirty) state.dirtyBackup = true;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       render();
+    }
+
+    function normalizeOrders() {
+      const sorted = [...state.items].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      sorted.forEach((it, idx) => { it.order = idx; });
+    }
+
+    function ensureManualSort() {
+      if (ui.sort !== "manual") {
+        // Congela a ordem atual exibida antes de mudar para manual
+        const currentIds = filteredItems().map((i) => i.id);
+        let pos = 0;
+        currentIds.forEach((id) => {
+          const item = state.items.find((x) => x.id === id);
+          if (item) item.order = pos++;
+        });
+        state.items.forEach((item) => {
+          if (!currentIds.includes(item.id)) item.order = pos++;
+        });
+        ui.sort = "manual";
+        document.getElementById("sortSelect").value = "manual";
+      }
+    }
+
+    function moveCardByOffset(id, delta, scopeStatus = null) {
+      ensureManualSort();
+      const visible = filteredItems().filter((i) =>
+        scopeStatus === null ? true : (scopeStatus === "concluido" ? i.status === "concluido" : i.status !== "concluido")
+      );
+      const fromIdx = visible.findIndex((i) => i.id === id);
+      const toIdx = fromIdx + delta;
+      if (fromIdx === -1 || toIdx < 0 || toIdx >= visible.length) return;
+      reorderVisibleList(visible, visible[fromIdx].id, visible[toIdx].id);
+    }
+
+    function reorderVisibleList(visible, draggedId, targetId) {
+      if (draggedId === targetId) return;
+      const fromIdx = visible.findIndex((i) => i.id === draggedId);
+      const toIdx = visible.findIndex((i) => i.id === targetId);
+      if (fromIdx === -1 || toIdx === -1) return;
+
+      const slots = visible.map((i) => i.order).sort((a, b) => a - b);
+      const reordered = [...visible];
+      const [moved] = reordered.splice(fromIdx, 1);
+      reordered.splice(toIdx, 0, moved);
+
+      reordered.forEach((item, i) => {
+        item.order = slots[i];
+      });
+      normalizeOrders();
+      persist(true);
     }
 
     function filteredItems() {
@@ -911,6 +1024,7 @@
       });
 
       list.sort((a, b) => {
+        if (ui.sort === "manual") return (a.order ?? 0) - (b.order ?? 0);
         if (ui.sort === "prio") {
           const pa = a.priority === "prioridade" ? 1 : 0;
           const pb = b.priority === "prioridade" ? 1 : 0;
@@ -964,7 +1078,7 @@
       `;
     }
 
-    function cardHTML(it) {
+    function cardHTML(it, idx, total, scopeAttr) {
       const v = calcValores(it);
       const cover = it.cover
         ? `<img class="card-cover" src="${escapeAttr(it.cover)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
@@ -973,12 +1087,17 @@
         ? `<div class="meta-dates">Mat: ${fmtBRL(v.matDone)}/${fmtBRL(v.matTotal)} · Mão obra: ${fmtBRL(v.labor)} · Legado: ${fmtBRL(v.legacy)}</div>`
         : "";
 
+      const scopeJS = scopeAttr === null ? "null" : `'${scopeAttr}'`;
+
       return `
-        <article class="card">
+        <article class="card" data-id="${escapeAttr(it.id)}" data-scope="${scopeAttr ?? "all"}">
           ${cover}
           <div class="card-body">
             <div class="card-top">
-              <span class="badge">${CAT_LABELS[it.category]}</span>
+              <div class="card-top-left">
+                <span class="drag-handle" title="Segure e arraste para reordenar" aria-label="Arrastar">⋮⋮</span>
+                <span class="badge">${CAT_LABELS[it.category]}</span>
+              </div>
               <span class="badge ${it.status === "concluido" ? "done" : (it.priority === "prioridade" ? "prio" : "")}">
                 ${it.status === "concluido" ? "Concluído" : (it.priority === "prioridade" ? "Prioridade" : "Normal")}
               </span>
@@ -999,10 +1118,77 @@
               <button class="btn btn-sm" onclick="openModal('${it.id}')">Editar</button>
               ${it.link ? `<a class="btn btn-sm btn-ghost" href="${escapeAttr(it.link)}" target="_blank" rel="noopener">Link</a>` : ""}
               <button class="btn btn-sm btn-danger" onclick="removeItem('${it.id}')">Excluir</button>
+              <span class="move-btns">
+                <button class="btn btn-sm btn-ghost" title="Subir" ${idx === 0 ? "disabled" : ""} onclick="moveCardByOffset('${it.id}', -1, ${scopeJS})">↑</button>
+                <button class="btn btn-sm btn-ghost" title="Descer" ${idx === total - 1 ? "disabled" : ""} onclick="moveCardByOffset('${it.id}', 1, ${scopeJS})">↓</button>
+              </span>
             </div>
           </div>
         </article>
       `;
+    }
+
+    // Pointer Events para arraste suave (funciona em touch no celular e mouse no PC)
+    let dragState = null;
+
+    function attachDragHandlers() {
+      document.querySelectorAll(".drag-handle").forEach((handle) => {
+        handle.addEventListener("pointerdown", (e) => {
+          const card = handle.closest(".card");
+          if (!card) return;
+          e.preventDefault();
+          ensureManualSort();
+
+          dragState = {
+            draggedId: card.dataset.id,
+            scope: card.dataset.scope,
+            sourceCard: card,
+            overCard: null
+          };
+
+          card.classList.add("dragging");
+          handle.setPointerCapture?.(e.pointerId);
+        });
+
+        handle.addEventListener("pointermove", (e) => {
+          if (!dragState) return;
+          const el = document.elementFromPoint(e.clientX, e.clientY);
+          const targetCard = el ? el.closest(".card") : null;
+
+          if (dragState.overCard && dragState.overCard !== targetCard) {
+            dragState.overCard.classList.remove("drag-over");
+            dragState.overCard = null;
+          }
+
+          if (
+            targetCard &&
+            targetCard !== dragState.sourceCard &&
+            targetCard.dataset.scope === dragState.scope
+          ) {
+            targetCard.classList.add("drag-over");
+            dragState.overCard = targetCard;
+          }
+        });
+
+        const finishDrag = () => {
+          if (!dragState) return;
+          const { draggedId, scope, sourceCard, overCard } = dragState;
+          sourceCard.classList.remove("dragging");
+          if (overCard) overCard.classList.remove("drag-over");
+          dragState = null;
+
+          if (overCard) {
+            const scopeStatus = scope === "all" ? null : scope;
+            const visible = filteredItems().filter((i) =>
+              scopeStatus === null ? true : (scopeStatus === "concluido" ? i.status === "concluido" : i.status !== "concluido")
+            );
+            reorderVisibleList(visible, draggedId, overCard.dataset.id);
+          }
+        };
+
+        handle.addEventListener("pointerup", finishDrag);
+        handle.addEventListener("pointercancel", finishDrag);
+      });
     }
 
     function render() {
@@ -1014,6 +1200,8 @@
       document.querySelectorAll("#catChips .chip").forEach((el) => {
         el.classList.toggle("active", el.dataset.cat === ui.cat);
       });
+
+      document.getElementById("sortSelect").value = ui.sort;
 
       const list = filteredItems();
       const container = document.getElementById("viewContainer");
@@ -1054,11 +1242,11 @@
           <div class="split">
             <section class="section-box">
               <div class="section-head"><h2>Pendentes (${pending.length})</h2></div>
-              <div class="cards">${pending.map(cardHTML).join("") || `<p style="color:var(--muted)">Nenhum projeto pendente.</p>`}</div>
+              <div class="cards">${pending.map((it, i) => cardHTML(it, i, pending.length, "pendente")).join("") || `<p style="color:var(--muted)">Nenhum projeto pendente.</p>`}</div>
             </section>
             <section class="section-box">
               <div class="section-head"><h2>Concluídos (${done.length})</h2></div>
-              <div class="cards">${done.map(cardHTML).join("") || `<p style="color:var(--muted)">Nenhum projeto concluído.</p>`}</div>
+              <div class="cards">${done.map((it, i) => cardHTML(it, i, done.length, "concluido")).join("") || `<p style="color:var(--muted)">Nenhum projeto concluído.</p>`}</div>
             </section>
           </div>
         `;
@@ -1067,10 +1255,12 @@
         container.innerHTML = `
           <section class="section-box">
             <div class="section-head"><h2>${title} (${list.length})</h2></div>
-            <div class="cards">${list.map(cardHTML).join("") || `<p style="color:var(--muted)">Nada encontrado.</p>`}</div>
+            <div class="cards">${list.map((it, i) => cardHTML(it, i, list.length, null)).join("") || `<p style="color:var(--muted)">Nada encontrado.</p>`}</div>
           </section>
         `;
       }
+
+      attachDragHandlers();
 
       document.getElementById("metaStatus").textContent =
         `Atualizado em ${fmtDate(state.updatedAt)} · ${state.items.length} planos`;
@@ -1210,8 +1400,11 @@
 
       const status = document.getElementById("fStatus").value;
       const category = document.getElementById("fCategory").value;
+      const minOrder = state.items.length ? Math.min(...state.items.map((x) => x.order ?? 0)) : 0;
+
       const item = {
         id: existing ? existing.id : uid(),
+        order: existing ? (existing.order ?? 0) : minOrder - 1,
         title: document.getElementById("fTitle").value.trim(),
         category,
         priority: document.getElementById("fPriority").value,
@@ -1238,6 +1431,7 @@
         state.items = state.items.map((x) => (x.id === id ? item : x));
       } else {
         state.items.unshift(item);
+        normalizeOrders();
       }
       modal.close();
       persist(true);
