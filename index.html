@@ -12,7 +12,6 @@
       --bg: #090b0f;
       --surface: #11151c;
       --surface-2: #171c26;
-      --surface-glass: rgba(17, 21, 28, 0.82);
       --line: rgba(255, 255, 255, 0.08);
       --line-hi: rgba(255, 255, 255, 0.18);
       --text: #f4f6fa;
@@ -21,8 +20,6 @@
       --gold-soft: rgba(234, 179, 8, 0.14);
       --emerald: #10b981;
       --emerald-soft: rgba(16, 185, 129, 0.14);
-      --amber: #f97316;
-      --amber-soft: rgba(249, 115, 22, 0.14);
       --sky: #38bdf8;
       --danger: #fb7185;
       --r: 18px;
@@ -49,7 +46,6 @@
 
     .app { max-width: 1160px; margin: 0 auto; }
 
-    /* Header */
     .head {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
       gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 22px;
@@ -81,7 +77,6 @@
     .btn-ok { color: var(--emerald); background: var(--emerald-soft); border-color: rgba(16,185,129,0.28); }
     .btn-danger { color: var(--danger); background: rgba(251,113,133,0.09); border-color: rgba(251,113,133,0.25); }
 
-    /* Nav Tabs */
     .tabs {
       display: flex; flex-wrap: wrap; gap: 6px; padding: 5px;
       background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
@@ -101,7 +96,6 @@
     }
     .tab.active .count { background: var(--gold-soft); color: var(--gold); }
 
-    /* KPI Bento */
     .kpis {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px;
     }
@@ -132,7 +126,6 @@
     .fill.gold { background: linear-gradient(90deg, #f59e0b, #fde047); }
     .fill.ok { background: linear-gradient(90deg, #059669, #34d399); }
 
-    /* Filters */
     .filters {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px;
     }
@@ -144,7 +137,6 @@
     input:focus, select:focus, textarea:focus { border-color: var(--gold); }
     .search { flex: 1; min-width: 210px; }
 
-    /* Split Pending / Done */
     .split-panel {
       display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start;
     }
@@ -158,7 +150,6 @@
     }
     .col-head h2 { font-size: 0.96rem; display: flex; align-items: center; gap: 8px; }
 
-    /* Grid & Cards */
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
     .split-panel .grid { grid-template-columns: 1fr; }
 
@@ -169,6 +160,7 @@
       display: flex; flex-direction: column; transition: border-color 0.18s, transform 0.18s;
     }
     .card:hover { border-color: var(--line-hi); transform: translateY(-2px); }
+    .card.is-prio { border-color: rgba(234, 179, 8, 0.35); }
 
     .cover {
       position: relative; height: 152px; width: 100%; overflow: hidden;
@@ -193,15 +185,24 @@
       padding: 4px 9px; border-radius: 999px;
     }
 
-    .prio {
-      font-size: 0.7rem; font-weight: 700; padding: 4px 8px; border-radius: 999px;
+    .prio-pill {
+      font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
       border: 1px solid var(--line); white-space: nowrap;
+      color: var(--muted); background: var(--surface-2);
     }
-    .prio.p1 { color: #fda4af; background: rgba(244,63,94,0.14); border-color: rgba(244,63,94,0.32); }
-    .prio.p2 { color: var(--gold); background: var(--gold-soft); border-color: rgba(234,179,8,0.32); }
-    .prio.p3 { color: var(--sky); background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.28); }
+    .prio-pill.on {
+      color: var(--gold); background: var(--gold-soft); border-color: rgba(234,179,8,0.38);
+    }
 
     .card h3 { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.015em; }
+
+    .dates-row {
+      display: flex; flex-wrap: wrap; gap: 8px 14px;
+      font-size: 0.75rem; color: var(--muted);
+    }
+    .dates-row .done-date {
+      color: var(--emerald); font-weight: 600;
+    }
 
     .obra-box {
       background: rgba(249, 115, 22, 0.08);
@@ -240,7 +241,6 @@
       border: 1px dashed var(--line-hi); border-radius: var(--r); font-size: 0.88rem;
     }
 
-    /* Modal */
     .backdrop {
       position: fixed; inset: 0; background: rgba(4, 6, 10, 0.8); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
@@ -255,6 +255,14 @@
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field.full { grid-column: 1 / -1; }
     .field label { font-size: 0.75rem; color: var(--muted); }
+
+    .check-inline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 12px; border-radius: var(--r-sm);
+      background: var(--bg); border: 1px solid var(--line); cursor: pointer;
+      font-size: 0.86rem; font-weight: 600;
+    }
+    .check-inline input { accent-color: var(--gold); width: 16px; height: 16px; }
 
     .obra-fields {
       grid-column: 1 / -1;
@@ -349,17 +357,15 @@
         <option value="todas">Todas categorias</option>
       </select>
       <select id="fPrio" onchange="render()">
-        <option value="todas">Todas prioridades</option>
-        <option value="p1">P1 · Alta</option>
-        <option value="p2">P2 · Média</option>
-        <option value="p3">P3 · Baixa</option>
+        <option value="todas">Todos</option>
+        <option value="sim">Só prioridades</option>
+        <option value="nao">Só normais</option>
       </select>
     </section>
 
     <main id="view"></main>
   </div>
 
-  <!-- Modal -->
   <div class="backdrop" id="backdrop">
     <div class="modal">
       <div class="modal-head">
@@ -368,6 +374,8 @@
       </div>
       <form id="form" onsubmit="saveProject(event)">
         <input type="hidden" id="editId" />
+        <input type="hidden" id="dtCreated" />
+        <input type="hidden" id="dtCompleted" />
         <div class="fgrid">
           <div class="field full">
             <label>Título *</label>
@@ -380,15 +388,6 @@
           </div>
 
           <div class="field">
-            <label>Prioridade</label>
-            <select id="prioridade">
-              <option value="p1">P1 · Alta</option>
-              <option value="p2" selected>P2 · Média</option>
-              <option value="p3">P3 · Baixa</option>
-            </select>
-          </div>
-
-          <div class="field">
             <label>Status</label>
             <select id="status">
               <option value="pendente">Pendente</option>
@@ -396,9 +395,11 @@
             </select>
           </div>
 
-          <div class="field">
-            <label>Alvo / Conclusão</label>
-            <input type="date" id="dtTarget" />
+          <div class="field full">
+            <label class="check-inline">
+              <input type="checkbox" id="isPrioridade" />
+              Marcar como Prioridade
+            </label>
           </div>
 
           <div class="field full">
@@ -411,7 +412,6 @@
             <input id="buyUrl" placeholder="https://mercadolivre.com.br/... ou loja" />
           </div>
 
-          <!-- Campos exclusivos de Obras -->
           <div class="obra-fields" id="obraFields">
             <div class="title">Detalhes de Obra / Construção</div>
             <div class="field">
@@ -474,14 +474,16 @@
       { id: "Patrimônio & Metais", sym: "❖" },
       { id: "Pessoal", sym: "✦" }
     ];
-    const KEY = "studio_planos_v1";
+    const KEY = "studio_planos_v2";
     let tab = "painel";
     let items = JSON.parse(localStorage.getItem(KEY) || "[]");
 
+    const todayISO = () => new Date().toISOString().slice(0, 10);
+    const fmtDate = d => d ? d.split("-").reverse().join("/") : "";
     const symOf = cat => (CATS.find(c => c.id === cat)?.sym || "✦");
     const brl = v => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    const prioLabel = p => p === "p1" ? "P1 · Alta" : p === "p3" ? "P3 · Baixa" : "P2 · Média";
     const save = () => localStorage.setItem(KEY, JSON.stringify(items));
+    const esc = s => String(s || "").replace(/"/g, "&quot;");
 
     function initSelects() {
       const opts = CATS.map(c => `<option value="${c.id}">${c.sym} ${c.id}</option>`).join("");
@@ -527,8 +529,21 @@
     function toggleStatus(pid) {
       const p = items.find(x => x.id === pid);
       if (!p) return;
-      p.status = p.status === "concluido" ? "pendente" : "concluido";
-      if (p.status === "concluido" && p.itens?.length) p.itens.forEach(i => i.feito = true);
+      if (p.status === "concluido") {
+        p.status = "pendente";
+        p.dtCompleted = "";
+      } else {
+        p.status = "concluido";
+        p.dtCompleted = todayISO();
+        if (p.itens?.length) p.itens.forEach(i => i.feito = true);
+      }
+      save(); render();
+    }
+
+    function togglePrio(pid) {
+      const p = items.find(x => x.id === pid);
+      if (!p) return;
+      p.prioridade = !p.prioridade;
       save(); render();
     }
 
@@ -539,6 +554,8 @@
       copy.id = String(Date.now());
       copy.titulo = `${p.titulo} (Cópia)`;
       copy.status = "pendente";
+      copy.dtCreated = todayISO();
+      copy.dtCompleted = "";
       if (copy.itens) copy.itens.forEach(i => i.feito = false);
       items.unshift(copy);
       save(); render();
@@ -553,17 +570,20 @@
     function openModal(id = null) {
       form.reset();
       editId.value = "";
+      dtCreated.value = todayISO();
+      dtCompleted.value = "";
       itemsEditor.innerHTML = "";
       if (id) {
         const p = items.find(x => x.id === id);
         if (!p) return;
         mTitle.textContent = "Editar plano";
         editId.value = p.id;
+        dtCreated.value = p.dtCreated || todayISO();
+        dtCompleted.value = p.dtCompleted || "";
         titulo.value = p.titulo || "";
         categoria.value = p.categoria || CATS[0].id;
-        prioridade.value = p.prioridade || "p2";
+        isPrioridade.checked = Boolean(p.prioridade);
         status.value = p.status || "pendente";
-        dtTarget.value = p.dtTarget || "";
         fotoUrl.value = p.fotoUrl || "";
         buyUrl.value = p.buyUrl || "";
         obraEtapa.value = p.obra?.etapa || "";
@@ -596,11 +616,13 @@
       itemsEditor.appendChild(row);
     }
 
-    const esc = s => String(s || "").replace(/"/g, "&quot;");
-
     function saveProject(e) {
       e.preventDefault();
       const id = editId.value || String(Date.now());
+      const st = status.value;
+      const prevCompleted = dtCompleted.value;
+      const completedDate = st === "concluido" ? (prevCompleted || todayISO()) : "";
+
       const itens = [...itemsEditor.querySelectorAll(".item-row")].map(r => ({
         nome: r.querySelector(".i-nome").value.trim(),
         valor: Number(r.querySelector(".i-val").value) || 0,
@@ -612,9 +634,10 @@
         id,
         titulo: titulo.value.trim(),
         categoria: categoria.value,
-        prioridade: prioridade.value,
-        status: status.value,
-        dtTarget: dtTarget.value,
+        prioridade: isPrioridade.checked,
+        status: st,
+        dtCreated: dtCreated.value || todayISO(),
+        dtCompleted: completedDate,
         fotoUrl: fotoUrl.value.trim(),
         buyUrl: buyUrl.value.trim(),
         obra: {
@@ -639,9 +662,10 @@
       const { prev, real } = calc(p);
       const pct = prev > 0 ? Math.min(100, Math.round((real / prev) * 100)) : (p.status === "concluido" ? 100 : 0);
       const sym = symOf(p.categoria);
+      const isPrio = Boolean(p.prioridade);
 
       return `
-        <article class="card">
+        <article class="card ${isPrio ? "is-prio" : ""}">
           <div class="cover">
             ${p.fotoUrl
               ? `<img src="${esc(p.fotoUrl)}" alt="${esc(p.titulo)}" onerror="this.parentElement.innerHTML='<div class=\\'cover-placeholder\\'><span class=\\'glyph\\'>${sym}</span><span>Imagem indisponível</span></div>'" />`
@@ -651,9 +675,14 @@
           <div class="card-body">
             <div class="card-top">
               <span class="cat-badge">${sym} ${p.categoria}</span>
-              <span class="prio ${p.prioridade || "p2"}">${prioLabel(p.prioridade)}</span>
+              <span class="prio-pill ${isPrio ? "on" : ""}">${isPrio ? "★ Prioridade" : "Normal"}</span>
             </div>
             <h3>${p.titulo}</h3>
+
+            <div class="dates-row mono">
+              <span>Incluído: ${fmtDate(p.dtCreated) || "—"}</span>
+              ${p.status === "concluido" && p.dtCompleted ? `<span class="done-date">Concluído: ${fmtDate(p.dtCompleted)}</span>` : ""}
+            </div>
 
             ${p.categoria === "Obra / Construção" ? `
               <div class="obra-box">
@@ -693,6 +722,7 @@
               <button class="${p.status === "concluido" ? "" : "btn-ok"}" onclick="toggleStatus('${p.id}')">
                 ${p.status === "concluido" ? "Reabrir" : "Concluir"}
               </button>
+              <button onclick="togglePrio('${p.id}')">${isPrio ? "Tirar prioridade" : "★ Prioridade"}</button>
               ${p.buyUrl ? `<a class="btn" href="${esc(p.buyUrl)}" target="_blank" rel="noopener">↗ Comprar</a>` : ""}
               <button onclick="openModal('${p.id}')">Editar</button>
               <button onclick="duplicateProject('${p.id}')">Duplicar</button>
@@ -723,14 +753,15 @@
       bDone.style.width = `${donePct}%`;
 
       cPainel.textContent = items.length;
-      cPrio.textContent = items.filter(p => p.status !== "concluido" && (p.prioridade === "p1" || p.prioridade === "p2")).length;
+      cPrio.textContent = items.filter(p => p.prioridade && p.status !== "concluido").length;
       cObras.textContent = items.filter(p => p.categoria === "Obra / Construção").length;
       cTodos.textContent = items.length;
 
       const q = qSearch.value.trim().toLowerCase();
       const filtered = items.filter(p => {
         if (fCat.value !== "todas" && p.categoria !== fCat.value) return false;
-        if (fPrio.value !== "todas" && (p.prioridade || "p2") !== fPrio.value) return false;
+        if (fPrio.value === "sim" && !p.prioridade) return false;
+        if (fPrio.value === "nao" && p.prioridade) return false;
         if (!q) return true;
         const hay = [p.titulo, p.categoria, p.notas, p.obra?.resp, p.obra?.etapa, ...(p.itens || []).map(i => i.nome)].join(" ").toLowerCase();
         return hay.includes(q);
@@ -760,11 +791,10 @@
       }
 
       if (tab === "prioridades") {
-        const rank = { p1: 0, p2: 1, p3: 2 };
-        const sorted = [...filtered].filter(p => p.status !== "concluido").sort((a, b) => (rank[a.prioridade] ?? 1) - (rank[b.prioridade] ?? 1));
-        view.innerHTML = sorted.length
-          ? `<div class="grid">${sorted.map(cardHTML).join("")}</div>`
-          : `<div class="empty">Sem prioridades pendentes nesse filtro.</div>`;
+        const prios = filtered.filter(p => p.prioridade);
+        view.innerHTML = prios.length
+          ? `<div class="grid">${prios.map(cardHTML).join("")}</div>`
+          : `<div class="empty">Nenhum plano marcado como prioridade.</div>`;
         return;
       }
 
@@ -784,7 +814,7 @@
     function exportJSON() {
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([JSON.stringify(items, null, 2)], { type: "application/json" }));
-      a.download = `planos-studio-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `planos-studio-${todayISO()}.json`;
       a.click();
     }
 
