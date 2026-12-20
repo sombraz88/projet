@@ -84,7 +84,10 @@ document.addEventListener("DOMContentLoaded", () => {
       currency: "BRL"
     });
 
-  const numero = valor => Number(valor || 0);
+  const numero = valor => {
+    const n = Number(valor);
+    return Number.isFinite(n) ? n : 0;
+  };
 
   const hoje = () => {
     const d = new Date();
@@ -372,22 +375,49 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function iniciar() {
     registros.forEach(r => {
-      if (
-        r.categoria === "obras" &&
-        !Array.isArray(r.materiaisLista)
-      ) {
-        r.materiaisLista = [];
+
+      // MIGRAÇÃO E CORREÇÃO DAS OBRAS
+      if (r.categoria === "obras") {
+
+        if (!Array.isArray(r.materiaisLista)) {
+          r.materiaisLista = [];
+        }
+
+        // Recupera o planejamento antigo, se existir.
+        if (r.valorPrevistoLegado == null) {
+          r.valorPrevistoLegado =
+            numero(r.orcamento) +
+            numero(r.valorMateriais);
+        }
+
+        // CORREÇÃO PRINCIPAL:
+        // Recupera pagamentos antigos mesmo quando
+        // a lista de materiais já existe.
+        if (r.valorPagoLegado == null) {
+          r.valorPagoLegado = numero(r.valorPago);
+        }
 
         r.valorPrevistoLegado =
-          numero(r.orcamento) + numero(r.valorMateriais);
+          numero(r.valorPrevistoLegado);
 
-        r.valorPagoLegado = numero(r.valorPago);
+        r.valorPagoLegado =
+          numero(r.valorPagoLegado);
 
         r.valorMaoObraPrevisto =
           numero(r.valorMaoObraPrevisto);
 
         r.valorMaoObraPago =
           numero(r.valorMaoObraPago);
+
+      } else {
+
+        // MIGRAÇÃO DAS OUTRAS CATEGORIAS
+        if (r.valorPrevisto == null) {
+          r.valorPrevisto = numero(r.valor);
+        }
+
+        r.valorPrevisto = numero(r.valorPrevisto);
+        r.valorPago = numero(r.valorPago);
       }
 
       if (!r.status) {
@@ -407,7 +437,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ).slice(0, 10);
       }
 
-      if (!r.historico) {
+      if (!Array.isArray(r.historico)) {
         r.historico = [];
       }
 
