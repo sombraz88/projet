@@ -256,6 +256,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function totais() {
+    const concluidos = registros.filter(
+      r => r.status === "Concluído"
+    );
+
+    const pendentes = registros.filter(
+      r => r.status !== "Concluído"
+    );
+
     return {
       previsto: registros.reduce(
         (s, r) => s + previsto(r),
@@ -267,17 +275,14 @@ document.addEventListener("DOMContentLoaded", () => {
         0
       ),
 
-      pendente: registros
-        .filter(r => r.status !== "Concluído")
-        .reduce((s, r) => s + previsto(r), 0),
+      pendente: pendentes.reduce(
+        (s, r) => s + previsto(r),
+        0
+      ),
 
-      pendentes: registros.filter(
-        r => r.status !== "Concluído"
-      ).length,
+      pendentes: pendentes.length,
 
-      concluidos: registros.filter(
-        r => r.status === "Concluído"
-      ).length,
+      concluidos: concluidos.length,
 
       prioridades: registros.filter(
         r => r.prioridade === true
@@ -367,7 +372,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function iniciar() {
     registros.forEach(r => {
-      if (r.categoria === "obras" && !Array.isArray(r.materiaisLista)) {
+      if (
+        r.categoria === "obras" &&
+        !Array.isArray(r.materiaisLista)
+      ) {
         r.materiaisLista = [];
 
         r.valorPrevistoLegado =
@@ -386,7 +394,6 @@ document.addEventListener("DOMContentLoaded", () => {
         r.status = "Pendente";
       }
 
-      // Migração da prioridade antiga para estrela.
       if (
         r.prioridade !== true &&
         r.prioridade !== false
@@ -520,6 +527,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // =====================================================
 
   function renderizarView() {
+    const painelStats = document.querySelector(".stats");
+
+    if (painelStats) {
+      painelStats.style.display =
+        viewAtual === "overview" ? "" : "none";
+    }
+
     atualizarResumo();
 
     if (viewAtual === "overview") return renderOverview();
@@ -540,35 +554,25 @@ document.addEventListener("DOMContentLoaded", () => {
       r => r.status === "Concluído"
     ).length;
 
-    const abertos = total - concluidos;
-
-    const porcentagemConcluidos =
-      total > 0
-        ? Math.round((concluidos / total) * 100)
-        : 0;
-
-    const porcentagemAbertos =
-      total > 0
-        ? 100 - porcentagemConcluidos
-        : 0;
+    const pendentes = registros.filter(
+      r => r.status !== "Concluído"
+    ).length;
 
     const prioridades = registros.filter(
       r => r.prioridade === true
-    ).length;
+    );
 
-    const circunferencia = 2 * Math.PI * 43;
-
-    const parteConcluida =
-      total > 0
-        ? circunferencia * (concluidos / total)
-        : 0;
+    const totalRealizado = registros.reduce(
+      (s, r) => s + realizado(r),
+      0
+    );
 
     app.innerHTML = `
       <div class="section-heading">
         <div>
-          <h2>Resumo dos projetos</h2>
+          <h2>Painel geral</h2>
           <p class="section-intro">
-            Acompanhe o andamento dos seus planos e projetos.
+            Acompanhe seus projetos, prioridades e realizações.
           </p>
         </div>
 
@@ -583,90 +587,36 @@ document.addEventListener("DOMContentLoaded", () => {
         <section class="detail-section">
           <div class="section-heading">
             <div>
-              <h2>Andamento geral</h2>
+              <h2>Resumo dos projetos</h2>
               <p class="section-intro">
-                Visão dos projetos cadastrados.
+                Situação atual do seu planejamento.
               </p>
             </div>
           </div>
 
-          <div class="progress-overview">
+          <div class="detail-grid">
 
-            <div class="donut-chart">
-              <svg viewBox="0 0 100 100" role="img"
-                aria-label="Gráfico de andamento dos projetos">
-
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="43"
-                  fill="none"
-                  stroke="rgba(148,163,184,.16)"
-                  stroke-width="10"
-                />
-
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="43"
-                  fill="none"
-                  stroke="#38bdf8"
-                  stroke-width="10"
-                  stroke-linecap="round"
-                  stroke-dasharray="${parteConcluida} ${circunferencia}"
-                  transform="rotate(-90 50 50)"
-                />
-
-              </svg>
-
-              <div class="donut-center">
-                <strong>${porcentagemConcluidos}%</strong>
-                <span>Concluídos</span>
-              </div>
+            <div class="detail-box">
+              <span>Total de projetos</span>
+              <strong>${total}</strong>
             </div>
 
-            <div class="chart-legend">
+            <div class="detail-box">
+              <span>Pendentes</span>
+              <strong>${pendentes}</strong>
+            </div>
 
-              <div class="legend-item">
-                <span class="legend-dot"
-                  style="background:#38bdf8"></span>
+            <div class="detail-box">
+              <span>Concluídos</span>
+              <strong>${concluidos}</strong>
+            </div>
 
-                <div>
-                  <strong>${concluidos}</strong>
-                  <span>Projetos concluídos</span>
-                </div>
-
-                <small>${porcentagemConcluidos}%</small>
-              </div>
-
-              <div class="legend-item">
-                <span class="legend-dot"
-                  style="background:rgba(148,163,184,.45)"></span>
-
-                <div>
-                  <strong>${abertos}</strong>
-                  <span>Projetos em aberto</span>
-                </div>
-
-                <small>${porcentagemAbertos}%</small>
-              </div>
-
-              <div class="chart-total">
-                <span>Total de projetos</span>
-                <strong>${total}</strong>
-              </div>
-
+            <div class="detail-box">
+              <span>Valor realizado</span>
+              <strong>${dinheiro(totalRealizado)}</strong>
             </div>
 
           </div>
-
-          ${
-            total === 0
-              ? `<p class="section-intro">
-                  Cadastre seu primeiro projeto para acompanhar o progresso.
-                </p>`
-              : ""
-          }
         </section>
 
         <section class="detail-section priority-panel">
@@ -679,15 +629,29 @@ document.addEventListener("DOMContentLoaded", () => {
               </p>
             </div>
 
-            <span class="priority-count">${prioridades}</span>
+            <span class="priority-count">${prioridades.length}</span>
           </div>
 
-          <p>
-            ${prioridades === 1
-              ? "Você tem 1 projeto marcado como prioridade."
-              : `Você tem ${prioridades} projetos marcados como prioridade.`
-            }
-          </p>
+          ${
+            prioridades.length
+              ? `
+                <div class="priority-preview">
+                  ${prioridades.slice(0, 3).map(r => `
+                    <div class="priority-preview-item">
+                      <span>${icone("star", 14)}</span>
+                      <strong>${escapar(r.nome || "Sem nome")}</strong>
+                      <small>${escapar(r.status || "Pendente")}</small>
+                    </div>
+                  `).join("")}
+                </div>
+              `
+              : `
+                <p class="section-intro">
+                  Nenhum projeto marcado como prioridade.
+                  Você pode marcar projetos usando a estrela nos detalhes.
+                </p>
+              `
+          }
 
           <button class="secondary-button"
             id="openPriorities">
@@ -699,16 +663,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
       </div>
 
-      <div class="section-heading">
-        <div>
-          <h2>Minhas categorias</h2>
-          <p class="section-intro">
-            Escolha uma categoria para organizar seus planos.
-          </p>
-        </div>
-      </div>
-
-      ${gradeCategorias()}
+      ${
+        total === 0
+          ? estadoVazio(
+              "folder-plus",
+              "Seu planejamento começa aqui",
+              "Cadastre seu primeiro projeto para acompanhar seus planos e realizações."
+            )
+          : ""
+      }
     `;
 
     document.getElementById("addFromOverview").onclick =
@@ -717,7 +680,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("openPriorities").onclick =
       () => irPara("priorities");
 
-    ligarCategorias();
     atualizarIcones();
   }
 
@@ -774,6 +736,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function escolherCategoriaNovo() {
+    const origem = viewAtual;
+
     app.innerHTML = `
       <button class="secondary-button back-button"
         id="backOverview">
@@ -791,7 +755,11 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
 
     document.getElementById("backOverview").onclick =
-      () => irPara(viewAtual);
+      () => {
+        viewAtual = origem;
+        atualizarNavegacao();
+        renderizarView();
+      };
 
     ligarCategorias();
     atualizarIcones();
@@ -838,19 +806,27 @@ document.addEventListener("DOMContentLoaded", () => {
     app.innerHTML = `
       <div class="section-heading">
         <div>
-          <h2>Pendentes</h2>
+          <h2>Projetos pendentes</h2>
 
           <p class="section-intro">
-            Primeiro escolha uma categoria. Depois, selecione
-            um projeto para consultar todos os detalhes.
+            Todos os projetos que ainda precisam ser realizados.
+            Selecione um projeto para consultar os detalhes.
           </p>
         </div>
       </div>
 
-      ${gradeCategoriasFiltrada(pendentes, "pendente")}
+      ${
+        pendentes.length
+          ? listaProjetos(pendentes)
+          : estadoVazio(
+              "check-circle",
+              "Nenhum projeto pendente",
+              "Todos os seus projetos estão concluídos. Quando cadastrar um novo, ele aparecerá aqui."
+            )
+      }
     `;
 
-    ligarCategoriasFiltradas(pendentes, "pendente");
+    ligarDetalhes();
     atualizarIcones();
   }
 
@@ -859,21 +835,48 @@ document.addEventListener("DOMContentLoaded", () => {
       r => r.status === "Concluído"
     );
 
+    const totalGasto = concluidos.reduce(
+      (s, r) => s + realizado(r),
+      0
+    );
+
     app.innerHTML = `
       <div class="section-heading">
         <div>
           <h2>Projetos concluídos</h2>
 
           <p class="section-intro">
-            Consulte os itens finalizados e os valores realizados.
+            Consulte os projetos finalizados e os valores efetivamente realizados.
           </p>
         </div>
       </div>
 
-      ${gradeCategoriasFiltrada(concluidos, "concluido")}
+      <section class="detail-section completed-summary">
+
+        <div class="detail-box">
+          <span>Total de projetos concluídos</span>
+          <strong>${concluidos.length}</strong>
+        </div>
+
+        <div class="detail-box">
+          <span>Total efetivamente gasto</span>
+          <strong>${dinheiro(totalGasto)}</strong>
+        </div>
+
+      </section>
+
+      ${
+        concluidos.length
+          ? listaProjetos(concluidos)
+          : estadoVazio(
+              "clipboard-check",
+              "Nenhum projeto concluído",
+              "Quando você marcar um projeto como concluído, ele aparecerá nesta tela."
+            )
+      }
     `;
 
-    ligarCategoriasFiltradas(concluidos, "concluido");
+    ligarDetalhes();
     atualizarIcones();
   }
 
@@ -919,110 +922,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ligarDetalhes();
     atualizarIcones();
-  }
-
-  function gradeCategoriasFiltrada(base, tipo) {
-    return `
-      <div class="category-grid">
-
-        ${Object.entries(categorias).map(([id, c]) => {
-          const qtd = base.filter(
-            r => r.categoria === id
-          ).length;
-
-          return `
-            <button class="category-button"
-              data-filter-category="${id}">
-
-              <span class="category-icon">
-                ${icone(c.icone, 20)}
-              </span>
-
-              <strong>${c.nome}</strong>
-
-              <span class="category-meta">
-                ${qtd}
-                ${qtd === 1 ? "projeto" : "projetos"}
-                ${tipo === "pendente"
-                  ? "em aberto"
-                  : "concluídos"
-                }
-              </span>
-
-            </button>
-          `;
-        }).join("")}
-
-      </div>
-    `;
-  }
-
-  function ligarCategoriasFiltradas(base, tipo) {
-    app.querySelectorAll("[data-filter-category]").forEach(btn => {
-      btn.onclick = () => {
-        const cat = btn.dataset.filterCategory;
-
-        const itens = base.filter(
-          r => r.categoria === cat
-        );
-
-        const c = categorias[cat];
-
-        app.innerHTML = `
-          <button class="secondary-button back-button"
-            id="backCategories">
-            ${icone("arrow-left", 15)}
-            Categorias
-          </button>
-
-          <div class="category-heading">
-            <div>
-              <h2>${icone(c.icone, 22)} ${c.nome}</h2>
-
-              <p class="section-intro">
-                ${tipo === "pendente"
-                  ? "Projetos que ainda precisam ser realizados."
-                  : "Projetos já finalizados."
-                }
-              </p>
-            </div>
-
-            ${
-              tipo === "pendente"
-                ? `<button class="primary-button" id="addInCategory">
-                    ${icone("plus", 15)}
-                    Adicionar
-                  </button>`
-                : ""
-            }
-          </div>
-
-          ${
-            itens.length
-              ? listaProjetos(itens)
-              : estadoVazio(
-                  "inbox",
-                  "Nenhum projeto nesta categoria",
-                  tipo === "pendente"
-                    ? "Não há itens pendentes nesta categoria."
-                    : "Ainda não há projetos concluídos nesta categoria."
-                )
-          }
-        `;
-
-        document.getElementById("backCategories").onclick =
-          () => renderizarView();
-
-        const add = document.getElementById("addInCategory");
-
-        if (add) {
-          add.onclick = () => formulario(cat);
-        }
-
-        ligarDetalhes();
-        atualizarIcones();
-      };
-    });
   }
 
   // =====================================================
@@ -1072,7 +971,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <p class="project-value">
               ${
                 r.status === "Concluído"
-                  ? "Gasto: " + dinheiro(realizado(r))
+                  ? "Realizado: " + dinheiro(realizado(r))
                   : "Previsto: " + dinheiro(previsto(r))
               }
             </p>
@@ -1598,8 +1497,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       novo.status = r.status || "Pendente";
 
-      // Prioridade agora é controlada pela estrela nos detalhes.
-      // A edição preserva a marcação já existente.
       novo.prioridade =
         indice !== null
           ? r.prioridade === true
@@ -1969,7 +1866,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="detail-box">
           <span>
             ${r.status === "Concluído"
-              ? "Valor efetivamente gasto"
+              ? "Valor efetivamente realizado"
               : "Valor previsto"
             }
           </span>
@@ -2023,10 +1920,7 @@ document.addEventListener("DOMContentLoaded", () => {
           id="togglePriority"
           aria-pressed="${r.prioridade === true}">
 
-          ${icone(
-            r.prioridade === true ? "star" : "star",
-            16
-          )}
+          ${icone("star", 16)}
 
           ${
             r.prioridade === true
@@ -2430,11 +2324,14 @@ document.addEventListener("DOMContentLoaded", () => {
     irPara("overview");
   });
 
-  document.getElementById("quickAdd").onclick = () => {
-    irPara("projects");
+  const quickAdd = document.getElementById("quickAdd");
 
-    escolherCategoriaNovo();
-  };
+  if (quickAdd) {
+    quickAdd.onclick = () => {
+      irPara("projects");
+      escolherCategoriaNovo();
+    };
+  }
 
   // =====================================================
   // BUSCA GLOBAL
