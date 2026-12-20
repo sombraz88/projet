@@ -3,917 +3,1297 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Planos &amp; Projetos — Private Studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Plano &amp; Projetos</title>
   <style>
     :root {
-      --bg: #07090d;
-      --surface: rgba(16, 20, 28, 0.78);
-      --surface-solid: #10141c;
-      --surface-2: rgba(26, 32, 45, 0.88);
-      --line: rgba(255, 255, 255, 0.075);
-      --line-hi: rgba(255, 255, 255, 0.19);
-      --text: #f5f7fb;
-      --muted: #8e98ab;
-      --gold: #f0b429;
-      --gold-bright: #fcd34d;
-      --gold-soft: rgba(240, 180, 41, 0.14);
-      --emerald: #2dd4bf;
-      --emerald-soft: rgba(45, 212, 191, 0.13);
-      --sky: #60a5fa;
-      --danger: #fb7185;
-      --shadow-card: 0 20px 45px -24px rgba(0, 0, 0, 0.75);
-      --r: 20px;
-      --r-sm: 12px;
+      --bg: #0b0f12;
+      --surface: #12181d;
+      --surface-2: #182026;
+      --surface-3: #1f2931;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #eef3f6;
+      --muted: #8b9aa6;
+      --accent: #18c38c;
+      --accent-soft: rgba(24, 195, 140, 0.14);
+      --cyan: #24b7d6;
+      --warn: #e5a93c;
+      --danger: #e05a65;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --radius-sm: 9px;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
 
     body {
-      min-height: 100vh;
-      color: var(--text);
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(1200px 560px at 12% -14%, rgba(240, 180, 41, 0.12), transparent 62%),
-        radial-gradient(960px 520px at 90% -8%, rgba(45, 212, 191, 0.08), transparent 60%),
-        radial-gradient(800px 460px at 50% 108%, rgba(96, 165, 250, 0.06), transparent 62%),
+        radial-gradient(circle at 12% 0%, rgba(24, 195, 140, 0.09), transparent 42%),
+        radial-gradient(circle at 88% 8%, rgba(36, 183, 214, 0.08), transparent 40%),
         var(--bg);
-      padding: 28px 18px 104px;
-      -webkit-font-smoothing: antialiased;
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
     }
 
-    .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
-    .serif { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.025em; }
-
-    .app { max-width: 1200px; margin: 0 auto; }
-
-    /* Header */
-    .head {
-      position: sticky; top: 12px; z-index: 20;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 16px; padding: 16px 20px; margin-bottom: 22px;
-      background: rgba(12, 15, 22, 0.72);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--line); border-radius: var(--r);
-      box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.85);
+    .app {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
     }
-    .kicker {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.69rem; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--gold-bright); font-weight: 700; margin-bottom: 4px;
-    }
-    .kicker .pulse {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
-      box-shadow: 0 0 12px var(--emerald);
-    }
-    h1 { font-size: clamp(1.45rem, 2.8vw, 1.95rem); line-height: 1.08; }
-    .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    button, a.btn {
-      font-family: inherit; font-size: 0.83rem; font-weight: 600; color: var(--text);
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm);
-      padding: 9px 14px; cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center; gap: 7px;
-      transition: border-color 0.18s, background 0.18s, transform 0.14s, box-shadow 0.18s;
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 15, 18, 0.84);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
     }
-    button:hover, a.btn:hover { border-color: var(--line-hi); background: rgba(38, 46, 63, 0.92); }
-    button:active { transform: scale(0.97); }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
-      color: #090b0f; border: none;
-      box-shadow: 0 10px 26px -10px rgba(245, 158, 11, 0.65);
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .btn-gold:hover { filter: brightness(1.06); box-shadow: 0 14px 30px -10px rgba(245, 158, 11, 0.78); }
-    .btn-ok { color: var(--emerald); background: var(--emerald-soft); border-color: rgba(45, 212, 191, 0.28); }
-    .btn-danger { color: var(--danger); background: rgba(251, 113, 133, 0.09); border-color: rgba(251, 113, 133, 0.24); }
 
-    /* Nav Tabs */
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      border: 1px solid rgba(24, 195, 140, 0.35);
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1 1 420px;
+      justify-content: flex-end;
+    }
+
+    .input, .select, .btn {
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      padding: 0 12px;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, textarea:focus {
+      border-color: rgba(24, 195, 140, 0.55);
+    }
+
+    .search {
+      min-width: 190px;
+      flex: 1 1 200px;
+    }
+
+    .btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--border-strong); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06140f;
+      border-color: transparent;
+    }
+
+    .btn-ghost { background: transparent; }
+
+    .btn-danger {
+      background: rgba(224, 90, 101, 0.14);
+      border-color: rgba(224, 90, 101, 0.35);
+      color: #ff9ca4;
+    }
+
+    /* Tabs & filters */
     .nav-row {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
     }
-    .tabs {
-      display: flex; flex-wrap: wrap; gap: 4px; padding: 5px;
-      background: var(--surface); backdrop-filter: blur(12px);
-      border: 1px solid var(--line); border-radius: 16px;
-    }
-    .tab {
-      background: transparent; border: none; color: var(--muted);
-      padding: 9px 15px; border-radius: 11px; font-size: 0.84rem;
-    }
-    .tab.active {
-      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
-      color: var(--text); box-shadow: inset 0 0 0 1px var(--line-hi);
-    }
-    .tab .count {
-      font-size: 0.7rem; padding: 2px 7px; border-radius: 999px;
-      background: rgba(255,255,255,0.06); color: var(--muted);
-    }
-    .tab.active .count { background: var(--gold-soft); color: var(--gold-bright); }
 
-    /* KPI Bento */
+    .tabs, .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: rgba(24, 195, 140, 0.45);
+      color: var(--text);
+    }
+
+    /* KPIs */
     .kpis {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
+
     .kpi {
-      position: relative; overflow: hidden;
-      background: linear-gradient(160deg, rgba(255,255,255,0.045), transparent 52%), var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--line); border-radius: var(--r); padding: 17px 19px;
-      box-shadow: var(--shadow-card);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .kpi::before {
-      content: ""; position: absolute; inset: 0 0 auto 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
-    }
-    .kpi .lbl { font-size: 0.73rem; color: var(--muted); letter-spacing: 0.03em; margin-bottom: 8px; }
-    .kpi .val { font-size: 1.36rem; font-weight: 600; }
-    .kpi.ok .val { color: var(--emerald); }
-    .kpi.gold .val { color: var(--gold-bright); }
 
-    .progress-strip {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px;
-    }
-    .bar-card {
-      background: var(--surface); backdrop-filter: blur(12px);
-      border: 1px solid var(--line); border-radius: var(--r);
-      padding: 14px 18px; display: flex; flex-direction: column; gap: 9px;
-    }
-    .bar-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
-    .track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
-    .fill { height: 100%; border-radius: 999px; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-    .fill.gold { background: linear-gradient(90deg, #d97706, #fde047); }
-    .fill.ok { background: linear-gradient(90deg, #0d9488, #5eead4); }
+    .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
-    /* Filters */
-    .filters {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px;
+    .ring {
+      --pct: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) calc(var(--pct) * 1%), rgba(255, 255, 255, 0.08) 0);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
-    input, select, textarea {
-      font-family: inherit; font-size: 0.86rem; color: var(--text);
-      background: var(--surface-solid); border: 1px solid var(--line); border-radius: var(--r-sm);
-      padding: 10px 13px; outline: none; transition: border-color 0.16s, box-shadow 0.16s;
-    }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--gold); box-shadow: 0 0 0 3px rgba(240, 180, 41, 0.12);
-    }
-    .search { flex: 1; min-width: 220px; }
 
-    /* Split Panel */
-    .split-panel {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start;
+    .ring::inner, .ring::after { content: ""; }
+    .ring span {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
     }
-    .col-box {
-      background: rgba(14, 18, 25, 0.62); border: 1px solid var(--line);
-      border-radius: var(--r); padding: 16px;
-    }
-    .col-head {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
-    }
-    .col-head h2 { font-size: 0.96rem; display: flex; align-items: center; gap: 8px; }
 
-    /* Cards */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-    .split-panel .grid { grid-template-columns: 1fr; }
+    /* Split view */
+    .split {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 12px;
+    }
 
     .card {
-      position: relative; overflow: hidden;
-      background: linear-gradient(180deg, rgba(255,255,255,0.035), transparent 36%), var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--line); border-radius: var(--r);
-      display: flex; flex-direction: column; box-shadow: var(--shadow-card);
-      transition: border-color 0.22s, transform 0.22s, box-shadow 0.22s;
-      animation: rise 0.26s ease both;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+
     .card:hover {
-      border-color: var(--line-hi); transform: translateY(-3px);
-      box-shadow: 0 26px 54px -24px rgba(0, 0, 0, 0.9);
-    }
-    .card.is-prio {
-      border-color: rgba(240, 180, 41, 0.36);
-      box-shadow: 0 20px 48px -24px rgba(240, 180, 41, 0.16);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
     }
 
-    .cover {
-      position: relative; height: 168px; width: 100%; overflow: hidden;
-      background: linear-gradient(135deg, #1b2232, #0b0e15);
-      border-bottom: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .cover::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, transparent 42%, rgba(7, 9, 13, 0.78) 100%);
-      pointer-events: none;
-    }
-    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
-    .card:hover .cover img { transform: scale(1.03); }
-    .cover-placeholder {
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-      color: var(--muted); font-size: 0.78rem; z-index: 1;
-    }
-    .cover-placeholder .glyph { font-size: 2.1rem; }
-
-    .cover-status {
-      position: absolute; left: 12px; bottom: 10px; z-index: 2;
-      font-size: 0.69rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(8px);
-      background: rgba(10, 13, 19, 0.78); border: 1px solid var(--line-hi); color: var(--gold-bright);
-    }
-    .cover-status.done { color: var(--emerald); border-color: rgba(45, 212, 191, 0.35); }
-
-    .card-body { padding: 17px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-
-    .cat-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.73rem; font-weight: 600; color: var(--text);
-      background: rgba(255,255,255,0.04); border: 1px solid var(--line);
-      padding: 4px 10px; border-radius: 999px;
-    }
-    .prio-pill {
-      font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      border: 1px solid var(--line); color: var(--muted); background: rgba(255,255,255,0.03);
-    }
-    .prio-pill.on {
-      color: var(--gold-bright); background: var(--gold-soft); border-color: rgba(240,180,41,0.4);
+    .card-cover {
+      width: 100%;
+      height: 116px;
+      object-fit: cover;
+      background: var(--surface-3);
+      display: block;
     }
 
-    .card h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
-
-    .dates-row {
-      display: flex; flex-wrap: wrap; gap: 6px;
-    }
-    .date-chip {
-      font-size: 0.71rem; padding: 3px 9px; border-radius: 999px;
-      background: rgba(255,255,255,0.035); border: 1px solid var(--line); color: var(--muted);
-    }
-    .date-chip.done {
-      color: var(--emerald); background: var(--emerald-soft); border-color: rgba(45, 212, 191, 0.28);
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
     }
 
-    .obra-box {
-      background: linear-gradient(145deg, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.03));
-      border: 1px solid rgba(249, 115, 22, 0.24); border-radius: var(--r-sm);
-      padding: 11px 13px; font-size: 0.79rem; color: #fed7aa;
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 10px;
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
-    .obra-box span { color: var(--muted); font-size: 0.69rem; display: block; }
 
-    .money-line { display: flex; justify-content: space-between; font-size: 0.83rem; margin-bottom: 6px; }
-    .money-line .real { color: var(--emerald); font-weight: 600; }
-    .money-line .prev { color: var(--muted); }
-
-    .notes { font-size: 0.83rem; color: var(--muted); line-height: 1.5; white-space: pre-wrap; }
-
-    .chk-list {
-      border-top: 1px solid var(--line); padding-top: 10px;
-      display: flex; flex-direction: column; gap: 7px;
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(36, 183, 214, 0.14);
+      color: #8ee5f7;
     }
-    .chk-head { font-size: 0.71rem; color: var(--muted); display: flex; justify-content: space-between; }
-    .chk-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.82rem; }
-    .chk-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
-    .chk-row input { accent-color: var(--emerald); width: 15px; height: 15px; cursor: pointer; }
-    .chk-row.done .nm { text-decoration: line-through; color: var(--muted); }
-    .mini-link { font-size: 0.72rem; color: var(--sky); text-decoration: none; }
-    .mini-link:hover { text-decoration: underline; }
 
-    .card-foot {
-      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
-      display: flex; flex-wrap: wrap; gap: 6px;
+    .badge.prio {
+      background: rgba(229, 169, 60, 0.16);
+      color: #ffd37d;
     }
-    .card-foot button, .card-foot a.btn { padding: 6px 10px; font-size: 0.76rem; border-radius: 9px; }
 
-    .empty {
-      text-align: center; padding: 44px 18px; color: var(--muted);
-      border: 1px dashed var(--line-hi); border-radius: var(--r); font-size: 0.88rem;
+    .badge.done {
+      background: var(--accent-soft);
+      color: #79f2c6;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--accent));
+      border-radius: 999px;
+    }
+
+    .money-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .money-row strong { color: var(--text); }
+
+    .meta-dates {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      height: 30px;
+      padding: 0 9px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th { color: var(--muted); font-size: 11.5px; font-weight: 600; }
+
+    /* Footer backup bar */
+    .footer-bar {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .dot.warn { background: var(--warn); }
+
+    /* Mobile bottom dock */
+    .dock {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      z-index: 30;
+      background: rgba(18, 24, 29, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: var(--shadow);
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .dock button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 11px;
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .dock button.active {
+      background: var(--accent-soft);
+      color: var(--text);
     }
 
     /* Modal */
-    .backdrop {
-      position: fixed; inset: 0; background: rgba(3, 5, 9, 0.82); backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    dialog {
+      width: min(720px, 94vw);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0;
+      box-shadow: var(--shadow);
     }
-    .backdrop.open { display: flex; }
-    .modal {
-      width: 100%; max-width: 650px; max-height: 92vh; overflow-y: auto;
-      background: var(--surface-solid); border: 1px solid var(--line-hi); border-radius: var(--r);
-      padding: 24px; box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field { display: flex; flex-direction: column; gap: 5px; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { font-size: 0.74rem; color: var(--muted); }
 
-    .preview-box {
-      margin-top: 6px; height: 124px; border-radius: var(--r-sm); overflow: hidden;
-      border: 1px solid var(--line); background: var(--bg);
-      display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.78rem;
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px);
     }
-    .preview-box img { width: 100%; height: 100%; object-fit: cover; }
 
-    .check-inline {
-      display: inline-flex; align-items: center; gap: 9px;
-      padding: 10px 13px; border-radius: var(--r-sm);
-      background: var(--bg); border: 1px solid var(--line); cursor: pointer;
-      font-size: 0.86rem; font-weight: 600;
+    .modal-head, .modal-foot {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .check-inline input { accent-color: var(--gold); width: 16px; height: 16px; }
 
-    .obra-fields {
-      grid-column: 1 / -1;
-      display: none; grid-template-columns: 1fr 1fr; gap: 10px;
-      padding: 13px; border-radius: var(--r-sm);
-      background: rgba(249, 115, 22, 0.06); border: 1px solid rgba(249, 115, 22, 0.25);
+    .modal-foot {
+      border-bottom: 0;
+      border-top: 1px solid var(--border);
+      justify-content: flex-end;
     }
-    .obra-fields.show { display: grid; }
-    .obra-fields .title { grid-column: 1 / -1; font-size: 0.78rem; font-weight: 700; color: #fdba74; }
 
-    .items-editor {
-      background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-sm);
-      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    .modal-body {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+      max-height: 74vh;
+      overflow: auto;
     }
-    .item-row { display: grid; grid-template-columns: 1.3fr 92px 1fr auto; gap: 6px; }
-    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    label { display: grid; gap: 5px; font-size: 12px; color: var(--muted); }
+    textarea {
+      width: 100%;
+      min-height: 72px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px;
+      font-family: inherit;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      background: var(--surface-2);
+    }
+
+    summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+
+    .mat-row {
+      display: grid;
+      grid-template-columns: 24px 1fr 110px 34px;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .preview-img {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    /* Toast Undo */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: var(--surface-3);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+    }
+
+    .toast.show { display: flex; }
 
     @media (max-width: 900px) {
-      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .split-panel { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .split { grid-template-columns: 1fr; }
     }
-    @media (max-width: 600px) {
-      .head { position: static; }
-      .progress-strip, .fgrid, .obra-fields { grid-template-columns: 1fr; }
-      .item-row { grid-template-columns: 1fr 80px auto; }
-      .item-row .i-url { grid-column: 1 / -1; }
+
+    @media (max-width: 680px) {
+      .dock { display: grid; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .desktop-only { display: none; }
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <header class="head">
-      <div>
-        <div class="kicker"><span class="pulse"></span> Private Studio · Local Sync</div>
-        <h1 class="serif">Planos &amp; Projetos</h1>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <div>
+          <h1>Plano &amp; Projetos</h1>
+          <small id="metaStatus">Carregando...</small>
+        </div>
       </div>
-      <div class="head-actions">
-        <button onclick="exportJSON()">Exportar JSON</button>
-        <button onclick="importFile.click()">Importar JSON</button>
-        <input type="file" id="importFile" accept=".json" hidden onchange="importJSON(event)" />
-        <button class="btn-gold" onclick="openModal()">+ Novo plano</button>
+
+      <div class="controls">
+        <input id="searchInput" class="input search" type="search" placeholder="Buscar projeto, obra, item..." />
+        <select id="sortSelect" class="select" title="Ordenar">
+          <option value="recent">Mais recentes</option>
+          <option value="previsto_desc">Maior previsto</option>
+          <option value="realizado_desc">Maior realizado</option>
+          <option value="prio">Prioridade primeiro</option>
+        </select>
+        <button id="btnNew" class="btn btn-primary">+ Novo Projeto</button>
+        <button id="btnExport" class="btn btn-ghost desktop-only">Exportar JSON</button>
+        <label class="btn btn-ghost desktop-only" style="margin:0;">
+          Importar <input id="importFile" type="file" accept="application/json" hidden />
+        </label>
       </div>
     </header>
 
     <div class="nav-row">
-      <nav class="tabs" role="tablist">
-        <button class="tab active" data-tab="painel" onclick="switchTab('painel')">
-          Painel <span class="count" id="cPainel">0</span>
-        </button>
-        <button class="tab" data-tab="prioridades" onclick="switchTab('prioridades')">
-          Prioridades <span class="count" id="cPrio">0</span>
-        </button>
-        <button class="tab" data-tab="obras" onclick="switchTab('obras')">
-          Obras <span class="count" id="cObras">0</span>
-        </button>
-        <button class="tab" data-tab="todos" onclick="switchTab('todos')">
-          Grade <span class="count" id="cTodos">0</span>
-        </button>
-      </nav>
-      <span class="mono" style="font-size:0.75rem;color:var(--muted);" id="syncMeta">LocalStorage ativo</span>
+      <div class="tabs" id="tabBar">
+        <button class="chip active" data-tab="painel">Painel</button>
+        <button class="chip" data-tab="prioridades">Prioridades</button>
+        <button class="chip" data-tab="obras">Obras</button>
+        <button class="chip" data-tab="grade">Grade</button>
+      </div>
+
+      <div class="chips" id="catChips">
+        <button class="chip active" data-cat="todas">Todas</button>
+        <button class="chip" data-cat="obras">🏗 Obras</button>
+        <button class="chip" data-cat="casa">🏡 Casa</button>
+        <button class="chip" data-cat="eletronicos">🔌 Eletrônicos</button>
+        <button class="chip" data-cat="cursos">📚 Cursos</button>
+        <button class="chip" data-cat="automoveis">🚗 Automóveis</button>
+        <button class="chip" data-cat="pessoal">🧭 Pessoal</button>
+      </div>
     </div>
 
-    <section class="kpis">
-      <div class="kpi">
-        <div class="lbl">Previsto total</div>
-        <div class="val mono" id="kPrev">R$ 0,00</div>
-      </div>
-      <div class="kpi ok">
-        <div class="lbl">Realizado / Pago</div>
-        <div class="val mono" id="kReal">R$ 0,00</div>
-      </div>
-      <div class="kpi gold">
-        <div class="lbl">Restante</div>
-        <div class="val mono" id="kLeft">R$ 0,00</div>
-      </div>
-      <div class="kpi">
-        <div class="lbl">Pendentes / Concluídos</div>
-        <div class="val mono" id="kRatio">0 / 0</div>
-      </div>
-    </section>
+    <section class="kpis" id="kpis"></section>
 
-    <section class="progress-strip">
-      <div class="bar-card">
-        <div class="bar-top"><span>Execução financeira</span><span class="mono" id="bFinTxt">0%</span></div>
-        <div class="track"><div class="fill gold" id="bFin"></div></div>
-      </div>
-      <div class="bar-card">
-        <div class="bar-top"><span>Projetos concluídos</span><span class="mono" id="bDoneTxt">0%</span></div>
-        <div class="track"><div class="fill ok" id="bDone"></div></div>
-      </div>
-    </section>
+    <main id="viewContainer"></main>
 
-    <section class="filters">
-      <input class="search" id="qSearch" placeholder="Buscar por título, nota, pedreiro ou item..." oninput="render()" />
-      <select id="fCat" onchange="render()"><option value="todas">Todas categorias</option></select>
-      <select id="fPrio" onchange="render()">
-        <option value="todas">Todos</option>
-        <option value="sim">Só prioridades</option>
-        <option value="nao">Só normais</option>
-      </select>
-    </section>
-
-    <main id="view"></main>
+    <footer class="footer-bar">
+      <div class="status-dot">
+        <span class="dot" id="backupDot"></span>
+        <span id="backupText">JSON: sem exportação registrada</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button id="btnExportFoot" class="btn btn-sm">Exportar JSON</button>
+        <label class="btn btn-sm" style="margin:0;">
+          Importar <input id="importFileFoot" type="file" accept="application/json" hidden />
+        </label>
+      </div>
+    </footer>
   </div>
 
-  <div class="backdrop" id="backdrop">
-    <div class="modal">
+  <nav class="dock" id="dockNav">
+    <button class="active" data-tab="painel">Painel</button>
+    <button data-tab="prioridades">Priorid.</button>
+    <button data-tab="obras">Obras</button>
+    <button data-tab="grade">Grade</button>
+    <button id="dockNew">+ Novo</button>
+  </nav>
+
+  <div class="toast" id="toast">
+    <span id="toastMsg">Item removido</span>
+    <button class="btn btn-sm btn-primary" id="btnUndo">Desfazer</button>
+  </div>
+
+  <dialog id="modal">
+    <form id="projectForm" method="dialog">
       <div class="modal-head">
-        <h2 class="serif" id="mTitle" style="font-size:1.35rem;">Novo plano</h2>
-        <button onclick="closeModal()">Fechar</button>
+        <strong id="modalTitle">Novo Projeto</strong>
+        <button type="button" class="btn btn-sm btn-ghost" id="btnCloseModal">Fechar</button>
       </div>
-      <form id="form" onsubmit="saveProject(event)">
-        <input type="hidden" id="editId" />
-        <input type="hidden" id="dtCreated" />
-        <input type="hidden" id="dtCompleted" />
-        <div class="fgrid">
-          <div class="field full">
-            <label>Título *</label>
-            <input id="titulo" required placeholder="Ex: Área gourmet da garagem" />
-          </div>
+      <div class="modal-body">
+        <input type="hidden" id="fId" />
+        <div class="grid-2">
+          <label>Título *
+            <input id="fTitle" class="input" required placeholder="Ex.: Cobertura da garagem" />
+          </label>
+          <label>Categoria
+            <select id="fCategory" class="select">
+              <option value="obras">Obras</option>
+              <option value="casa">Casa</option>
+              <option value="eletronicos">Eletrônicos</option>
+              <option value="cursos">Cursos</option>
+              <option value="automoveis">Automóveis</option>
+              <option value="pessoal">Pessoal</option>
+            </select>
+          </label>
+        </div>
 
-          <div class="field">
-            <label>Categoria</label>
-            <select id="categoria" onchange="toggleObraFields()"></select>
-          </div>
+        <div class="grid-2">
+          <label>Valor previsto (R$)
+            <input id="fPrevisto" class="input" type="number" step="0.01" min="0" value="0" />
+          </label>
+          <label>Valor realizado / pago (R$)
+            <input id="fRealizado" class="input" type="number" step="0.01" min="0" value="0" />
+          </label>
+        </div>
 
-          <div class="field">
-            <label>Status</label>
-            <select id="status">
+        <div class="grid-2">
+          <label>Prioridade
+            <select id="fPriority" class="select">
+              <option value="normal">Normal</option>
+              <option value="prioridade">Prioridade</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="fStatus" class="select">
               <option value="pendente">Pendente</option>
               <option value="concluido">Concluído</option>
             </select>
-          </div>
+          </label>
+        </div>
 
-          <div class="field full">
-            <label class="check-inline">
-              <input type="checkbox" id="isPrioridade" />
-              Marcar como Prioridade
+        <details open>
+          <summary>Detalhes, capa, link e obra</summary>
+          <div style="display:grid; gap:10px; margin-top:10px;">
+            <div class="grid-2">
+              <label>URL da foto de capa
+                <input id="fCover" class="input" type="url" placeholder="https://..." />
+              </label>
+              <label>Link de compra / referência
+                <input id="fLink" class="input" type="url" placeholder="https://..." />
+              </label>
+            </div>
+            <img id="coverPreview" class="preview-img" alt="Prévia da capa" />
+
+            <label>Observações
+              <textarea id="fNotes" placeholder="Escopo, fornecedor, etapa atual..."></textarea>
             </label>
-          </div>
 
-          <div class="field full">
-            <label>Foto (URL direta de imagem)</label>
-            <input id="fotoUrl" placeholder="https://..." oninput="updatePreview()" />
-            <div class="preview-box" id="fotoPreview">Sem prévia de foto</div>
-          </div>
-
-          <div class="field full">
-            <label>Link para compra online</label>
-            <input id="buyUrl" placeholder="https://mercadolivre.com.br/... ou loja" />
-          </div>
-
-          <div class="obra-fields" id="obraFields">
-            <div class="title">Detalhes de Obra / Construção</div>
-            <div class="field">
-              <label>Etapa</label>
-              <input id="obraEtapa" placeholder="Ex: Cobertura / Acabamento" />
+            <div id="obraFields" style="display:grid; gap:10px;">
+              <div class="grid-2">
+                <label>Mão de obra (R$)
+                  <input id="fLabor" class="input" type="number" step="0.01" min="0" value="0" />
+                </label>
+                <label>Legado / lançado anteriormente (R$)
+                  <input id="fLegacy" class="input" type="number" step="0.01" min="0" value="0" />
+                </label>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:12px; color:var(--muted);">Materiais de obra</span>
+                  <button type="button" class="btn btn-sm" id="btnAddMat">+ Material</button>
+                </div>
+                <div id="materialsList"></div>
+              </div>
             </div>
-            <div class="field">
-              <label>Responsável / Pedreiro</label>
-              <input id="obraResp" placeholder="Nome ou equipe" />
-            </div>
-            <div class="field">
-              <label>Área / Medida</label>
-              <input id="obraArea" placeholder="Ex: 5,5m x 6m (33 m²)" />
-            </div>
-            <div class="field">
-              <label>Mão de obra (R$)</label>
-              <input type="number" step="0.01" min="0" id="obraMao" placeholder="0.00" />
-            </div>
-          </div>
 
-          <div class="field">
-            <label>Valor previsto manual (R$)</label>
-            <input type="number" step="0.01" min="0" id="vPrev" placeholder="0.00" />
+            <div id="auditLogBox" style="font-size:11.5px; color:var(--muted);"></div>
           </div>
-
-          <div class="field">
-            <label>Valor pago/realizado manual (R$)</label>
-            <input type="number" step="0.01" min="0" id="vReal" placeholder="0.00" />
-          </div>
-
-          <div class="field full">
-            <label>Notas</label>
-            <textarea id="notas" rows="2" placeholder="Medidas, especificações, observações..."></textarea>
-          </div>
-
-          <div class="field full">
-            <label>Itens / Materiais (com valor e link de compra opcional)</label>
-            <div class="items-editor">
-              <div id="itemsEditor"></div>
-              <button type="button" onclick="addItemRow()">+ Adicionar item</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="modal-foot">
-          <button type="button" onclick="closeModal()">Cancelar</button>
-          <button type="submit" class="btn-gold">Salvar plano</button>
-        </div>
-      </form>
-    </div>
-  </div>
+        </details>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="btnCancelModal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
 
   <script>
-    const CATS = [
-      { id: "Obra / Construção", sym: "🏗️" },
-      { id: "Casa & Móveis", sym: "🛋️" },
-      { id: "Automóvel", sym: "🚗" },
-      { id: "Eletrônicos", sym: "⚡" },
-      { id: "Cursos & Skills", sym: "◈" },
-      { id: "Patrimônio & Metais", sym: "❖" },
-      { id: "Pessoal", sym: "✦" }
-    ];
-    const KEY = "studio_planos_v3";
-    let tab = "painel";
-    let items = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("studio_planos_v2") || "[]");
+    const STORAGE_KEY = "plano_projetos_v21_state";
+    const SCHEMA_VERSION = 2.1;
 
-    const todayISO = () => new Date().toISOString().slice(0, 10);
-    const fmtDate = d => d ? d.split("-").reverse().join("/") : "";
-    const symOf = cat => (CATS.find(c => c.id === cat)?.sym || "✦");
-    const brl = v => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    const save = () => {
-      localStorage.setItem(KEY, JSON.stringify(items));
-      syncMeta.textContent = `${items.length} plano(s) · salvo`;
+    const CAT_LABELS = {
+      obras: "🏗 Obras",
+      casa: "🏡 Casa",
+      eletronicos: "🔌 Eletrônicos",
+      cursos: "📚 Cursos",
+      automoveis: "🚗 Automóveis",
+      pessoal: "🧭 Pessoal"
     };
-    const esc = s => String(s || "").replace(/"/g, "&quot;");
 
-    function initSelects() {
-      const opts = CATS.map(c => `<option value="${c.id}">${c.sym} ${c.id}</option>`).join("");
-      categoria.innerHTML = opts;
-      fCat.innerHTML = `<option value="todas">Todas categorias</option>` + opts;
+    const defaultState = () => ({
+      schemaVersion: SCHEMA_VERSION,
+      updatedAt: new Date().toISOString(),
+      lastExportAt: null,
+      dirtyBackup: false,
+      items: [
+        {
+          id: "demo-1",
+          title: "Reforma da cozinha e bancada",
+          category: "obras",
+          priority: "prioridade",
+          status: "pendente",
+          previsto: 18000,
+          realizadoManual: 0,
+          labor: 3200,
+          legacy: 1500,
+          materials: [
+            { name: "Porcelanato acetinado", value: 4100, done: true },
+            { name: "Argamassa e rejunte", value: 950, done: false }
+          ],
+          cover: "",
+          link: "",
+          notes: "Priorizar fechamento de materiais antes da mão de obra.",
+          createdAt: new Date().toISOString(),
+          completedAt: null,
+          history: []
+        },
+        {
+          id: "demo-2",
+          title: "Plano do automóvel",
+          category: "automoveis",
+          priority: "normal",
+          status: "pendente",
+          previsto: 52000,
+          realizadoManual: 12000,
+          labor: 0,
+          legacy: 0,
+          materials: [],
+          cover: "",
+          link: "",
+          notes: "Reserva acumulada para troca.",
+          createdAt: new Date().toISOString(),
+          completedAt: null,
+          history: []
+        }
+      ]
+    });
+
+    function uid() {
+      return "p-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
     }
 
-    function toggleObraFields() {
-      obraFields.classList.toggle("show", categoria.value === "Obra / Construção");
+    function fmtBRL(v) {
+      return (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
-    function updatePreview() {
-      const url = fotoUrl.value.trim();
-      fotoPreview.innerHTML = url
-        ? `<img src="${esc(url)}" alt="Prévia" onerror="this.parentElement.textContent='URL inválida ou bloqueada'" />`
-        : "Sem prévia de foto";
+    function fmtDate(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString("pt-BR");
     }
 
-    function switchTab(t) {
-      tab = t;
-      document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.dataset.tab === t));
+    function num(v) {
+      const n = Number(v);
+      return Number.isFinite(n) && n >= 0 ? n : 0;
+    }
+
+    // Função pura centralizada de cálculo
+    function calcValores(item) {
+      const previsto = num(item.previsto);
+      if (item.category === "obras") {
+        const mats = Array.isArray(item.materials) ? item.materials : [];
+        const matDone = mats.reduce((acc, m) => acc + (m.done ? num(m.value) : 0), 0);
+        const matTotal = mats.reduce((acc, m) => acc + num(m.value), 0);
+        const labor = num(item.labor);
+        const legacy = num(item.legacy);
+        const realizado = item.status === "concluido"
+          ? Math.max(matTotal + labor + legacy, num(item.realizadoManual))
+          : matDone + labor + legacy;
+        const pct = previsto > 0 ? Math.min(100, Math.round((realizado / previsto) * 100)) : (item.status === "concluido" ? 100 : 0);
+        return { previsto, realizado, matDone, matTotal, labor, legacy, pct };
+      }
+      const realizado = num(item.realizadoManual);
+      const pct = previsto > 0 ? Math.min(100, Math.round((realizado / previsto) * 100)) : (item.status === "concluido" ? 100 : 0);
+      return { previsto, realizado, matDone: 0, matTotal: 0, labor: 0, legacy: 0, pct };
+    }
+
+    function migrateAndValidate(raw) {
+      const base = defaultState();
+      if (!raw || typeof raw !== "object" || !Array.isArray(raw.items)) return base;
+      const items = raw.items.map((it) => ({
+        id: String(it.id || uid()),
+        title: String(it.title || "Sem título").trim(),
+        category: Object.keys(CAT_LABELS).includes(it.category) ? it.category : "pessoal",
+        priority: it.priority === "prioridade" ? "prioridade" : "normal",
+        status: it.status === "concluido" ? "concluido" : "pendente",
+        previsto: num(it.previsto),
+        realizadoManual: num(it.realizadoManual ?? it.realizado),
+        labor: num(it.labor ?? it.maoDeObra),
+        legacy: num(it.legacy ?? it.legado),
+        materials: Array.isArray(it.materials)
+          ? it.materials.map((m) => ({
+              name: String(m.name || "").trim(),
+              value: num(m.value),
+              done: Boolean(m.done)
+            }))
+          : [],
+        cover: typeof it.cover === "string" ? it.cover : "",
+        link: typeof it.link === "string" ? it.link : "",
+        notes: typeof it.notes === "string" ? it.notes : "",
+        createdAt: it.createdAt || new Date().toISOString(),
+        completedAt: it.completedAt || null,
+        history: Array.isArray(it.history) ? it.history.slice(-15) : []
+      }));
+      return {
+        schemaVersion: SCHEMA_VERSION,
+        updatedAt: raw.updatedAt || new Date().toISOString(),
+        lastExportAt: raw.lastExportAt || null,
+        dirtyBackup: Boolean(raw.dirtyBackup),
+        items
+      };
+    }
+
+    let state = (() => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? migrateAndValidate(JSON.parse(saved)) : defaultState();
+      } catch {
+        return defaultState();
+      }
+    })();
+
+    let ui = {
+      tab: "painel",
+      cat: "todas",
+      search: "",
+      sort: "recent",
+      lastDeleted: null,
+      toastTimer: null
+    };
+
+    function persist(markDirty = true) {
+      state.updatedAt = new Date().toISOString();
+      if (markDirty) state.dirtyBackup = true;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       render();
     }
 
-    function calc(p) {
-      const mao = p.categoria === "Obra / Construção" ? (Number(p.obra?.mao) || 0) : 0;
-      if (p.itens?.length) {
-        const prevItens = p.itens.reduce((s, i) => s + (Number(i.valor) || 0), 0);
-        const realItens = p.status === "concluido"
-          ? prevItens
-          : p.itens.reduce((s, i) => s + (i.feito ? (Number(i.valor) || 0) : 0), 0);
-        const prev = prevItens + mao;
-        const real = p.status === "concluido" ? prev : realItens + (Number(p.vReal) || 0);
-        return { prev, real };
-      }
-      const prev = (Number(p.vPrev) || 0) + mao;
-      const real = p.status === "concluido"
-        ? (Number(p.vReal) > 0 ? Number(p.vReal) : prev)
-        : (Number(p.vReal) || 0);
-      return { prev, real };
-    }
-
-    function toggleItem(pid, idx) {
-      const p = items.find(x => x.id === pid);
-      if (!p?.itens?.[idx]) return;
-      p.itens[idx].feito = !p.itens[idx].feito;
-      save(); render();
-    }
-
-    function toggleStatus(pid) {
-      const p = items.find(x => x.id === pid);
-      if (!p) return;
-      if (p.status === "concluido") {
-        p.status = "pendente";
-        p.dtCompleted = "";
-      } else {
-        p.status = "concluido";
-        p.dtCompleted = todayISO();
-        if (p.itens?.length) p.itens.forEach(i => i.feito = true);
-      }
-      save(); render();
-    }
-
-    function togglePrio(pid) {
-      const p = items.find(x => x.id === pid);
-      if (!p) return;
-      p.prioridade = !p.prioridade;
-      save(); render();
-    }
-
-    function duplicateProject(pid) {
-      const p = items.find(x => x.id === pid);
-      if (!p) return;
-      const copy = JSON.parse(JSON.stringify(p));
-      copy.id = String(Date.now());
-      copy.titulo = `${p.titulo} (Cópia)`;
-      copy.status = "pendente";
-      copy.dtCreated = todayISO();
-      copy.dtCompleted = "";
-      if (copy.itens) copy.itens.forEach(i => i.feito = false);
-      items.unshift(copy);
-      save(); render();
-    }
-
-    function delProject(pid) {
-      if (!confirm("Excluir este plano?")) return;
-      items = items.filter(x => x.id !== pid);
-      save(); render();
-    }
-
-    function openModal(id = null) {
-      form.reset();
-      editId.value = "";
-      dtCreated.value = todayISO();
-      dtCompleted.value = "";
-      itemsEditor.innerHTML = "";
-      if (id) {
-        const p = items.find(x => x.id === id);
-        if (!p) return;
-        mTitle.textContent = "Editar plano";
-        editId.value = p.id;
-        dtCreated.value = p.dtCreated || todayISO();
-        dtCompleted.value = p.dtCompleted || "";
-        titulo.value = p.titulo || "";
-        categoria.value = p.categoria || CATS[0].id;
-        isPrioridade.checked = Boolean(p.prioridade);
-        status.value = p.status || "pendente";
-        fotoUrl.value = p.fotoUrl || "";
-        buyUrl.value = p.buyUrl || "";
-        obraEtapa.value = p.obra?.etapa || "";
-        obraResp.value = p.obra?.resp || "";
-        obraArea.value = p.obra?.area || "";
-        obraMao.value = p.obra?.mao || "";
-        vPrev.value = p.vPrev || "";
-        vReal.value = p.vReal || "";
-        notas.value = p.notas || "";
-        (p.itens || []).forEach(i => addItemRow(i.nome, i.valor, i.url, i.feito));
-      } else {
-        mTitle.textContent = "Novo plano";
-      }
-      toggleObraFields();
-      updatePreview();
-      backdrop.classList.add("open");
-    }
-
-    const closeModal = () => backdrop.classList.remove("open");
-
-    function addItemRow(nome = "", valor = "", url = "", feito = false) {
-      const row = document.createElement("div");
-      row.className = "item-row";
-      row.dataset.feito = feito ? "1" : "0";
-      row.innerHTML = `
-        <input class="i-nome" placeholder="Material / item" value="${esc(nome)}" />
-        <input type="number" step="0.01" min="0" class="i-val" placeholder="R$" value="${valor}" />
-        <input class="i-url" placeholder="Link compra (opcional)" value="${esc(url)}" />
-        <button type="button" class="btn-danger" onclick="this.parentElement.remove()">×</button>
-      `;
-      itemsEditor.appendChild(row);
-    }
-
-    function saveProject(e) {
-      e.preventDefault();
-      const id = editId.value || String(Date.now());
-      const st = status.value;
-      const completedDate = st === "concluido" ? (dtCompleted.value || todayISO()) : "";
-
-      const itens = [...itemsEditor.querySelectorAll(".item-row")].map(r => ({
-        nome: r.querySelector(".i-nome").value.trim(),
-        valor: Number(r.querySelector(".i-val").value) || 0,
-        url: r.querySelector(".i-url").value.trim(),
-        feito: r.dataset.feito === "1"
-      })).filter(i => i.nome);
-
-      const data = {
-        id,
-        titulo: titulo.value.trim(),
-        categoria: categoria.value,
-        prioridade: isPrioridade.checked,
-        status: st,
-        dtCreated: dtCreated.value || todayISO(),
-        dtCompleted: completedDate,
-        fotoUrl: fotoUrl.value.trim(),
-        buyUrl: buyUrl.value.trim(),
-        obra: {
-          etapa: obraEtapa.value.trim(),
-          resp: obraResp.value.trim(),
-          area: obraArea.value.trim(),
-          mao: Number(obraMao.value) || 0
-        },
-        vPrev: Number(vPrev.value) || 0,
-        vReal: Number(vReal.value) || 0,
-        notas: notas.value.trim(),
-        itens
-      };
-      if (data.status === "concluido" && data.itens.length) data.itens.forEach(i => i.feito = true);
-
-      const idx = items.findIndex(x => x.id === id);
-      if (idx >= 0) items[idx] = data; else items.unshift(data);
-      save(); closeModal(); render();
-    }
-
-    function cardHTML(p) {
-      const { prev, real } = calc(p);
-      const pct = prev > 0 ? Math.min(100, Math.round((real / prev) * 100)) : (p.status === "concluido" ? 100 : 0);
-      const sym = symOf(p.categoria);
-      const isPrio = Boolean(p.prioridade);
-      const done = p.status === "concluido";
-      const doneItems = (p.itens || []).filter(i => i.feito).length;
-
-      return `
-        <article class="card ${isPrio ? "is-prio" : ""}">
-          <div class="cover">
-            ${p.fotoUrl
-              ? `<img src="${esc(p.fotoUrl)}" alt="${esc(p.titulo)}" onerror="this.parentElement.innerHTML='<div class=\\'cover-placeholder\\'><span class=\\'glyph\\'>${sym}</span><span>Imagem indisponível</span></div>'" />`
-              : `<div class="cover-placeholder"><span class="glyph">${sym}</span><span>${esc(p.categoria)}</span></div>`
-            }
-            <span class="cover-status ${done ? "done" : ""}">${done ? "Concluído" : "Pendente"}</span>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="cat-badge">${sym} ${p.categoria}</span>
-              <span class="prio-pill ${isPrio ? "on" : ""}">${isPrio ? "★ Prioridade" : "Normal"}</span>
-            </div>
-            <h3>${p.titulo}</h3>
-
-            <div class="dates-row mono">
-              <span class="date-chip">Inclusão: ${fmtDate(p.dtCreated) || "—"}</span>
-              ${done && p.dtCompleted ? `<span class="date-chip done">Conclusão: ${fmtDate(p.dtCompleted)}</span>` : ""}
-            </div>
-
-            ${p.categoria === "Obra / Construção" ? `
-              <div class="obra-box">
-                <div><span>Etapa</span>${p.obra?.etapa || "—"}</div>
-                <div><span>Responsável</span>${p.obra?.resp || "—"}</div>
-                <div><span>Área</span>${p.obra?.area || "—"}</div>
-                <div><span>Mão de obra</span><strong class="mono">${brl(p.obra?.mao)}</strong></div>
-              </div>
-            ` : ""}
-
-            <div>
-              <div class="money-line mono">
-                <span class="real">Pago: ${brl(real)}</span>
-                <span class="prev">Prev: ${brl(prev)} · ${pct}%</span>
-              </div>
-              <div class="track"><div class="fill ${done ? "ok" : "gold"}" style="width:${pct}%"></div></div>
-            </div>
-
-            ${p.notas ? `<p class="notes">${p.notas}</p>` : ""}
-
-            ${p.itens?.length ? `
-              <div class="chk-list">
-                <div class="chk-head"><span>Checklist</span><span class="mono">${doneItems}/${p.itens.length}</span></div>
-                ${p.itens.map((it, idx) => `
-                  <div class="chk-row ${it.feito ? "done" : ""}">
-                    <label>
-                      <input type="checkbox" ${it.feito ? "checked" : ""} onchange="toggleItem('${p.id}',${idx})" />
-                      <span class="nm">${it.nome}</span>
-                    </label>
-                    ${it.url ? `<a class="mini-link" href="${esc(it.url)}" target="_blank" rel="noopener">Comprar</a>` : ""}
-                    <span class="mono" style="color:var(--muted);">${brl(it.valor)}</span>
-                  </div>
-                `).join("")}
-              </div>
-            ` : ""}
-
-            <div class="card-foot">
-              <button class="${done ? "" : "btn-ok"}" onclick="toggleStatus('${p.id}')">
-                ${done ? "Reabrir" : "Concluir"}
-              </button>
-              <button onclick="togglePrio('${p.id}')">${isPrio ? "Normal" : "★ Prioridade"}</button>
-              ${p.buyUrl ? `<a class="btn" href="${esc(p.buyUrl)}" target="_blank" rel="noopener">↗ Comprar</a>` : ""}
-              <button onclick="openModal('${p.id}')">Editar</button>
-              <button onclick="duplicateProject('${p.id}')">Duplicar</button>
-              <button class="btn-danger" onclick="delProject('${p.id}')">Excluir</button>
-            </div>
-          </div>
-        </article>`;
-    }
-
-    function render() {
-      let prevSum = 0, realSum = 0, done = 0;
-      items.forEach(p => {
-        const t = calc(p);
-        prevSum += t.prev; realSum += t.real;
-        if (p.status === "concluido") done++;
-      });
-      const pend = items.length - done;
-      const finPct = prevSum > 0 ? Math.min(100, Math.round((realSum / prevSum) * 100)) : 0;
-      const donePct = items.length > 0 ? Math.round((done / items.length) * 100) : 0;
-
-      kPrev.textContent = brl(prevSum);
-      kReal.textContent = brl(realSum);
-      kLeft.textContent = brl(Math.max(0, prevSum - realSum));
-      kRatio.textContent = `${pend} / ${done}`;
-      bFinTxt.textContent = `${finPct}%`; bFin.style.width = `${finPct}%`;
-      bDoneTxt.textContent = `${donePct}%`; bDone.style.width = `${donePct}%`;
-      syncMeta.textContent = `${items.length} plano(s) · salvo`;
-
-      cPainel.textContent = items.length;
-      cPrio.textContent = items.filter(p => p.prioridade && p.status !== "concluido").length;
-      cObras.textContent = items.filter(p => p.categoria === "Obra / Construção").length;
-      cTodos.textContent = items.length;
-
-      const q = qSearch.value.trim().toLowerCase();
-      const filtered = items.filter(p => {
-        if (fCat.value !== "todas" && p.categoria !== fCat.value) return false;
-        if (fPrio.value === "sim" && !p.prioridade) return false;
-        if (fPrio.value === "nao" && p.prioridade) return false;
+    function filteredItems() {
+      const q = ui.search.trim().toLowerCase();
+      let list = state.items.filter((it) => {
+        if (ui.cat !== "todas" && it.category !== ui.cat) return false;
+        if (ui.tab === "prioridades" && it.priority !== "prioridade") return false;
+        if (ui.tab === "obras" && it.category !== "obras") return false;
         if (!q) return true;
-        const hay = [p.titulo, p.categoria, p.notas, p.obra?.resp, p.obra?.etapa, ...(p.itens || []).map(i => i.nome)].join(" ").toLowerCase();
+        const hay = [it.title, it.notes, CAT_LABELS[it.category], ...(it.materials || []).map((m) => m.name)]
+          .join(" ")
+          .toLowerCase();
         return hay.includes(q);
       });
 
-      if (tab === "painel") {
-        const pendentes = filtered.filter(p => p.status !== "concluido");
-        const concluidos = filtered.filter(p => p.status === "concluido");
-        view.innerHTML = `
-          <div class="split-panel">
-            <div class="col-box">
-              <div class="col-head">
-                <h2><span style="color:var(--gold-bright);">●</span> Pendentes</h2>
-                <span class="mono" style="color:var(--muted);">${pendentes.length}</span>
-              </div>
-              <div class="grid">${pendentes.length ? pendentes.map(cardHTML).join("") : `<div class="empty">Nenhum plano pendente.</div>`}</div>
-            </div>
-            <div class="col-box">
-              <div class="col-head">
-                <h2><span style="color:var(--emerald);">●</span> Concluídos</h2>
-                <span class="mono" style="color:var(--muted);">${concluidos.length}</span>
-              </div>
-              <div class="grid">${concluidos.length ? concluidos.map(cardHTML).join("") : `<div class="empty">Nada concluído ainda.</div>`}</div>
-            </div>
-          </div>`;
-        return;
-      }
+      list.sort((a, b) => {
+        if (ui.sort === "prio") {
+          const pa = a.priority === "prioridade" ? 1 : 0;
+          const pb = b.priority === "prioridade" ? 1 : 0;
+          if (pb !== pa) return pb - pa;
+        }
+        if (ui.sort === "previsto_desc") return num(b.previsto) - num(a.previsto);
+        if (ui.sort === "realizado_desc") return calcValores(b).realizado - calcValores(a).realizado;
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      });
 
-      if (tab === "prioridades") {
-        const prios = filtered.filter(p => p.prioridade);
-        view.innerHTML = prios.length
-          ? `<div class="grid">${prios.map(cardHTML).join("")}</div>`
-          : `<div class="empty">Nenhum plano marcado como prioridade.</div>`;
-        return;
-      }
-
-      if (tab === "obras") {
-        const obras = filtered.filter(p => p.categoria === "Obra / Construção");
-        view.innerHTML = obras.length
-          ? `<div class="grid">${obras.map(cardHTML).join("")}</div>`
-          : `<div class="empty">Nenhuma obra cadastrada ainda.</div>`;
-        return;
-      }
-
-      view.innerHTML = filtered.length
-        ? `<div class="grid">${filtered.map(cardHTML).join("")}</div>`
-        : `<div class="empty">Nenhum plano encontrado.</div>`;
+      return list;
     }
 
-    function exportJSON() {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(items, null, 2)], { type: "application/json" }));
-      a.download = `planos-studio-${todayISO()}.json`;
-      a.click();
+    function renderKPIs() {
+      const totalPrev = state.items.reduce((s, i) => s + calcValores(i).previsto, 0);
+      const totalReal = state.items.reduce((s, i) => s + calcValores(i).realizado, 0);
+      const ativos = state.items.filter((i) => i.status !== "concluido").length;
+      const concluidos = state.items.filter((i) => i.status === "concluido").length;
+      const pctGeral = totalPrev > 0 ? Math.min(100, Math.round((totalReal / totalPrev) * 100)) : 0;
+
+      document.getElementById("kpis").innerHTML = `
+        <div class="kpi">
+          <div>
+            <div class="kpi-label">Total Planejado</div>
+            <div class="kpi-val">${fmtBRL(totalPrev)}</div>
+            <div class="kpi-sub">${state.items.length} registros</div>
+          </div>
+        </div>
+        <div class="kpi">
+          <div>
+            <div class="kpi-label">Total Realizado</div>
+            <div class="kpi-val">${fmtBRL(totalReal)}</div>
+            <div class="kpi-sub">${concluidos} concluídos</div>
+          </div>
+          <div class="ring" style="--pct:${pctGeral}"><span>${pctGeral}%</span></div>
+        </div>
+        <div class="kpi">
+          <div>
+            <div class="kpi-label">Projetos Ativos</div>
+            <div class="kpi-val">${ativos}</div>
+            <div class="kpi-sub">${state.items.filter((i) => i.priority === "prioridade").length} prioridade</div>
+          </div>
+        </div>
+        <div class="kpi">
+          <div>
+            <div class="kpi-label">Obras Ativas</div>
+            <div class="kpi-val">${state.items.filter((i) => i.category === "obras" && i.status !== "concluido").length}</div>
+            <div class="kpi-sub">Schema v${state.schemaVersion}</div>
+          </div>
+        </div>
+      `;
     }
 
-    function importJSON(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (!Array.isArray(parsed)) throw 0;
-          items = parsed; save(); render();
-        } catch { alert("JSON inválido."); }
+    function cardHTML(it) {
+      const v = calcValores(it);
+      const cover = it.cover
+        ? `<img class="card-cover" src="${escapeAttr(it.cover)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
+        : "";
+      const obraBreakdown = it.category === "obras"
+        ? `<div class="meta-dates">Mat: ${fmtBRL(v.matDone)}/${fmtBRL(v.matTotal)} · Mão obra: ${fmtBRL(v.labor)} · Legado: ${fmtBRL(v.legacy)}</div>`
+        : "";
+
+      return `
+        <article class="card">
+          ${cover}
+          <div class="card-body">
+            <div class="card-top">
+              <span class="badge">${CAT_LABELS[it.category]}</span>
+              <span class="badge ${it.status === "concluido" ? "done" : (it.priority === "prioridade" ? "prio" : "")}">
+                ${it.status === "concluido" ? "Concluído" : (it.priority === "prioridade" ? "Prioridade" : "Normal")}
+              </span>
+            </div>
+            <h3 class="card-title">${escapeHTML(it.title)}</h3>
+            <div class="bar"><i style="width:${v.pct}%"></i></div>
+            <div class="money-row">
+              <span>Prev: <strong>${fmtBRL(v.previsto)}</strong></span>
+              <span>Real: <strong>${fmtBRL(v.realizado)}</strong> (${v.pct}%)</span>
+            </div>
+            ${obraBreakdown}
+            <div class="meta-dates">
+              <span>Inclusão: ${fmtDate(it.createdAt)}</span>
+              ${it.completedAt ? `<span>Conclusão: ${fmtDate(it.completedAt)}</span>` : ""}
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-sm" onclick="toggleDone('${it.id}')">${it.status === "concluido" ? "Reabrir" : "Concluir"}</button>
+              <button class="btn btn-sm" onclick="openModal('${it.id}')">Editar</button>
+              ${it.link ? `<a class="btn btn-sm btn-ghost" href="${escapeAttr(it.link)}" target="_blank" rel="noopener">Link</a>` : ""}
+              <button class="btn btn-sm btn-danger" onclick="removeItem('${it.id}')">Excluir</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      renderKPIs();
+
+      document.querySelectorAll("#tabBar .chip, #dockNav button[data-tab]").forEach((el) => {
+        el.classList.toggle("active", el.dataset.tab === ui.tab);
+      });
+      document.querySelectorAll("#catChips .chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.cat === ui.cat);
+      });
+
+      const list = filteredItems();
+      const container = document.getElementById("viewContainer");
+
+      if (ui.tab === "grade") {
+        const cats = Object.keys(CAT_LABELS);
+        const rows = cats.map((c) => {
+          const items = state.items.filter((i) => i.category === c);
+          const prev = items.reduce((s, i) => s + calcValores(i).previsto, 0);
+          const real = items.reduce((s, i) => s + calcValores(i).realizado, 0);
+          const diff = real - prev;
+          return `
+            <tr>
+              <td>${CAT_LABELS[c]}</td>
+              <td>${items.length}</td>
+              <td>${fmtBRL(prev)}</td>
+              <td>${fmtBRL(real)}</td>
+              <td style="color:${diff > 0 ? "var(--warn)" : "var(--accent)"}">${fmtBRL(diff)}</td>
+            </tr>
+          `;
+        }).join("");
+
+        container.innerHTML = `
+          <div class="section-box">
+            <div class="section-head"><h2>Comparativo por Categoria</h2></div>
+            <table>
+              <thead>
+                <tr><th>Categoria</th><th>Itens</th><th>Previsto</th><th>Realizado</th><th>Diferença</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      } else if (ui.tab === "painel") {
+        const pending = list.filter((i) => i.status !== "concluido");
+        const done = list.filter((i) => i.status === "concluido");
+        container.innerHTML = `
+          <div class="split">
+            <section class="section-box">
+              <div class="section-head"><h2>Pendentes (${pending.length})</h2></div>
+              <div class="cards">${pending.map(cardHTML).join("") || `<p style="color:var(--muted)">Nenhum projeto pendente.</p>`}</div>
+            </section>
+            <section class="section-box">
+              <div class="section-head"><h2>Concluídos (${done.length})</h2></div>
+              <div class="cards">${done.map(cardHTML).join("") || `<p style="color:var(--muted)">Nenhum projeto concluído.</p>`}</div>
+            </section>
+          </div>
+        `;
+      } else {
+        const title = ui.tab === "prioridades" ? "Prioridades" : "Obras";
+        container.innerHTML = `
+          <section class="section-box">
+            <div class="section-head"><h2>${title} (${list.length})</h2></div>
+            <div class="cards">${list.map(cardHTML).join("") || `<p style="color:var(--muted)">Nada encontrado.</p>`}</div>
+          </section>
+        `;
+      }
+
+      document.getElementById("metaStatus").textContent =
+        `Atualizado em ${fmtDate(state.updatedAt)} · ${state.items.length} planos`;
+
+      const dot = document.getElementById("backupDot");
+      const txt = document.getElementById("backupText");
+      dot.classList.toggle("warn", state.dirtyBackup);
+      txt.textContent = state.lastExportAt
+        ? `Último JSON: ${fmtDate(state.lastExportAt)}${state.dirtyBackup ? " (alterações pendentes)" : " (sincronizado)"}`
+        : "JSON: sem exportação registrada";
+    }
+
+    function toggleDone(id) {
+      const it = state.items.find((x) => x.id === id);
+      if (!it) return;
+      const prevReal = calcValores(it).realizado;
+      if (it.status === "concluido") {
+        it.status = "pendente";
+        it.completedAt = null;
+        it.history.push({ at: new Date().toISOString(), msg: "Reaberto" });
+      } else {
+        it.status = "concluido";
+        it.completedAt = new Date().toISOString();
+        if (it.category !== "obras" && num(it.realizadoManual) === 0 && num(it.previsto) > 0) {
+          it.realizadoManual = num(it.previsto);
+        }
+        const nowReal = calcValores(it).realizado;
+        it.history.push({ at: new Date().toISOString(), msg: `Concluído (${fmtBRL(prevReal)} → ${fmtBRL(nowReal)})` });
+      }
+      persist(true);
+    }
+
+    function removeItem(id) {
+      const idx = state.items.findIndex((x) => x.id === id);
+      if (idx === -1) return;
+      const [removed] = state.items.splice(idx, 1);
+      ui.lastDeleted = { item: removed, index: idx };
+      persist(true);
+      showToast(`"${removed.title}" removido`);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastMsg").textContent = msg;
+      el.classList.add("show");
+      clearTimeout(ui.toastTimer);
+      ui.toastTimer = setTimeout(() => el.classList.remove("show"), 6000);
+    }
+
+    document.getElementById("btnUndo").addEventListener("click", () => {
+      if (!ui.lastDeleted) return;
+      state.items.splice(ui.lastDeleted.index, 0, ui.lastDeleted.item);
+      ui.lastDeleted = null;
+      document.getElementById("toast").classList.remove("show");
+      persist(true);
+    });
+
+    // Modal
+    const modal = document.getElementById("modal");
+    function openModal(id = null) {
+      const it = id ? state.items.find((x) => x.id === id) : null;
+      document.getElementById("modalTitle").textContent = it ? "Editar Projeto" : "Novo Projeto";
+      document.getElementById("fId").value = it ? it.id : "";
+      document.getElementById("fTitle").value = it ? it.title : "";
+      document.getElementById("fCategory").value = it ? it.category : "obras";
+      document.getElementById("fPrevisto").value = it ? it.previsto : 0;
+      document.getElementById("fRealizado").value = it ? calcValores(it).realizado : 0;
+      document.getElementById("fPriority").value = it ? it.priority : "normal";
+      document.getElementById("fStatus").value = it ? it.status : "pendente";
+      document.getElementById("fCover").value = it ? it.cover : "";
+      document.getElementById("fLink").value = it ? it.link : "";
+      document.getElementById("fNotes").value = it ? it.notes : "";
+      document.getElementById("fLabor").value = it ? it.labor : 0;
+      document.getElementById("fLegacy").value = it ? it.legacy : 0;
+
+      renderMaterials(it ? it.materials : []);
+      updateCoverPreview();
+      toggleObraFields();
+
+      document.getElementById("auditLogBox").innerHTML = it && it.history?.length
+        ? "<strong>Histórico:</strong> " + it.history.slice(-4).map((h) => `${fmtDate(h.at)} — ${escapeHTML(h.msg)}`).join(" | ")
+        : "";
+
+      modal.showModal();
+    }
+
+    function toggleObraFields() {
+      const isObra = document.getElementById("fCategory").value === "obras";
+      document.getElementById("obraFields").style.display = isObra ? "grid" : "none";
+    }
+
+    function updateCoverPreview() {
+      const url = document.getElementById("fCover").value.trim();
+      const img = document.getElementById("coverPreview");
+      if (!url) { img.style.display = "none"; return; }
+      img.src = url;
+      img.style.display = "block";
+    }
+
+    function renderMaterials(mats) {
+      const box = document.getElementById("materialsList");
+      box.innerHTML = "";
+      (mats || []).forEach((m) => addMaterialRow(m));
+    }
+
+    function addMaterialRow(m = { name: "", value: 0, done: false }) {
+      const box = document.getElementById("materialsList");
+      const row = document.createElement("div");
+      row.className = "mat-row";
+      row.innerHTML = `
+        <input type="checkbox" class="m-done" ${m.done ? "checked" : ""} />
+        <input class="input m-name" placeholder="Material" value="${escapeAttr(m.name)}" />
+        <input class="input m-val" type="number" step="0.01" min="0" value="${num(m.value)}" />
+        <button type="button" class="btn btn-sm btn-danger">×</button>
+      `;
+      row.querySelector("button").addEventListener("click", () => row.remove());
+      box.appendChild(row);
+    }
+
+    document.getElementById("btnAddMat").addEventListener("click", () => addMaterialRow());
+    document.getElementById("fCategory").addEventListener("change", toggleObraFields);
+    document.getElementById("fCover").addEventListener("input", updateCoverPreview);
+    document.getElementById("btnNew").addEventListener("click", () => openModal());
+    document.getElementById("dockNew").addEventListener("click", () => openModal());
+    document.getElementById("btnCloseModal").addEventListener("click", () => modal.close());
+    document.getElementById("btnCancelModal").addEventListener("click", () => modal.close());
+
+    document.getElementById("projectForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("fId").value;
+      const existing = id ? state.items.find((x) => x.id === id) : null;
+      const materials = [...document.querySelectorAll("#materialsList .mat-row")].map((r) => ({
+        name: r.querySelector(".m-name").value.trim(),
+        value: num(r.querySelector(".m-val").value),
+        done: r.querySelector(".m-done").checked
+      })).filter((m) => m.name || m.value > 0);
+
+      const status = document.getElementById("fStatus").value;
+      const category = document.getElementById("fCategory").value;
+      const item = {
+        id: existing ? existing.id : uid(),
+        title: document.getElementById("fTitle").value.trim(),
+        category,
+        priority: document.getElementById("fPriority").value,
+        status,
+        previsto: num(document.getElementById("fPrevisto").value),
+        realizadoManual: num(document.getElementById("fRealizado").value),
+        labor: num(document.getElementById("fLabor").value),
+        legacy: num(document.getElementById("fLegacy").value),
+        materials,
+        cover: document.getElementById("fCover").value.trim(),
+        link: document.getElementById("fLink").value.trim(),
+        notes: document.getElementById("fNotes").value.trim(),
+        createdAt: existing ? existing.createdAt : new Date().toISOString(),
+        completedAt: status === "concluido" ? (existing?.completedAt || new Date().toISOString()) : null,
+        history: existing ? [...existing.history] : []
       };
-      r.readAsText(f);
-      e.target.value = "";
+
+      item.history.push({
+        at: new Date().toISOString(),
+        msg: existing ? `Editado (prev ${fmtBRL(item.previsto)})` : "Criado"
+      });
+
+      if (existing) {
+        state.items = state.items.map((x) => (x.id === id ? item : x));
+      } else {
+        state.items.unshift(item);
+      }
+      modal.close();
+      persist(true);
+    });
+
+    // Export / Import JSON
+    function exportJSON() {
+      state.lastExportAt = new Date().toISOString();
+      state.dirtyBackup = false;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `plano-projetos-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      render();
     }
 
-    initSelects();
+    function importJSON(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          state = migrateAndValidate(parsed);
+          state.dirtyBackup = false;
+          persist(false);
+          showToast("Backup JSON importado com sucesso.");
+        } catch {
+          showToast("Arquivo JSON inválido.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    document.getElementById("btnExport").addEventListener("click", exportJSON);
+    document.getElementById("btnExportFoot").addEventListener("click", exportJSON);
+    document.getElementById("importFile").addEventListener("change", (e) => importJSON(e.target.files[0]));
+    document.getElementById("importFileFoot").addEventListener("change", (e) => importJSON(e.target.files[0]));
+
+    // Navegação e filtros
+    document.querySelectorAll("#tabBar .chip, #dockNav button[data-tab]").forEach((el) => {
+      el.addEventListener("click", () => { ui.tab = el.dataset.tab; render(); });
+    });
+    document.querySelectorAll("#catChips .chip").forEach((el) => {
+      el.addEventListener("click", () => { ui.cat = el.dataset.cat; render(); });
+    });
+    document.getElementById("searchInput").addEventListener("input", (e) => { ui.search = e.target.value; render(); });
+    document.getElementById("sortSelect").addEventListener("change", (e) => { ui.sort = e.target.value; render(); });
+
+    function escapeHTML(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+    function escapeAttr(s) { return escapeHTML(s); }
+
     render();
   </script>
 </body>
