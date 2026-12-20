@@ -3,27 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Planos &amp; Projetos — Studio</title>
+  <title>Planos &amp; Projetos — Private Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #090b0f;
-      --surface: #11151c;
-      --surface-2: #171c26;
-      --line: rgba(255, 255, 255, 0.08);
-      --line-hi: rgba(255, 255, 255, 0.18);
-      --text: #f4f6fa;
-      --muted: #8f99ad;
-      --gold: #eab308;
-      --gold-soft: rgba(234, 179, 8, 0.14);
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --sky: #38bdf8;
+      --bg: #07090d;
+      --surface: rgba(16, 20, 28, 0.78);
+      --surface-solid: #10141c;
+      --surface-2: rgba(26, 32, 45, 0.88);
+      --line: rgba(255, 255, 255, 0.075);
+      --line-hi: rgba(255, 255, 255, 0.19);
+      --text: #f5f7fb;
+      --muted: #8e98ab;
+      --gold: #f0b429;
+      --gold-bright: #fcd34d;
+      --gold-soft: rgba(240, 180, 41, 0.14);
+      --emerald: #2dd4bf;
+      --emerald-soft: rgba(45, 212, 191, 0.13);
+      --sky: #60a5fa;
       --danger: #fb7185;
-      --r: 18px;
-      --r-sm: 11px;
+      --shadow-card: 0 20px 45px -24px rgba(0, 0, 0, 0.75);
+      --r: 20px;
+      --r-sm: 12px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,196 +36,248 @@
       color: var(--text);
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       background:
-        radial-gradient(1100px 520px at 10% -12%, rgba(234, 179, 8, 0.11), transparent 60%),
-        radial-gradient(900px 460px at 92% -5%, rgba(56, 189, 248, 0.08), transparent 58%),
-        radial-gradient(750px 420px at 50% 100%, rgba(16, 185, 129, 0.06), transparent 60%),
+        radial-gradient(1200px 560px at 12% -14%, rgba(240, 180, 41, 0.12), transparent 62%),
+        radial-gradient(960px 520px at 90% -8%, rgba(45, 212, 191, 0.08), transparent 60%),
+        radial-gradient(800px 460px at 50% 108%, rgba(96, 165, 250, 0.06), transparent 62%),
         var(--bg);
-      padding: 24px 16px 96px;
+      padding: 28px 18px 104px;
       -webkit-font-smoothing: antialiased;
     }
 
     .mono { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; }
-    .serif { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.02em; }
+    .serif { font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -0.025em; }
 
-    .app { max-width: 1160px; margin: 0 auto; }
+    .app { max-width: 1200px; margin: 0 auto; }
 
+    /* Header */
     .head {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-      gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 22px;
+      position: sticky; top: 12px; z-index: 20;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 16px; padding: 16px 20px; margin-bottom: 22px;
+      background: rgba(12, 15, 22, 0.72);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--line); border-radius: var(--r);
+      box-shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.85);
     }
     .kicker {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--gold); font-weight: 700; margin-bottom: 6px;
+      font-size: 0.69rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold-bright); font-weight: 700; margin-bottom: 4px;
     }
-    .kicker .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
-    h1 { font-size: clamp(1.65rem, 3.4vw, 2.3rem); line-height: 1.05; }
+    .kicker .pulse {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+    }
+    h1 { font-size: clamp(1.45rem, 2.8vw, 1.95rem); line-height: 1.08; }
     .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     button, a.btn {
-      font-family: inherit; font-size: 0.84rem; font-weight: 600; color: var(--text);
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm);
+      font-family: inherit; font-size: 0.83rem; font-weight: 600; color: var(--text);
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm);
       padding: 9px 14px; cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; gap: 7px;
-      transition: border-color 0.16s, background 0.16s, transform 0.12s;
+      transition: border-color 0.18s, background 0.18s, transform 0.14s, box-shadow 0.18s;
     }
-    button:hover, a.btn:hover { border-color: var(--line-hi); background: var(--surface-2); }
-    button:active { transform: scale(0.98); }
-    .btn-gold {
-      background: linear-gradient(135deg, #facc15, #d97706);
-      color: #090b0f; border: none;
-      box-shadow: 0 8px 24px -8px rgba(234, 179, 8, 0.45);
-    }
-    .btn-gold:hover { filter: brightness(1.06); }
-    .btn-ok { color: var(--emerald); background: var(--emerald-soft); border-color: rgba(16,185,129,0.28); }
-    .btn-danger { color: var(--danger); background: rgba(251,113,133,0.09); border-color: rgba(251,113,133,0.25); }
+    button:hover, a.btn:hover { border-color: var(--line-hi); background: rgba(38, 46, 63, 0.92); }
+    button:active { transform: scale(0.97); }
 
+    .btn-gold {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #d97706 100%);
+      color: #090b0f; border: none;
+      box-shadow: 0 10px 26px -10px rgba(245, 158, 11, 0.65);
+    }
+    .btn-gold:hover { filter: brightness(1.06); box-shadow: 0 14px 30px -10px rgba(245, 158, 11, 0.78); }
+    .btn-ok { color: var(--emerald); background: var(--emerald-soft); border-color: rgba(45, 212, 191, 0.28); }
+    .btn-danger { color: var(--danger); background: rgba(251, 113, 133, 0.09); border-color: rgba(251, 113, 133, 0.24); }
+
+    /* Nav Tabs */
+    .nav-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 20px;
+    }
     .tabs {
-      display: flex; flex-wrap: wrap; gap: 6px; padding: 5px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-      margin-bottom: 20px; width: fit-content; max-width: 100%;
+      display: flex; flex-wrap: wrap; gap: 4px; padding: 5px;
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: 16px;
     }
     .tab {
       background: transparent; border: none; color: var(--muted);
-      padding: 9px 15px; border-radius: 10px; font-size: 0.85rem;
+      padding: 9px 15px; border-radius: 11px; font-size: 0.84rem;
     }
     .tab.active {
-      background: var(--surface-2); color: var(--text);
-      box-shadow: inset 0 0 0 1px var(--line-hi);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      color: var(--text); box-shadow: inset 0 0 0 1px var(--line-hi);
     }
     .tab .count {
-      font-size: 0.72rem; padding: 2px 7px; border-radius: 999px;
+      font-size: 0.7rem; padding: 2px 7px; border-radius: 999px;
       background: rgba(255,255,255,0.06); color: var(--muted);
     }
-    .tab.active .count { background: var(--gold-soft); color: var(--gold); }
+    .tab.active .count { background: var(--gold-soft); color: var(--gold-bright); }
 
+    /* KPI Bento */
     .kpis {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px;
     }
     .kpi {
       position: relative; overflow: hidden;
-      background: linear-gradient(180deg, rgba(255,255,255,0.035), transparent 55%), var(--surface);
-      border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.045), transparent 52%), var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: var(--r); padding: 17px 19px;
+      box-shadow: var(--shadow-card);
     }
-    .kpi::after {
+    .kpi::before {
       content: ""; position: absolute; inset: 0 0 auto 0; height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
     }
-    .kpi .lbl { font-size: 0.75rem; color: var(--muted); margin-bottom: 8px; }
-    .kpi .val { font-size: 1.32rem; font-weight: 600; }
+    .kpi .lbl { font-size: 0.73rem; color: var(--muted); letter-spacing: 0.03em; margin-bottom: 8px; }
+    .kpi .val { font-size: 1.36rem; font-weight: 600; }
     .kpi.ok .val { color: var(--emerald); }
-    .kpi.gold .val { color: var(--gold); }
+    .kpi.gold .val { color: var(--gold-bright); }
 
     .progress-strip {
       display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px;
     }
     .bar-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
-      padding: 13px 16px; display: flex; flex-direction: column; gap: 8px;
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: var(--r);
+      padding: 14px 18px; display: flex; flex-direction: column; gap: 9px;
     }
     .bar-top { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
     .track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.06); overflow: hidden; }
-    .fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
-    .fill.gold { background: linear-gradient(90deg, #f59e0b, #fde047); }
-    .fill.ok { background: linear-gradient(90deg, #059669, #34d399); }
+    .fill { height: 100%; border-radius: 999px; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    .fill.gold { background: linear-gradient(90deg, #d97706, #fde047); }
+    .fill.ok { background: linear-gradient(90deg, #0d9488, #5eead4); }
 
+    /* Filters */
     .filters {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 20px;
     }
     input, select, textarea {
       font-family: inherit; font-size: 0.86rem; color: var(--text);
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-sm);
-      padding: 9px 12px; outline: none;
+      background: var(--surface-solid); border: 1px solid var(--line); border-radius: var(--r-sm);
+      padding: 10px 13px; outline: none; transition: border-color 0.16s, box-shadow 0.16s;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
-    .search { flex: 1; min-width: 210px; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold); box-shadow: 0 0 0 3px rgba(240, 180, 41, 0.12);
+    }
+    .search { flex: 1; min-width: 220px; }
 
+    /* Split Panel */
     .split-panel {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start;
     }
     .col-box {
-      background: rgba(17, 21, 28, 0.55); border: 1px solid var(--line);
-      border-radius: var(--r); padding: 14px;
+      background: rgba(14, 18, 25, 0.62); border: 1px solid var(--line);
+      border-radius: var(--r); padding: 16px;
     }
     .col-head {
       display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--line);
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
     }
     .col-head h2 { font-size: 0.96rem; display: flex; align-items: center; gap: 8px; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
     .split-panel .grid { grid-template-columns: 1fr; }
 
     .card {
       position: relative; overflow: hidden;
-      background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent 40%), var(--surface);
+      background: linear-gradient(180deg, rgba(255,255,255,0.035), transparent 36%), var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--line); border-radius: var(--r);
-      display: flex; flex-direction: column; transition: border-color 0.18s, transform 0.18s;
+      display: flex; flex-direction: column; box-shadow: var(--shadow-card);
+      transition: border-color 0.22s, transform 0.22s, box-shadow 0.22s;
+      animation: rise 0.26s ease both;
     }
-    .card:hover { border-color: var(--line-hi); transform: translateY(-2px); }
-    .card.is-prio { border-color: rgba(234, 179, 8, 0.35); }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card:hover {
+      border-color: var(--line-hi); transform: translateY(-3px);
+      box-shadow: 0 26px 54px -24px rgba(0, 0, 0, 0.9);
+    }
+    .card.is-prio {
+      border-color: rgba(240, 180, 41, 0.36);
+      box-shadow: 0 20px 48px -24px rgba(240, 180, 41, 0.16);
+    }
 
     .cover {
-      position: relative; height: 152px; width: 100%; overflow: hidden;
-      background: linear-gradient(135deg, #1b2230, #0d1017);
+      position: relative; height: 168px; width: 100%; overflow: hidden;
+      background: linear-gradient(135deg, #1b2232, #0b0e15);
       border-bottom: 1px solid var(--line);
       display: flex; align-items: center; justify-content: center;
     }
-    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(7, 9, 13, 0.78) 100%);
+      pointer-events: none;
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .card:hover .cover img { transform: scale(1.03); }
     .cover-placeholder {
       display: flex; flex-direction: column; align-items: center; gap: 6px;
-      color: var(--muted); font-size: 0.78rem;
+      color: var(--muted); font-size: 0.78rem; z-index: 1;
     }
-    .cover-placeholder .glyph { font-size: 1.9rem; opacity: 0.9; }
+    .cover-placeholder .glyph { font-size: 2.1rem; }
 
-    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .cover-status {
+      position: absolute; left: 12px; bottom: 10px; z-index: 2;
+      font-size: 0.69rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(8px);
+      background: rgba(10, 13, 19, 0.78); border: 1px solid var(--line-hi); color: var(--gold-bright);
+    }
+    .cover-status.done { color: var(--emerald); border-color: rgba(45, 212, 191, 0.35); }
+
+    .card-body { padding: 17px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
     .cat-badge {
       display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.74rem; font-weight: 600; color: var(--text);
-      background: var(--surface-2); border: 1px solid var(--line);
-      padding: 4px 9px; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 600; color: var(--text);
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line);
+      padding: 4px 10px; border-radius: 999px;
     }
-
     .prio-pill {
-      font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
-      border: 1px solid var(--line); white-space: nowrap;
-      color: var(--muted); background: var(--surface-2);
+      font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--muted); background: rgba(255,255,255,0.03);
     }
     .prio-pill.on {
-      color: var(--gold); background: var(--gold-soft); border-color: rgba(234,179,8,0.38);
+      color: var(--gold-bright); background: var(--gold-soft); border-color: rgba(240,180,41,0.4);
     }
 
-    .card h3 { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.015em; }
+    .card h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
 
     .dates-row {
-      display: flex; flex-wrap: wrap; gap: 8px 14px;
-      font-size: 0.75rem; color: var(--muted);
+      display: flex; flex-wrap: wrap; gap: 6px;
     }
-    .dates-row .done-date {
-      color: var(--emerald); font-weight: 600;
+    .date-chip {
+      font-size: 0.71rem; padding: 3px 9px; border-radius: 999px;
+      background: rgba(255,255,255,0.035); border: 1px solid var(--line); color: var(--muted);
+    }
+    .date-chip.done {
+      color: var(--emerald); background: var(--emerald-soft); border-color: rgba(45, 212, 191, 0.28);
     }
 
     .obra-box {
-      background: rgba(249, 115, 22, 0.08);
-      border: 1px solid rgba(249, 115, 22, 0.24);
-      border-radius: var(--r-sm); padding: 10px 12px;
-      font-size: 0.79rem; color: #fed7aa;
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px;
+      background: linear-gradient(145deg, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.03));
+      border: 1px solid rgba(249, 115, 22, 0.24); border-radius: var(--r-sm);
+      padding: 11px 13px; font-size: 0.79rem; color: #fed7aa;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 10px;
     }
-    .obra-box span { color: var(--muted); font-size: 0.7rem; display: block; }
+    .obra-box span { color: var(--muted); font-size: 0.69rem; display: block; }
 
-    .money-line { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 6px; }
+    .money-line { display: flex; justify-content: space-between; font-size: 0.83rem; margin-bottom: 6px; }
     .money-line .real { color: var(--emerald); font-weight: 600; }
     .money-line .prev { color: var(--muted); }
 
-    .notes { font-size: 0.83rem; color: var(--muted); line-height: 1.48; white-space: pre-wrap; }
+    .notes { font-size: 0.83rem; color: var(--muted); line-height: 1.5; white-space: pre-wrap; }
 
     .chk-list {
       border-top: 1px solid var(--line); padding-top: 10px;
       display: flex; flex-direction: column; gap: 7px;
     }
+    .chk-head { font-size: 0.71rem; color: var(--muted); display: flex; justify-content: space-between; }
     .chk-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.82rem; }
     .chk-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
     .chk-row input { accent-color: var(--emerald); width: 15px; height: 15px; cursor: pointer; }
@@ -234,31 +289,40 @@
       margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
       display: flex; flex-wrap: wrap; gap: 6px;
     }
-    .card-foot button, .card-foot a.btn { padding: 6px 10px; font-size: 0.77rem; }
+    .card-foot button, .card-foot a.btn { padding: 6px 10px; font-size: 0.76rem; border-radius: 9px; }
 
     .empty {
-      text-align: center; padding: 40px 16px; color: var(--muted);
+      text-align: center; padding: 44px 18px; color: var(--muted);
       border: 1px dashed var(--line-hi); border-radius: var(--r); font-size: 0.88rem;
     }
 
+    /* Modal */
     .backdrop {
-      position: fixed; inset: 0; background: rgba(4, 6, 10, 0.8); backdrop-filter: blur(8px);
+      position: fixed; inset: 0; background: rgba(3, 5, 9, 0.82); backdrop-filter: blur(10px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto;
-      background: var(--surface); border: 1px solid var(--line-hi); border-radius: var(--r); padding: 22px;
+      width: 100%; max-width: 650px; max-height: 92vh; overflow-y: auto;
+      background: var(--surface-solid); border: 1px solid var(--line-hi); border-radius: var(--r);
+      padding: 24px; box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
     }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field.full { grid-column: 1 / -1; }
-    .field label { font-size: 0.75rem; color: var(--muted); }
+    .field label { font-size: 0.74rem; color: var(--muted); }
+
+    .preview-box {
+      margin-top: 6px; height: 124px; border-radius: var(--r-sm); overflow: hidden;
+      border: 1px solid var(--line); background: var(--bg);
+      display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 0.78rem;
+    }
+    .preview-box img { width: 100%; height: 100%; object-fit: cover; }
 
     .check-inline {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 12px; border-radius: var(--r-sm);
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 10px 13px; border-radius: var(--r-sm);
       background: var(--bg); border: 1px solid var(--line); cursor: pointer;
       font-size: 0.86rem; font-weight: 600;
     }
@@ -267,7 +331,7 @@
     .obra-fields {
       grid-column: 1 / -1;
       display: none; grid-template-columns: 1fr 1fr; gap: 10px;
-      padding: 12px; border-radius: var(--r-sm);
+      padding: 13px; border-radius: var(--r-sm);
       background: rgba(249, 115, 22, 0.06); border: 1px solid rgba(249, 115, 22, 0.25);
     }
     .obra-fields.show { display: grid; }
@@ -278,13 +342,14 @@
       padding: 10px; display: flex; flex-direction: column; gap: 8px;
     }
     .item-row { display: grid; grid-template-columns: 1.3fr 92px 1fr auto; gap: 6px; }
-    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 
     @media (max-width: 900px) {
       .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .split-panel { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
+      .head { position: static; }
       .progress-strip, .fgrid, .obra-fields { grid-template-columns: 1fr; }
       .item-row { grid-template-columns: 1fr 80px auto; }
       .item-row .i-url { grid-column: 1 / -1; }
@@ -295,7 +360,7 @@
   <div class="app">
     <header class="head">
       <div>
-        <div class="kicker"><span class="dot"></span> Studio Pessoal · GitHub Pages</div>
+        <div class="kicker"><span class="pulse"></span> Private Studio · Local Sync</div>
         <h1 class="serif">Planos &amp; Projetos</h1>
       </div>
       <div class="head-actions">
@@ -306,20 +371,23 @@
       </div>
     </header>
 
-    <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="painel" onclick="switchTab('painel')">
-        Painel <span class="count" id="cPainel">0</span>
-      </button>
-      <button class="tab" data-tab="prioridades" onclick="switchTab('prioridades')">
-        Prioridades <span class="count" id="cPrio">0</span>
-      </button>
-      <button class="tab" data-tab="obras" onclick="switchTab('obras')">
-        Obras <span class="count" id="cObras">0</span>
-      </button>
-      <button class="tab" data-tab="todos" onclick="switchTab('todos')">
-        Todos (Grade) <span class="count" id="cTodos">0</span>
-      </button>
-    </nav>
+    <div class="nav-row">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="painel" onclick="switchTab('painel')">
+          Painel <span class="count" id="cPainel">0</span>
+        </button>
+        <button class="tab" data-tab="prioridades" onclick="switchTab('prioridades')">
+          Prioridades <span class="count" id="cPrio">0</span>
+        </button>
+        <button class="tab" data-tab="obras" onclick="switchTab('obras')">
+          Obras <span class="count" id="cObras">0</span>
+        </button>
+        <button class="tab" data-tab="todos" onclick="switchTab('todos')">
+          Grade <span class="count" id="cTodos">0</span>
+        </button>
+      </nav>
+      <span class="mono" style="font-size:0.75rem;color:var(--muted);" id="syncMeta">LocalStorage ativo</span>
+    </div>
 
     <section class="kpis">
       <div class="kpi">
@@ -353,9 +421,7 @@
 
     <section class="filters">
       <input class="search" id="qSearch" placeholder="Buscar por título, nota, pedreiro ou item..." oninput="render()" />
-      <select id="fCat" onchange="render()">
-        <option value="todas">Todas categorias</option>
-      </select>
+      <select id="fCat" onchange="render()"><option value="todas">Todas categorias</option></select>
       <select id="fPrio" onchange="render()">
         <option value="todas">Todos</option>
         <option value="sim">Só prioridades</option>
@@ -369,7 +435,7 @@
   <div class="backdrop" id="backdrop">
     <div class="modal">
       <div class="modal-head">
-        <h2 class="serif" id="mTitle" style="font-size:1.3rem;">Novo plano</h2>
+        <h2 class="serif" id="mTitle" style="font-size:1.35rem;">Novo plano</h2>
         <button onclick="closeModal()">Fechar</button>
       </div>
       <form id="form" onsubmit="saveProject(event)">
@@ -404,7 +470,8 @@
 
           <div class="field full">
             <label>Foto (URL direta de imagem)</label>
-            <input id="fotoUrl" placeholder="https://..." />
+            <input id="fotoUrl" placeholder="https://..." oninput="updatePreview()" />
+            <div class="preview-box" id="fotoPreview">Sem prévia de foto</div>
           </div>
 
           <div class="field full">
@@ -474,15 +541,18 @@
       { id: "Patrimônio & Metais", sym: "❖" },
       { id: "Pessoal", sym: "✦" }
     ];
-    const KEY = "studio_planos_v2";
+    const KEY = "studio_planos_v3";
     let tab = "painel";
-    let items = JSON.parse(localStorage.getItem(KEY) || "[]");
+    let items = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("studio_planos_v2") || "[]");
 
     const todayISO = () => new Date().toISOString().slice(0, 10);
     const fmtDate = d => d ? d.split("-").reverse().join("/") : "";
     const symOf = cat => (CATS.find(c => c.id === cat)?.sym || "✦");
     const brl = v => Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    const save = () => localStorage.setItem(KEY, JSON.stringify(items));
+    const save = () => {
+      localStorage.setItem(KEY, JSON.stringify(items));
+      syncMeta.textContent = `${items.length} plano(s) · salvo`;
+    };
     const esc = s => String(s || "").replace(/"/g, "&quot;");
 
     function initSelects() {
@@ -493,6 +563,13 @@
 
     function toggleObraFields() {
       obraFields.classList.toggle("show", categoria.value === "Obra / Construção");
+    }
+
+    function updatePreview() {
+      const url = fotoUrl.value.trim();
+      fotoPreview.innerHTML = url
+        ? `<img src="${esc(url)}" alt="Prévia" onerror="this.parentElement.textContent='URL inválida ou bloqueada'" />`
+        : "Sem prévia de foto";
     }
 
     function switchTab(t) {
@@ -598,6 +675,7 @@
         mTitle.textContent = "Novo plano";
       }
       toggleObraFields();
+      updatePreview();
       backdrop.classList.add("open");
     }
 
@@ -620,8 +698,7 @@
       e.preventDefault();
       const id = editId.value || String(Date.now());
       const st = status.value;
-      const prevCompleted = dtCompleted.value;
-      const completedDate = st === "concluido" ? (prevCompleted || todayISO()) : "";
+      const completedDate = st === "concluido" ? (dtCompleted.value || todayISO()) : "";
 
       const itens = [...itemsEditor.querySelectorAll(".item-row")].map(r => ({
         nome: r.querySelector(".i-nome").value.trim(),
@@ -663,6 +740,8 @@
       const pct = prev > 0 ? Math.min(100, Math.round((real / prev) * 100)) : (p.status === "concluido" ? 100 : 0);
       const sym = symOf(p.categoria);
       const isPrio = Boolean(p.prioridade);
+      const done = p.status === "concluido";
+      const doneItems = (p.itens || []).filter(i => i.feito).length;
 
       return `
         <article class="card ${isPrio ? "is-prio" : ""}">
@@ -671,6 +750,7 @@
               ? `<img src="${esc(p.fotoUrl)}" alt="${esc(p.titulo)}" onerror="this.parentElement.innerHTML='<div class=\\'cover-placeholder\\'><span class=\\'glyph\\'>${sym}</span><span>Imagem indisponível</span></div>'" />`
               : `<div class="cover-placeholder"><span class="glyph">${sym}</span><span>${esc(p.categoria)}</span></div>`
             }
+            <span class="cover-status ${done ? "done" : ""}">${done ? "Concluído" : "Pendente"}</span>
           </div>
           <div class="card-body">
             <div class="card-top">
@@ -680,8 +760,8 @@
             <h3>${p.titulo}</h3>
 
             <div class="dates-row mono">
-              <span>Incluído: ${fmtDate(p.dtCreated) || "—"}</span>
-              ${p.status === "concluido" && p.dtCompleted ? `<span class="done-date">Concluído: ${fmtDate(p.dtCompleted)}</span>` : ""}
+              <span class="date-chip">Inclusão: ${fmtDate(p.dtCreated) || "—"}</span>
+              ${done && p.dtCompleted ? `<span class="date-chip done">Conclusão: ${fmtDate(p.dtCompleted)}</span>` : ""}
             </div>
 
             ${p.categoria === "Obra / Construção" ? `
@@ -698,13 +778,14 @@
                 <span class="real">Pago: ${brl(real)}</span>
                 <span class="prev">Prev: ${brl(prev)} · ${pct}%</span>
               </div>
-              <div class="track"><div class="fill ${p.status === "concluido" ? "ok" : "gold"}" style="width:${pct}%"></div></div>
+              <div class="track"><div class="fill ${done ? "ok" : "gold"}" style="width:${pct}%"></div></div>
             </div>
 
             ${p.notas ? `<p class="notes">${p.notas}</p>` : ""}
 
             ${p.itens?.length ? `
               <div class="chk-list">
+                <div class="chk-head"><span>Checklist</span><span class="mono">${doneItems}/${p.itens.length}</span></div>
                 ${p.itens.map((it, idx) => `
                   <div class="chk-row ${it.feito ? "done" : ""}">
                     <label>
@@ -719,10 +800,10 @@
             ` : ""}
 
             <div class="card-foot">
-              <button class="${p.status === "concluido" ? "" : "btn-ok"}" onclick="toggleStatus('${p.id}')">
-                ${p.status === "concluido" ? "Reabrir" : "Concluir"}
+              <button class="${done ? "" : "btn-ok"}" onclick="toggleStatus('${p.id}')">
+                ${done ? "Reabrir" : "Concluir"}
               </button>
-              <button onclick="togglePrio('${p.id}')">${isPrio ? "Tirar prioridade" : "★ Prioridade"}</button>
+              <button onclick="togglePrio('${p.id}')">${isPrio ? "Normal" : "★ Prioridade"}</button>
               ${p.buyUrl ? `<a class="btn" href="${esc(p.buyUrl)}" target="_blank" rel="noopener">↗ Comprar</a>` : ""}
               <button onclick="openModal('${p.id}')">Editar</button>
               <button onclick="duplicateProject('${p.id}')">Duplicar</button>
@@ -747,10 +828,9 @@
       kReal.textContent = brl(realSum);
       kLeft.textContent = brl(Math.max(0, prevSum - realSum));
       kRatio.textContent = `${pend} / ${done}`;
-      bFinTxt.textContent = `${finPct}%`;
-      bFin.style.width = `${finPct}%`;
-      bDoneTxt.textContent = `${donePct}%`;
-      bDone.style.width = `${donePct}%`;
+      bFinTxt.textContent = `${finPct}%`; bFin.style.width = `${finPct}%`;
+      bDoneTxt.textContent = `${donePct}%`; bDone.style.width = `${donePct}%`;
+      syncMeta.textContent = `${items.length} plano(s) · salvo`;
 
       cPainel.textContent = items.length;
       cPrio.textContent = items.filter(p => p.prioridade && p.status !== "concluido").length;
@@ -774,7 +854,7 @@
           <div class="split-panel">
             <div class="col-box">
               <div class="col-head">
-                <h2><span style="color:var(--gold);">●</span> Pendentes</h2>
+                <h2><span style="color:var(--gold-bright);">●</span> Pendentes</h2>
                 <span class="mono" style="color:var(--muted);">${pendentes.length}</span>
               </div>
               <div class="grid">${pendentes.length ? pendentes.map(cardHTML).join("") : `<div class="empty">Nenhum plano pendente.</div>`}</div>
