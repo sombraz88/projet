@@ -1,47 +1,940 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d19">
-  <meta name="description" content="Organize, acompanhe e realize seus projetos pessoais e residenciais.">
-  <title>My Space | Planos e Projetos</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projetos & Planos</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --border: #2a303d;
+      --text: #eef1f6;
+      --muted: #98a2b3;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      padding-bottom: 80px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover {
+      border-color: var(--muted);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      color: var(--red);
+      border-color: rgba(239, 68, 68, 0.35);
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .btn-success {
+      color: var(--green);
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .summary-card span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .summary-card strong {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .val-green { color: var(--green); }
+    .val-amber { color: var(--amber); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+    }
+
+    select, input, textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .view-toggle {
+      display: flex;
+      gap: 4px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .view-toggle button {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    .view-toggle button.active {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .badge.planejado { color: var(--muted); }
+    .badge.andamento { color: var(--amber); border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.1); }
+    .badge.concluido { color: var(--green); border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.1); }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-top: 4px;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.done {
+      background: var(--green);
+    }
+
+    .card-notes {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+
+    .checklist-preview {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .check-item label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .check-item.done span.item-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-actions button {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-left: 2px solid var(--border);
+      padding-left: 18px;
+      margin-left: 8px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .timeline-item.concluido::before {
+      background: var(--green);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .items-editor {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 1fr 110px auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .item-row {
+        grid-template-columns: 1fr 90px auto;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="app-container">
-    <aside class="sidebar">
-      <a class="brand" href="#" data-view="overview" aria-label="My Space - Visão geral">
-        <span class="brand-icon"><i data-lucide="layers-3"></i></span>
-        <span><strong>MY SPACE</strong><small>PLANOS & PROJETOS</small></span>
-      </a>
-      <div class="nav-label">ESPAÇO DE TRABALHO</div>
-      <nav class="main-nav">
-        <a href="#" class="nav-link active" data-view="overview"><i data-lucide="layout-dashboard"></i><span>Visão geral</span></a>
-        <a href="#" class="nav-link" data-view="projects"><i data-lucide="folder-kanban"></i><span>Projetos</span></a>
-        <a href="#" class="nav-link" data-view="pending"><i data-lucide="list-todo"></i><span>Pendentes</span><span class="nav-count" id="pendingNavCount">0</span></a>
-        <a href="#" class="nav-link" data-view="completed"><i data-lucide="badge-check"></i><span>Concluídos</span><span class="nav-count" id="completedCount">0</span></a>
-      </nav>
-      <div class="sidebar-bottom"><div class="sidebar-note"><span class="note-icon"><i data-lucide="sparkles"></i></span><strong>MY SPACE</strong><p>Seus planos organizados em um só lugar.</p></div><span class="sidebar-caption">MY SPACE · PLANOS & PROJETOS</span></div>
-    </aside>
-    <main class="main-content">
-      <header class="topbar"><div><span class="eyebrow">CENTRAL DE ORGANIZAÇÃO</span><h1 id="pageTitle">Visão geral</h1><p id="pageSubtitle">Seus projetos, em um só lugar.</p></div><button class="top-add-button" id="quickAdd"><i data-lucide="plus"></i><span>Novo projeto</span></button></header>
-      <section class="stats" aria-label="Resumo financeiro e de projetos">
-        <article class="stat-card stat-planned"><div class="stat-top"><span class="stat-icon"><i data-lucide="wallet"></i></span><span class="stat-tag">PLANEJADO</span></div><p>Total previsto</p><h3 id="totalProjetos">R$ 0,00</h3></article>
-        <article class="stat-card stat-realized"><div class="stat-top"><span class="stat-icon"><i data-lucide="badge-check"></i></span><span class="stat-tag">REALIZADO</span></div><p>Total efetivamente gasto</p><h3 id="concluidosProjetos">R$ 0,00</h3></article>
-        <article class="stat-card stat-progress"><div class="stat-top"><span class="stat-icon"><i data-lucide="hourglass"></i></span><span class="stat-tag">EM ABERTO</span></div><p>Valor pendente</p><h3 id="andamentoProjetos">R$ 0,00</h3></article>
-        <article class="stat-card stat-pending"><div class="stat-top"><span class="stat-icon"><i data-lucide="clipboard-list"></i></span><span class="stat-tag">AGUARDANDO</span></div><p>Projetos pendentes</p><h3 id="planejamentoProjetos">0</h3></article>
-        <article class="stat-card stat-completed"><div class="stat-top"><span class="stat-icon"><i data-lucide="check-check"></i></span><span class="stat-tag">FINALIZADOS</span></div><p>Projetos concluídos</p><h3 id="completedCountCard">0</h3></article>
-      </section>
-      <section class="utility-bar" aria-label="Ferramentas"><div class="search-wrap"><i data-lucide="search"></i><input id="globalSearch" type="search" placeholder="Pesquisar projeto, material ou serviço..."></div><div class="backup-actions"><button class="secondary-button" id="exportBackup"><i data-lucide="download"></i> Backup</button><label class="secondary-button import-label" for="importBackup"><i data-lucide="upload"></i> Restaurar</label><input id="importBackup" type="file" accept="application/json,.json" hidden></div><div id="searchResults"></div></section>
-      <section class="workspace" id="workspace"><div id="app"></div></section>
-      <footer class="page-footer"><span>MY SPACE</span><span>Planejamento claro. Realizações possíveis.</span></footer>
-    </main>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Projetos & Planos</h1>
+        <p>Controle de metas, checklists e orçamento (salvo neste navegador)</p>
+      </div>
+      <div class="header-actions">
+        <button onclick="exportData()">Exportar JSON</button>
+        <button onclick="document.getElementById('importFile').click()">Importar JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+        <button class="btn-primary" onclick="openModal()">+ Novo Projeto</button>
+      </div>
+    </header>
+
+    <section class="summary-grid">
+      <div class="summary-card">
+        <span>Total Previsto</span>
+        <strong id="sumPrevisto">R$ 0,00</strong>
+      </div>
+      <div class="summary-card">
+        <span>Total Realizado / Pago</span>
+        <strong id="sumRealizado" class="val-green">R$ 0,00</strong>
+      </div>
+      <div class="summary-card">
+        <span>Falta Investir</span>
+        <strong id="sumFalta" class="val-amber">R$ 0,00</strong>
+      </div>
+      <div class="summary-card">
+        <span>Concluídos</span>
+        <strong id="sumConcluidos">0 / 0</strong>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="filters">
+        <select id="filterCategoria" onchange="render()">
+          <option value="todas">Todas as categorias</option>
+          <option value="Obra / Construção">Obra / Construção</option>
+          <option value="Móveis / Casa">Móveis / Casa</option>
+          <option value="Automóvel">Automóvel</option>
+          <option value="Curso / Estudo">Curso / Estudo</option>
+          <option value="Eletrônicos">Eletrônicos</option>
+          <option value="Pessoal">Pessoal</option>
+        </select>
+        <select id="filterStatus" onchange="render()">
+          <option value="todos">Todos os status</option>
+          <option value="planejado">Planejado</option>
+          <option value="andamento">Em andamento</option>
+          <option value="concluido">Concluído</option>
+        </select>
+      </div>
+      <div class="view-toggle">
+        <button id="btnCards" class="active" onclick="setView('cards')">Cards</button>
+        <button id="btnTimeline" onclick="setView('timeline')">Linha do tempo</button>
+      </div>
+    </section>
+
+    <main id="appList"></main>
   </div>
-  <script src="script.js"></script>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Novo Projeto</h2>
+        <button onclick="closeModal()">Fechar</button>
+      </div>
+
+      <form id="projectForm" onsubmit="saveProject(event)">
+        <input type="hidden" id="editId" />
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Título do projeto *</label>
+            <input type="text" id="titulo" required placeholder="Ex: Área gourmet da garagem" />
+          </div>
+
+          <div class="form-group">
+            <label>Categoria</label>
+            <select id="categoria">
+              <option value="Obra / Construção">Obra / Construção</option>
+              <option value="Móveis / Casa">Móveis / Casa</option>
+              <option value="Automóvel">Automóvel</option>
+              <option value="Curso / Estudo">Curso / Estudo</option>
+              <option value="Eletrônicos">Eletrônicos</option>
+              <option value="Pessoal">Pessoal</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Status</label>
+            <select id="status">
+              <option value="planejado">Planejado</option>
+              <option value="andamento">Em andamento</option>
+              <option value="concluido">Concluído</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Data de inclusão</label>
+            <input type="date" id="dataInclusao" />
+          </div>
+
+          <div class="form-group">
+            <label>Previsão / Conclusão</label>
+            <input type="date" id="dataConclusao" />
+          </div>
+
+          <div class="form-group">
+            <label>Valor previsto manual (se não usar lista)</label>
+            <input type="number" step="0.01" min="0" id="valorPrevistoManual" placeholder="0.00" />
+          </div>
+
+          <div class="form-group">
+            <label>Valor pago/realizado manual</label>
+            <input type="number" step="0.01" min="0" id="valorRealizadoManual" placeholder="0.00" />
+          </div>
+
+          <div class="form-group full">
+            <label>Observações / detalhes (links, medidas, pedreiro, etc.)</label>
+            <textarea id="notas" rows="3" placeholder="Anotações úteis..."></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label>Checklist de itens / materiais (opcional)</label>
+            <div class="items-editor">
+              <div id="itemsContainer"></div>
+              <button type="button" onclick="addItemRow()">+ Adicionar item</button>
+            </div>
+            <small style="color: var(--muted); font-size: 0.75rem;">
+              Se você adicionar itens acima, o sistema calcula o Previsto e o Realizado automaticamente com base nos itens marcados.
+            </small>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" onclick="closeModal()">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "projetos_planos_v1";
+    let currentView = "cards";
+    let projects = loadProjects();
+
+    function loadProjects() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+    }
+
+    function formatMoney(v) {
+      return Number(v || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function formatDate(d) {
+      if (!d) return "";
+      const [y, m, day] = d.split("-");
+      return `${day}/${m}/${y}`;
+    }
+
+    function getTotals(p) {
+      const hasItems = Array.isArray(p.itens) && p.itens.length > 0;
+      if (hasItems) {
+        const previsto = p.itens.reduce((acc, i) => acc + (Number(i.valor) || 0), 0);
+        const realizado = p.status === "concluido"
+          ? previsto
+          : p.itens.reduce((acc, i) => acc + (i.feito ? (Number(i.valor) || 0) : 0), 0);
+        return { previsto, realizado };
+      }
+
+      const previsto = Number(p.valorPrevistoManual) || 0;
+      const realizado = p.status === "concluido"
+        ? (Number(p.valorRealizadoManual) > 0 ? Number(p.valorRealizadoManual) : previsto)
+        : (Number(p.valorRealizadoManual) || 0);
+      return { previsto, realizado };
+    }
+
+    function statusLabel(s) {
+      if (s === "andamento") return "Em andamento";
+      if (s === "concluido") return "Concluído";
+      return "Planejado";
+    }
+
+    function setView(v) {
+      currentView = v;
+      document.getElementById("btnCards").classList.toggle("active", v === "cards");
+      document.getElementById("btnTimeline").classList.toggle("active", v === "timeline");
+      render();
+    }
+
+    function toggleItem(projectId, itemIndex) {
+      const p = projects.find(x => x.id === projectId);
+      if (!p || !p.itens || !p.itens[itemIndex]) return;
+      p.itens[itemIndex].feito = !p.itens[itemIndex].feito;
+      persist();
+      render();
+    }
+
+    function concludeProject(projectId) {
+      const p = projects.find(x => x.id === projectId);
+      if (!p) return;
+      p.status = "concluido";
+      if (!p.dataConclusao) {
+        p.dataConclusao = new Date().toISOString().slice(0, 10);
+      }
+      if (Array.isArray(p.itens)) {
+        p.itens.forEach(i => i.feito = true);
+      } else if (!(Number(p.valorRealizadoManual) > 0)) {
+        p.valorRealizadoManual = Number(p.valorPrevistoManual) || 0;
+      }
+      persist();
+      render();
+    }
+
+    function deleteProject(projectId) {
+      if (!confirm("Excluir este projeto?")) return;
+      projects = projects.filter(x => x.id !== projectId);
+      persist();
+      render();
+    }
+
+    function openModal(id = null) {
+      const form = document.getElementById("projectForm");
+      form.reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("itemsContainer").innerHTML = "";
+
+      if (id) {
+        const p = projects.find(x => x.id === id);
+        if (!p) return;
+        document.getElementById("modalTitle").textContent = "Editar Projeto";
+        document.getElementById("editId").value = p.id;
+        document.getElementById("titulo").value = p.titulo || "";
+        document.getElementById("categoria").value = p.categoria || "Pessoal";
+        document.getElementById("status").value = p.status || "planejado";
+        document.getElementById("dataInclusao").value = p.dataInclusao || "";
+        document.getElementById("dataConclusao").value = p.dataConclusao || "";
+        document.getElementById("valorPrevistoManual").value = p.valorPrevistoManual || "";
+        document.getElementById("valorRealizadoManual").value = p.valorRealizadoManual || "";
+        document.getElementById("notas").value = p.notas || "";
+        if (Array.isArray(p.itens)) {
+          p.itens.forEach(item => addItemRow(item.nome, item.valor, item.feito));
+        }
+      } else {
+        document.getElementById("modalTitle").textContent = "Novo Projeto";
+        document.getElementById("dataInclusao").value = new Date().toISOString().slice(0, 10);
+      }
+
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function addItemRow(nome = "", valor = "", feito = false) {
+      const container = document.getElementById("itemsContainer");
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.dataset.feito = feito ? "1" : "0";
+      row.innerHTML = `
+        <input type="text" class="item-nome" placeholder="Item / material" value="${nome.replace(/"/g, '&quot;')}" />
+        <input type="number" step="0.01" min="0" class="item-valor" placeholder="R$" value="${valor}" />
+        <button type="button" class="btn-danger" onclick="this.parentElement.remove()">✕</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function saveProject(e) {
+      e.preventDefault();
+      const id = document.getElementById("editId").value || String(Date.now());
+      const rows = Array.from(document.querySelectorAll("#itemsContainer .item-row"));
+      const itens = rows
+        .map(r => ({
+          nome: r.querySelector(".item-nome").value.trim(),
+          valor: Number(r.querySelector(".item-valor").value) || 0,
+          feito: r.dataset.feito === "1"
+        }))
+        .filter(i => i.nome !== "");
+
+      const data = {
+        id,
+        titulo: document.getElementById("titulo").value.trim(),
+        categoria: document.getElementById("categoria").value,
+        status: document.getElementById("status").value,
+        dataInclusao: document.getElementById("dataInclusao").value,
+        dataConclusao: document.getElementById("dataConclusao").value,
+        valorPrevistoManual: Number(document.getElementById("valorPrevistoManual").value) || 0,
+        valorRealizadoManual: Number(document.getElementById("valorRealizadoManual").value) || 0,
+        notas: document.getElementById("notas").value.trim(),
+        itens
+      };
+
+      if (data.status === "concluido" && data.itens.length > 0) {
+        data.itens.forEach(i => i.feito = true);
+      }
+
+      const idx = projects.findIndex(x => x.id === id);
+      if (idx >= 0) {
+        projects[idx] = data;
+      } else {
+        projects.unshift(data);
+      }
+
+      persist();
+      closeModal();
+      render();
+    }
+
+    function renderSummary() {
+      let totalPrev = 0;
+      let totalReal = 0;
+      let doneCount = 0;
+
+      projects.forEach(p => {
+        const { previsto, realizado } = getTotals(p);
+        totalPrev += previsto;
+        totalReal += realizado;
+        if (p.status === "concluido") doneCount++;
+      });
+
+      const falta = Math.max(0, totalPrev - totalReal);
+      document.getElementById("sumPrevisto").textContent = formatMoney(totalPrev);
+      document.getElementById("sumRealizado").textContent = formatMoney(totalReal);
+      document.getElementById("sumFalta").textContent = formatMoney(falta);
+      document.getElementById("sumConcluidos").textContent = `${doneCount} / ${projects.length}`;
+    }
+
+    function render() {
+      renderSummary();
+      const catFilter = document.getElementById("filterCategoria").value;
+      const statusFilter = document.getElementById("filterStatus").value;
+      const container = document.getElementById("appList");
+
+      const filtered = projects.filter(p => {
+        const okCat = catFilter === "todas" || p.categoria === catFilter;
+        const okStatus = statusFilter === "todos" || p.status === statusFilter;
+        return okCat && okStatus;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">Nenhum projeto encontrado. Clique em <strong>+ Novo Projeto</strong> para começar.</div>`;
+        return;
+      }
+
+      if (currentView === "timeline") {
+        const sorted = [...filtered].sort((a, b) => (b.dataInclusao || "").localeCompare(a.dataInclusao || ""));
+        container.innerHTML = `<div class="timeline">${sorted.map(p => {
+          const { previsto, realizado } = getTotals(p);
+          return `
+            <div class="timeline-item ${p.status}">
+              <div class="card-top">
+                <div>
+                  <span class="badge">${p.categoria}</span>
+                  <h3>${p.titulo}</h3>
+                </div>
+                <span class="badge ${p.status}">${statusLabel(p.status)}</span>
+              </div>
+              <div class="card-meta" style="margin:8px 0;">
+                ${p.dataInclusao ? `<span>Início: ${formatDate(p.dataInclusao)}</span>` : ""}
+                ${p.dataConclusao ? `<span>Alvo/Fim: ${formatDate(p.dataConclusao)}</span>` : ""}
+                <span>Previsto: <strong>${formatMoney(previsto)}</strong></span>
+                <span class="val-green">Realizado: <strong>${formatMoney(realizado)}</strong></span>
+              </div>
+              <div class="card-actions" style="border-top:none;padding-top:0;">
+                ${p.status !== "concluido" ? `<button class="btn-success" onclick="concludeProject('${p.id}')">Concluir</button>` : ""}
+                <button onclick="openModal('${p.id}')">Editar</button>
+                <button class="btn-danger" onclick="deleteProject('${p.id}')">Excluir</button>
+              </div>
+            </div>
+          `;
+        }).join("")}</div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="cards-grid">${filtered.map(p => {
+        const { previsto, realizado } = getTotals(p);
+        const pct = previsto > 0 ? Math.min(100, Math.round((realizado / previsto) * 100)) : (p.status === "concluido" ? 100 : 0);
+        const hasItems = Array.isArray(p.itens) && p.itens.length > 0;
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <span class="badge">${p.categoria}</span>
+                <h3>${p.titulo}</h3>
+              </div>
+              <span class="badge ${p.status}">${statusLabel(p.status)}</span>
+            </div>
+
+            <div class="card-meta">
+              ${p.dataInclusao ? `<span>Início: ${formatDate(p.dataInclusao)}</span>` : ""}
+              ${p.dataConclusao ? `<span>Alvo/Fim: ${formatDate(p.dataConclusao)}</span>` : ""}
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-labels">
+                <span>Realizado: <strong class="val-green">${formatMoney(realizado)}</strong></span>
+                <span>Previsto: <strong>${formatMoney(previsto)}</strong> (${pct}%)</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill ${p.status === "concluido" ? "done" : ""}" style="width:${pct}%"></div>
+              </div>
+            </div>
+
+            ${p.notas ? `<div class="card-notes">${p.notas}</div>` : ""}
+
+            ${hasItems ? `
+              <div class="checklist-preview">
+                ${p.itens.map((item, idx) => `
+                  <div class="check-item ${item.feito ? "done" : ""}">
+                    <label>
+                      <input type="checkbox" ${item.feito ? "checked" : ""} onchange="toggleItem('${p.id}', ${idx})" />
+                      <span class="item-name">${item.nome}</span>
+                    </label>
+                    <span style="color:var(--muted);">${formatMoney(item.valor)}</span>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+
+            <div class="card-actions">
+              ${p.status !== "concluido" ? `<button class="btn-success" onclick="concludeProject('${p.id}')">Concluir</button>` : ""}
+              <button onclick="openModal('${p.id}')">Editar</button>
+              <button class="btn-danger" onclick="deleteProject('${p.id}')">Excluir</button>
+            </div>
+          </article>
+        `;
+      }).join("")}</div>`;
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(projects, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `projetos-planos-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!Array.isArray(parsed)) throw new Error();
+          projects = parsed;
+          persist();
+          render();
+          alert("Backup importado com sucesso!");
+        } catch {
+          alert("Arquivo JSON inválido.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    render();
+  </script>
 </body>
 </html>
