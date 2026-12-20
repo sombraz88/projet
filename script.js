@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   const app = document.getElementById("app");
   const STORAGE_KEY = "planejamento_v2";
@@ -251,6 +250,16 @@ document.addEventListener("DOMContentLoaded", () => {
     return numero(r.valorPago);
   }
 
+  // Soma no painel "Valor realizado" apenas projetos com status "Concluído"
+  function realizadoParaPainel(r) {
+    if (r.status !== "Concluído") return 0;
+
+    const pago = realizado(r);
+    // Se quiser que concluídos sem valorPago preenchido usem o valor previsto,
+    // troque a linha abaixo por: return pago > 0 ? pago : previsto(r);
+    return pago;
+  }
+
   function statusClasse(status) {
     if (status === "Concluído") return "done";
     if (status === "Em andamento") return "progress";
@@ -274,16 +283,16 @@ document.addEventListener("DOMContentLoaded", () => {
       ),
 
       realizado: registros.reduce(
-        (s, r) => s + realizado(r),
+        (s, r) => s + realizadoParaPainel(r),
         0
       ),
 
-      pendente: pendentes.reduce(
+      valorPendente: pendentes.reduce(
         (s, r) => s + previsto(r),
         0
       ),
 
-      pendentes: pendentes.length,
+      qtdPendentes: pendentes.length,
 
       concluidos: concluidos.length,
 
@@ -304,12 +313,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     set("totalProjetos", dinheiro(t.previsto));
     set("concluidosProjetos", dinheiro(t.realizado));
-    set("andamentoProjetos", dinheiro(t.pendente));
-    set("planejamentoProjetos", t.pendentes);
+    set("andamentoProjetos", dinheiro(t.valorPendente));
+    set("planejamentoProjetos", t.qtdPendentes);
 
     set("completedCount", t.concluidos);
     set("completedCountCard", t.concluidos);
-    set("pendingNavCount", t.pendentes);
+    set("pendingNavCount", t.qtdPendentes);
   }
 
   // =====================================================
@@ -383,16 +392,12 @@ document.addEventListener("DOMContentLoaded", () => {
           r.materiaisLista = [];
         }
 
-        // Recupera o planejamento antigo, se existir.
         if (r.valorPrevistoLegado == null) {
           r.valorPrevistoLegado =
             numero(r.orcamento) +
             numero(r.valorMateriais);
         }
 
-        // CORREÇÃO PRINCIPAL:
-        // Recupera pagamentos antigos mesmo quando
-        // a lista de materiais já existe.
         if (r.valorPagoLegado == null) {
           r.valorPagoLegado = numero(r.valorPago);
         }
@@ -593,7 +598,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     const totalRealizado = registros.reduce(
-      (s, r) => s + realizado(r),
+      (s, r) => s + realizadoParaPainel(r),
       0
     );
 
