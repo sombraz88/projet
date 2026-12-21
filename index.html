@@ -1,1253 +1,874 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plano &amp; Projetos</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: {
-            base: '#111418',
-            surface: '#181c22',
-            surfaceHover: '#1e242c',
-            borderSubtle: 'rgba(255, 255, 255, 0.08)'
-          }
-        }
-      }
-    };
-  </script>
+  <title>Plano & Projetos</title>
   <style>
+    :root {
+      --bg: #071110;
+      --surface: #0d1d1b;
+      --surface-2: #122724;
+      --border: #1e3b36;
+      --text: #e6f1ef;
+      --muted: #8ea7a2;
+      --accent: #10b981;
+      --accent-2: #2dd4bf;
+      --danger: #f87171;
+    }
+
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #111418;
-      background-image:
-        radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.06), transparent 38%),
-        radial-gradient(circle at 90% 4%, rgba(6, 182, 212, 0.07), transparent 36%);
-      color: #e5e7eb;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
     }
 
-    .card-surface {
-      background-color: #181c22;
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(7, 17, 16, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .card-surface:hover {
-      border-color: rgba(255, 255, 255, 0.14);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #041510;
+    }
+    .btn-danger {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: var(--danger);
     }
 
-    .drag-handle {
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
+    .badge {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
-    .drag-handle:active {
-      cursor: grabbing;
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: calc(100vh - 58px);
     }
 
-    .is-dragging {
-      opacity: 0.4;
-      border-style: dashed !important;
-      border-color: rgba(6, 182, 212, 0.7) !important;
+    .sidebar {
+      border-right: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
     }
 
-    .is-drop-target {
-      border-color: #06b6d4 !important;
-      box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.35) !important;
-      transform: translateY(-2px);
+    .cat-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+    .cat-btn.active {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      color: var(--accent-2);
     }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .main { padding: 14px; max-width: 1080px; width: 100%; margin: 0 auto; }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.38); }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .kpi-label { font-size: 0.8rem; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+    .kpi-value { font-size: 1.75rem; font-weight: 800; margin: 6px 0; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .filter-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--accent);
+      color: var(--accent-2);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 190px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card.drag-over { outline: 2px dashed var(--accent-2); }
+
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .drag-handle { cursor: grab; user-select: none; color: var(--muted); font-size: 1.15rem; padding: 2px 6px; touch-action: none; }
+    .card-title { margin: 0; font-size: 1.05rem; }
+    .card-valor { font-size: 1.2rem; font-weight: 800; color: var(--accent-2); }
+    .card-notes { margin: 0; font-size: 0.86rem; color: var(--muted); white-space: pre-line; }
+
+    .mats-box {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+    }
+    .mat-row { display: flex; justify-content: space-between; gap: 8px; }
+    .mat-done { text-decoration: line-through; color: var(--muted); }
+
+    .dates-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .card-actions .btn { flex: 1; text-align: center; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .field-group { margin-bottom: 12px; display: flex; flex-direction: column; gap: 5px; }
+    label { font-size: 0.84rem; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+    }
+
+    .item-builder {
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr 0.8fr 1fr auto;
+      gap: 6px;
+    }
+
+    .backup-info { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        display: none;
+        position: fixed;
+        inset: 58px 0 0 0;
+        z-index: 30;
+        overflow-y: auto;
+      }
+      .sidebar.open { display: flex; }
+      .item-builder { grid-template-columns: 1fr 1fr; }
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="btn" id="btn-menu">☰</button>
+      <strong id="titulo-area">Todos</strong>
+      <span class="badge" id="badge-area">0</span>
+    </div>
+    <button type="button" class="btn btn-primary" id="btn-novo">+ Novo Projeto</button>
+  </header>
 
-  <!-- Backdrop Mobile da Sidebar -->
-  <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm hidden lg:hidden" onclick="toggleSidebar(false)"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
 
-  <div class="flex min-h-screen w-full">
-    <!-- Sidebar Responsiva -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out bg-[#14181e] border-r border-white/10 flex flex-col">
-      <!-- Topo da Sidebar -->
-      <div class="px-5 py-4 border-b border-white/5 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-950/50">
-            <svg class="w-5 h-5 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-6 9l2 2 4-4" />
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <h1 class="text-base font-bold text-white tracking-tight truncate">Plano &amp; Projetos</h1>
-            <p class="text-[11px] text-slate-400 truncate">Gestão por setores</p>
-          </div>
+    <main class="main">
+      <section class="kpis">
+        <div class="kpi-card">
+          <div class="kpi-label">● Pendente</div>
+          <div class="kpi-value" id="kpi-pendente">R$ 0,00</div>
+          <div class="kpi-sub" id="kpi-pendente-sub">0 itens • Planejado ainda não concluído</div>
         </div>
-        <button type="button" onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10" aria-label="Fechar menu">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <div class="kpi-card">
+          <div class="kpi-label">● Realizado</div>
+          <div class="kpi-value" id="kpi-realizado">R$ 0,00</div>
+          <div class="kpi-sub" id="kpi-realizado-sub">0 itens • Projetos finalizados / pagos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">● Total Geral</div>
+          <div class="kpi-value" id="kpi-total">R$ 0,00</div>
+          <div class="kpi-sub" id="kpi-pct">0% concluído</div>
+          <div class="progress-track"><div class="progress-fill" id="kpi-bar" style="width:0%"></div></div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <button type="button" class="filter-btn active" data-status="todos">Todos <span class="badge" id="cnt-todos">0</span></button>
+        <button type="button" class="filter-btn" data-status="pendente">Pendente <span class="badge" id="cnt-pendente">0</span></button>
+        <button type="button" class="filter-btn" data-status="em_execucao">Em execução <span class="badge" id="cnt-execucao">0</span></button>
+        <button type="button" class="filter-btn" data-status="concluido">Concluído <span class="badge" id="cnt-concluido">0</span></button>
+        <input type="search" class="search-box" id="busca" placeholder="Buscar por título ou notas..." />
+        <button type="button" class="btn" id="btn-export">Backup</button>
+        <button type="button" class="btn" id="btn-import">Importar</button>
+        <input type="file" id="input-import-file" accept="application/json" hidden />
+      </section>
+
+      <div class="backup-info">
+        Último backup JSON: <strong id="ultimo-backup">nunca exportado</strong>
       </div>
 
-      <!-- Lista de Categorias Independentes -->
-      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1" aria-label="Categorias">
-        <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">Setores &amp; Categorias</p>
-        <div id="sidebarList" class="space-y-1"></div>
-      </nav>
-
-      <!-- Rodapé: Backup JSON + Idade do Backup -->
-      <div class="p-4 border-t border-white/5 bg-[#111418]/70 space-y-2.5">
-        <div class="flex items-center justify-between text-[11px]">
-          <span class="flex items-center gap-1.5 text-slate-400">
-            <span id="backupDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-            Último backup
-          </span>
-          <span id="backupAge" class="font-medium text-slate-200 truncate">Nunca</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="exportJSON()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 transition">
-            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-            </svg>
-            Exportar
-          </button>
-          <button type="button" onclick="triggerImport()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 transition">
-            <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12" />
-            </svg>
-            Importar
-          </button>
-        </div>
-        <input id="importInput" type="file" accept=".json,application/json" class="hidden" onchange="handleImportFile(event)" />
-      </div>
-    </aside>
-
-    <!-- Conteúdo Principal -->
-    <main class="flex-1 min-w-0 flex flex-col">
-      <!-- Topbar -->
-      <header class="sticky top-0 z-30 bg-[#111418]/90 backdrop-blur-md border-b border-white/5 px-4 sm:px-6 lg:px-8 py-4">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <button type="button" onclick="toggleSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200" aria-label="Abrir menu de categorias">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
-              </svg>
-            </button>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <h2 id="headerTitle" class="text-lg sm:text-xl font-bold text-white truncate">Todos</h2>
-                <span id="headerCount" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">0</span>
-              </div>
-              <p class="text-xs text-slate-400 hidden sm:block">Acompanhe valores pendentes, realizados e organize os cards pela alça ⠿.</p>
-            </div>
-          </div>
-
-          <button type="button" onclick="openFormModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold shadow-lg shadow-emerald-950/40 transition active:scale-[0.98]">
-            <span>+ Novo Projeto</span>
-          </button>
-        </div>
-      </header>
-
-      <!-- Área Principal -->
-      <div class="flex-1 px-4 sm:px-6 lg:px-8 py-6">
-        <div class="max-w-7xl mx-auto space-y-6">
-
-          <!-- 3 KPI Cards (Ordem Exata: Pendente -> Realizado -> Total Geral) -->
-          <section class="grid grid-cols-1 md:grid-cols-3 gap-4" aria-label="Resumo financeiro">
-            <!-- 1. Pendente -->
-            <div class="rounded-2xl p-5 bg-[#181c22] border border-cyan-500/25 shadow-lg">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                  Pendente
-                </span>
-                <span id="kpiPendingCount" class="text-[11px] font-medium text-slate-400">0 itens</span>
-              </div>
-              <p id="kpiPendingVal" class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">R$ 0,00</p>
-              <p class="mt-1.5 text-xs text-slate-400">Planejado ainda não concluído</p>
-            </div>
-
-            <!-- 2. Realizado -->
-            <div class="rounded-2xl p-5 bg-[#181c22] border border-emerald-500/25 shadow-lg">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  Realizado
-                </span>
-                <span id="kpiDoneCount" class="text-[11px] font-medium text-slate-400">0 itens</span>
-              </div>
-              <p id="kpiDoneVal" class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">R$ 0,00</p>
-              <p class="mt-1.5 text-xs text-slate-400">Projetos finalizados / pagos</p>
-            </div>
-
-            <!-- 3. Total Geral -->
-            <div class="rounded-2xl p-5 bg-[#181c22] border border-white/10 shadow-lg">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                  Total Geral
-                </span>
-                <span id="kpiPct" class="text-[11px] font-semibold text-emerald-300">0%</span>
-              </div>
-              <p id="kpiTotalVal" class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">R$ 0,00</p>
-              <div class="mt-2.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                <div id="kpiBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Barra de Filtros -->
-          <section class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div id="statusChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-
-            <div class="flex items-center gap-2.5 w-full md:w-auto">
-              <div class="relative flex-1 md:w-64">
-                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.1 5.1a7.5 7.5 0 0011.55 11.55z" />
-                </svg>
-                <input id="searchInput" type="text" placeholder="Buscar por título ou notas..." oninput="renderCards()" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#181c22] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60 transition" />
-              </div>
-              <button type="button" onclick="exportJSON()" title="Exportar backup JSON" class="lg:hidden shrink-0 px-3 py-2.5 rounded-xl bg-[#181c22] border border-white/10 text-xs font-medium text-slate-200 hover:bg-white/10 transition">
-                Backup
-              </button>
-            </div>
-          </section>
-
-          <!-- Grid de Cards -->
-          <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></section>
-
-          <!-- Estado Vazio -->
-          <div id="emptyState" class="hidden rounded-2xl bg-[#181c22] border border-dashed border-white/15 p-10 text-center">
-            <p class="text-base font-semibold text-white">Nenhum projeto encontrado</p>
-            <p class="text-sm text-slate-400 mt-1">Altere o filtro ou adicione um novo projeto.</p>
-            <button type="button" onclick="openFormModal()" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-sm font-semibold transition">
-              + Novo Projeto
-            </button>
-          </div>
-        </div>
-      </div>
+      <section class="cards" id="cards"></section>
     </main>
   </div>
 
-  <!-- Modal de Detalhes (3 ações: Alterar, Excluir, Concluir/Reabrir) -->
-  <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="if (event.target === this) closeDetailsModal()">
-    <div class="w-full max-w-lg rounded-2xl bg-[#181c22] border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="px-6 py-4 border-b border-white/5 flex items-start justify-between gap-3">
-        <div class="min-w-0">
-          <div id="detailBadges" class="flex flex-wrap items-center gap-2 mb-2"></div>
-          <h3 id="detailTitle" class="text-lg font-bold text-white leading-snug break-words"></h3>
-        </div>
-        <button type="button" onclick="closeDetailsModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10" aria-label="Fechar">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="p-6 overflow-y-auto space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="rounded-xl bg-[#111418] border border-white/5 p-3.5">
-            <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Valor Planejado</span>
-            <span id="detailPlanned" class="mt-1 block text-lg font-bold text-cyan-400"></span>
-          </div>
-          <div class="rounded-xl bg-[#111418] border border-white/5 p-3.5">
-            <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Valor Realizado</span>
-            <span id="detailRealized" class="mt-1 block text-lg font-bold text-emerald-400"></span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 text-sm">
-          <div class="rounded-xl bg-white/[0.03] border border-white/5 p-3">
-            <span class="block text-[11px] text-slate-400">Criado em</span>
-            <span id="detailCreatedAt" class="font-medium text-slate-200"></span>
-          </div>
-          <div class="rounded-xl bg-white/[0.03] border border-white/5 p-3">
-            <span class="block text-[11px] text-slate-400">Concluído em</span>
-            <span id="detailCompletedAt" class="font-medium text-slate-200"></span>
-          </div>
-        </div>
-
-        <div>
-          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Notas</span>
-          <div id="detailNotes" class="rounded-xl bg-[#111418] border border-white/5 p-3.5 text-sm text-slate-300 whitespace-pre-wrap leading-relaxed"></div>
-        </div>
-      </div>
-
-      <!-- Apenas 3 botões: Alterar, Excluir, Concluir/Reabrir -->
-      <div class="px-6 py-4 border-t border-white/5 bg-[#111418]/70 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <button type="button" id="btnDetailEdit" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-sm font-semibold text-white transition">
-            Alterar
-          </button>
-          <button type="button" id="btnDetailDelete" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-sm font-semibold text-rose-300 transition">
-            Excluir
-          </button>
-        </div>
-        <button type="button" id="btnDetailToggle" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">
-          Concluir
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- Modal Criar / Editar -->
-  <div id="formModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="if (event.target === this) closeFormModal()">
-    <div class="w-full max-w-lg rounded-2xl bg-[#181c22] border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
-      <div class="px-6 py-4 border-b border-white/5 flex items-center justify-between">
-        <h3 id="formTitle" class="text-lg font-bold text-white">Novo Projeto</h3>
-        <button type="button" onclick="closeFormModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10" aria-label="Fechar">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <form id="projectForm" onsubmit="saveForm(event)" class="p-6 overflow-y-auto space-y-4">
-        <input type="hidden" id="fId" />
-
-        <div>
-          <label for="fTitle" class="block text-xs font-semibold text-slate-300 mb-1.5">Título *</label>
-          <input id="fTitle" type="text" required placeholder="Ex.: Bancada da área gourmet" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111418] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60" />
+  <div class="modal-backdrop" id="modal-form">
+    <div class="modal">
+      <h3 id="modal-form-titulo" style="margin-top:0">Novo Projeto</h3>
+      <form id="form-projeto">
+        <input type="hidden" id="projeto-id" />
+        <div class="field-group">
+          <label for="input-titulo">Título</label>
+          <input type="text" id="input-titulo" required placeholder="Ex.: Muro na garagem" />
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="fCategory" class="block text-xs font-semibold text-slate-300 mb-1.5">Categoria *</label>
-            <select id="fCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#111418] border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-500/60"></select>
-          </div>
-          <div>
-            <label for="fStatus" class="block text-xs font-semibold text-slate-300 mb-1.5">Status</label>
-            <select id="fStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111418] border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-500/60">
-              <option value="pendente">Pendente</option>
-              <option value="em_execucao">Em execução</option>
-              <option value="concluido">Concluído</option>
+        <div class="field-group">
+          <label for="input-area">Área / Setor</label>
+          <select id="input-area"></select>
+        </div>
+        <div class="field-group">
+          <label for="input-status">Status</label>
+          <select id="input-status">
+            <option value="pendente">Pendente</option>
+            <option value="em_execucao">Em execução</option>
+            <option value="concluido">Concluído</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="input-valor-base">Valor base (usado se não houver materiais nem mão de obra)</label>
+          <input type="number" id="input-valor-base" min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <div class="field-group">
+          <label for="input-mao-obra">Mão de obra / serviço (opcional, R$)</label>
+          <input type="number" id="input-mao-obra" min="0" step="0.01" placeholder="0,00" />
+        </div>
+        <div class="field-group">
+          <label for="input-link">Link de site / produto relacionado (opcional)</label>
+          <input type="url" id="input-link" placeholder="https://..." />
+        </div>
+        <div class="field-group">
+          <label>Itens / Materiais (ex.: tijolo, cimento, areia)</label>
+          <div class="item-builder">
+            <input type="text" id="mat-nome" placeholder="Item" />
+            <input type="number" id="mat-qtd" min="0" step="0.01" placeholder="Qtd" />
+            <select id="mat-unidade">
+              <option value="un">un</option>
+              <option value="cx">cx</option>
+              <option value="m">m</option>
+              <option value="saco">saco</option>
             </select>
+            <input type="number" id="mat-valor" min="0" step="0.01" placeholder="R$ unit." />
+            <button type="button" class="btn" id="btn-add-mat">+</button>
           </div>
+          <ul id="lista-materiais-form" style="list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:5px;"></ul>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="fPlanned" class="block text-xs font-semibold text-slate-300 mb-1.5">Valor Planejado (R$)</label>
-            <input id="fPlanned" type="number" step="0.01" min="0" placeholder="0,00" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111418] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60" />
-          </div>
-          <div>
-            <label for="fRealized" class="block text-xs font-semibold text-slate-300 mb-1.5">Valor Realizado (R$)</label>
-            <input id="fRealized" type="number" step="0.01" min="0" placeholder="0,00" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111418] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500/60" />
-          </div>
+        <div class="field-group">
+          <label for="input-notas">Notas</label>
+          <textarea id="input-notas" rows="3" placeholder="Observações..."></textarea>
         </div>
-
-        <div>
-          <label for="fNotes" class="block text-xs font-semibold text-slate-300 mb-1.5">Notas</label>
-          <textarea id="fNotes" rows="3" placeholder="Detalhes, medidas, links ou observações..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#111418] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60 resize-none"></textarea>
-        </div>
-
-        <div class="pt-3 border-t border-white/5 flex items-center justify-end gap-2.5">
-          <button type="button" onclick="closeFormModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium text-slate-300 transition">
-            Cancelar
-          </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">
-            Salvar
-          </button>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn" id="btn-cancelar-form">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Salvar</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Toasts (Notificações e Desfazer) -->
-  <div id="toastArea" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+  <!-- Modal Detalhes -->
+  <div class="modal-backdrop" id="modal-detalhes">
+    <div class="modal" id="detalhes-conteudo"></div>
+  </div>
 
   <script>
-    'use strict';
+    const STORAGE_KEY = 'plano_projetos_v1';
+    const BACKUP_KEY = 'plano_projetos_ultimo_backup';
 
-    // =========================================================
-    // 1. CONSTANTES E CATEGORIAS
-    // =========================================================
-    const STORAGE_KEY = 'plano_projetos_items_v3';
-    const BACKUP_KEY = 'plano_projetos_last_backup_v3';
-
-    const CATEGORIES = [
-      { id: 'Sala', label: 'Sala', icon: '🛋️' },
-      { id: 'Quarto P', label: 'Quarto P', icon: '🛏️' },
-      { id: 'Quarto M', label: 'Quarto M', icon: '🛌' },
-      { id: 'Cozinha', label: 'Cozinha', icon: '🍳' },
-      { id: 'Banheiro', label: 'Banheiro', icon: '🚿' },
-      { id: 'Corredor', label: 'Corredor', icon: '🚪' },
-      { id: 'Quintal', label: 'Quintal', icon: '🏡' },
-      { id: 'Escritório', label: 'Escritório', icon: '💻' },
-      { id: 'Garagem', label: 'Garagem', icon: '🚗' },
-      { id: 'Frente da casa', label: 'Frente da casa', icon: '🏠' },
-      { id: 'Pets', label: 'Pets', icon: '🐾' },
-      { id: 'Área gourmet', label: 'Área gourmet', icon: '🔥' },
-      { id: 'Jardim', label: 'Jardim', icon: '🌿' },
-      { id: 'Cursos', label: 'Cursos', icon: '📚' },
-      { id: 'Pessoal', label: 'Pessoal', icon: '⭐' }
+    const AREAS = [
+      'Todos',
+      'Sala',
+      'Quarto P',
+      'Quarto M',
+      'Corredor',
+      'Quintal',
+      'Cozinha',
+      'Escritório',
+      'Banheiro',
+      'Garagem',
+      'Frente da casa',
+      'Pets',
+      'Área gourmet',
+      'Jardim',
+      'Pessoal'
     ];
 
-    const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
-
-    const STATUS_MAP = {
-      pendente: {
-        label: 'Pendente',
-        cls: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
-        dot: 'bg-cyan-400'
-      },
-      em_execucao: {
-        label: 'Em execução',
-        cls: 'bg-cyan-500/15 text-cyan-200 border-cyan-400/40',
-        dot: 'bg-cyan-300'
-      },
-      concluido: {
-        label: 'Concluído',
-        cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-        dot: 'bg-emerald-400'
-      }
+    let estado = {
+      areaAtual: 'Todos',
+      statusFiltro: 'todos',
+      busca: '',
+      projetos: []
     };
 
-    const SEED_ITEMS = [
-      {
-        id: 'seed-1',
-        title: 'Iluminação em LED da bancada',
-        category: 'Área gourmet',
-        status: 'pendente',
-        plannedValue: 650,
-        realizedValue: 0,
-        notes: 'Fita de LED 3000K com perfil de alumínio sob o armário.',
-        createdAt: new Date(Date.now() - 86400000 * 5).toISOString(),
-        completedAt: null,
-        order: 0
-      },
-      {
-        id: 'seed-2',
-        title: 'Suporte articulado para monitor',
-        category: 'Escritório',
-        status: 'em_execucao',
-        plannedValue: 320,
-        realizedValue: 180,
-        notes: 'Suporte já comprado, falta organizar a passagem dos cabos.',
-        createdAt: new Date(Date.now() - 86400000 * 4).toISOString(),
-        completedAt: null,
-        order: 1
-      },
-      {
-        id: 'seed-3',
-        title: 'Vasos e substrato para novas mudas',
-        category: 'Jardim',
-        status: 'concluido',
-        plannedValue: 240,
-        realizedValue: 215,
-        notes: 'Vasos de cerâmica e adubo orgânico instalados.',
-        createdAt: new Date(Date.now() - 86400000 * 10).toISOString(),
-        completedAt: new Date(Date.now() - 86400000 * 2).toISOString(),
-        order: 2
-      },
-      {
-        id: 'seed-4',
-        title: 'Curso de produtividade e finanças',
-        category: 'Cursos',
-        status: 'concluido',
-        plannedValue: 299,
-        realizedValue: 249,
-        notes: 'Aproveitado cupom de desconto. Certificado salvo.',
-        createdAt: new Date(Date.now() - 86400000 * 12).toISOString(),
-        completedAt: new Date(Date.now() - 86400000 * 3).toISOString(),
-        order: 3
-      },
-      {
-        id: 'seed-5',
-        title: 'Pastas organizadoras de documentos',
-        category: 'Pessoal',
-        status: 'pendente',
-        plannedValue: 140,
-        realizedValue: 0,
-        notes: 'Separar comprovantes físicos e digitalizar os principais.',
-        createdAt: new Date(Date.now() - 86400000 * 1).toISOString(),
-        completedAt: null,
-        order: 4
-      }
-    ];
+    let materiaisTemp = [];
+    let dragId = null;
 
-    // =========================================================
-    // 2. ESTADO GLOBAL
-    // =========================================================
-    let items = [];
-    let activeCategory = 'Todos';
-    let activeStatus = 'todos';
-    let detailOpenId = null;
-    let undoSnapshot = null;
-
-    // Estado leve para drag & drop
-    let draggedId = null;
-    let pointerDragId = null;
-    let pointerTargetId = null;
-
-    // =========================================================
-    // 3. UTILITÁRIOS
-    // =========================================================
-    function formatBRL(val) {
-      const n = Number(val) || 0;
-      return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     }
 
-    function formatDate(iso) {
-      if (!iso) return '—';
-      const d = new Date(iso);
-      if (isNaN(d.getTime())) return '—';
-      return d.toLocaleDateString('pt-BR');
+    function formatBRL(v) {
+      return (Number(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+    function formatDataBR(iso) {
+      if (!iso) return '';
+      return new Date(iso).toLocaleDateString('pt-BR');
     }
 
-    function migrateCategory(rawCat) {
-      const val = String(rawCat || '').trim();
-      if (CAT_MAP[val]) return val;
-
-      const key = val.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      if (key === 'obras' || key === 'obra' || key === 'casa') return 'Sala';
-      if (key === 'eletronicos' || key === 'eletronico' || key === 'automovel' || key === 'automoveis') return 'Pessoal';
-      if (key === 'area gourmet' || key === 'area_gourmet') return 'Área gourmet';
-      if (key === 'frente da casa' || key === 'frente_casa') return 'Frente da casa';
-      if (key === 'quarto p' || key === 'quarto_p') return 'Quarto P';
-      if (key === 'quarto m' || key === 'quarto_m') return 'Quarto M';
-      if (key === 'escritorio') return 'Escritório';
-      if (key === 'cachorro' || key === 'pet' || key === 'pets') return 'Pets';
-
-      const found = CATEGORIES.find(c =>
-        c.label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === key
-      );
-      return found ? found.id : 'Pessoal';
+    function normalizarLink(url) {
+      const limpo = (url || '').trim();
+      if (!limpo) return '';
+      return /^https?:\/\//i.test(limpo) ? limpo : `https://${limpo}`;
     }
 
-    function normalizeItem(raw, idx) {
-      const stRaw = String(raw.status || 'pendente').toLowerCase();
-      let status = 'pendente';
-      if (stRaw === 'concluido' || stRaw === 'concluído') status = 'concluido';
-      else if (stRaw === 'em_execucao' || stRaw.includes('exec')) status = 'em_execucao';
-
-      const planned = Math.max(0, Number(raw.plannedValue ?? raw.valorPrevisto ?? 0) || 0);
-      const realized = Math.max(0, Number(raw.realizedValue ?? raw.actualValue ?? raw.valorRealizado ?? 0) || 0);
-      const ord = Number(raw.order);
-
-      return {
-        id: raw.id ? String(raw.id) : ('id-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 6)),
-        title: String(raw.title || raw.titulo || 'Sem título').trim(),
-        category: migrateCategory(raw.category || raw.categoria || raw.setor),
-        status,
-        plannedValue: planned,
-        realizedValue: realized,
-        notes: String(raw.notes ?? raw.observacoes ?? ''),
-        createdAt: raw.createdAt || new Date().toISOString(),
-        completedAt: status === 'concluido' ? (raw.completedAt || new Date().toISOString()) : null,
-        order: Number.isFinite(ord) ? ord : idx
-      };
+    function calcularTotalProjeto(p) {
+      const mats = Array.isArray(p.materiais) ? p.materiais : [];
+      const totalMats = mats.reduce((s, m) => s + ((Number(m.qtd) || 0) * (Number(m.valorUnit) || 0)), 0);
+      const maoObra = Number(p.maoObra) || 0;
+      if (mats.length || maoObra) return totalMats + maoObra;
+      return Number(p.valorBase) || 0;
     }
 
-    function reindexOrders() {
-      items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
-      items.forEach((it, i) => { it.order = i; });
-    }
-
-    // =========================================================
-    // 4. PERSISTÊNCIA (LOCALSTORAGE)
-    // =========================================================
-    function loadData() {
+    function carregarDados() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          items = SEED_ITEMS.map((it, i) => normalizeItem(it, i));
-          saveData();
-          return;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) estado.projetos = parsed;
         }
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          items = parsed.map((it, i) => normalizeItem(it, i));
-        } else {
-          items = [];
-        }
-        reindexOrders();
-      } catch (err) {
-        console.error('Erro ao ler localStorage:', err);
-        items = SEED_ITEMS.map((it, i) => normalizeItem(it, i));
-      }
+      } catch (_) {}
+
+      const backup = localStorage.getItem(BACKUP_KEY);
+      if (backup) document.getElementById('ultimo-backup').textContent = backup;
     }
 
-    function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-      } catch (err) {
-        console.error('Erro ao salvar localStorage:', err);
-        showToast('Erro ao salvar no navegador.', 'error');
-      }
+    function salvarDados() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estado.projetos));
     }
 
-    function updateBackupAge() {
-      const dot = document.getElementById('backupDot');
-      const el = document.getElementById('backupAge');
-      const iso = localStorage.getItem(BACKUP_KEY);
-
-      if (!iso) {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        el.textContent = 'Nunca';
-        return;
-      }
-
-      const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
-      if (days <= 0) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        el.textContent = 'Hoje';
-      } else if (days <= 7) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        el.textContent = `Há ${days}d`;
-      } else if (days <= 30) {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        el.textContent = `Há ${days}d`;
-      } else {
-        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
-        el.textContent = `Há ${days}d`;
-      }
-    }
-
-    // =========================================================
-    // 5. NAVEGAÇÃO & RENDERIZAÇÃO
-    // =========================================================
-    function toggleSidebar(open) {
-      const sb = document.getElementById('sidebar');
-      const bd = document.getElementById('sidebarBackdrop');
-      if (open) {
-        sb.classList.remove('-translate-x-full');
-        bd.classList.remove('hidden');
-      } else {
-        sb.classList.add('-translate-x-full');
-        bd.classList.add('hidden');
-      }
-    }
-
-    function selectCategory(catId) {
-      activeCategory = catId;
-      toggleSidebar(false);
-      renderAll();
-    }
-
-    function selectStatus(st) {
-      activeStatus = st;
-      renderStatusChips();
-      renderCards();
-    }
-
-    function getScopedItems() {
-      if (activeCategory === 'Todos') return items;
-      return items.filter(i => i.category === activeCategory);
+    function preencherSelectAreas() {
+      const sel = document.getElementById('input-area');
+      sel.innerHTML = AREAS.filter(a => a !== 'Todos')
+        .map(a => `<option value="${a}">${a}</option>`).join('');
     }
 
     function renderSidebar() {
-      const counts = {};
-      for (const it of items) {
-        counts[it.category] = (counts[it.category] || 0) + 1;
-      }
+      const sb = document.getElementById('sidebar');
+      sb.innerHTML = AREAS.map(area => {
+        const qtd = area === 'Todos'
+          ? estado.projetos.length
+          : estado.projetos.filter(p => p.area === area).length;
+        const active = estado.areaAtual === area ? 'active' : '';
+        return `<button type="button" class="cat-btn ${active}" data-area="${area}">
+          <span>${area}</span><span class="badge">${qtd}</span>
+        </button>`;
+      }).join('');
 
-      const isAll = activeCategory === 'Todos';
-      let html = `
-        <button type="button" onclick="selectCategory('Todos')"
-          class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
-            isAll
-              ? 'bg-cyan-500/15 text-white border border-cyan-500/30'
-              : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
-          }">
-          <span class="flex items-center gap-2.5 truncate">
-            <span>📋</span>
-            <span class="truncate">Todos</span>
-          </span>
-          <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full ${isAll ? 'bg-cyan-500/25 text-cyan-200' : 'bg-white/10 text-slate-300'}">${items.length}</span>
-        </button>
-        <div class="my-2 border-t border-white/5"></div>
-      `;
+      sb.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          estado.areaAtual = btn.dataset.area;
+          sb.classList.remove('open');
+          render();
+        });
+      });
+    }
 
-      for (const c of CATEGORIES) {
-        const active = activeCategory === c.id;
-        const cnt = counts[c.id] || 0;
-        html += `
-          <button type="button" onclick="selectCategory('${escapeHtml(c.id)}')"
-            class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-sm transition ${
-              active
-                ? 'bg-cyan-500/15 text-white font-semibold border border-cyan-500/30'
-                : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
-            }">
-            <span class="flex items-center gap-2.5 truncate">
-              <span>${c.icon}</span>
-              <span class="truncate">${escapeHtml(c.label)}</span>
-            </span>
-            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full ${
-              active ? 'bg-cyan-500/25 text-cyan-200' : (cnt > 0 ? 'bg-white/10 text-slate-200' : 'bg-white/[0.03] text-slate-500')
-            }">${cnt}</span>
-          </button>
-        `;
-      }
-
-      document.getElementById('sidebarList').innerHTML = html;
+    function projetosFiltradosArea() {
+      return estado.areaAtual === 'Todos'
+        ? estado.projetos
+        : estado.projetos.filter(p => p.area === estado.areaAtual);
     }
 
     function renderKPIs() {
-      const scoped = getScopedItems();
-      const pendingItems = scoped.filter(i => i.status !== 'concluido');
-      const doneItems = scoped.filter(i => i.status === 'concluido');
+      const base = projetosFiltradosArea();
+      let pendente = 0, realizado = 0, total = 0;
+      let qtdPend = 0, qtdReal = 0;
 
-      const pendingSum = pendingItems.reduce((s, i) => s + (Number(i.plannedValue) || 0), 0);
-      const doneSum = doneItems.reduce((s, i) => s + ((Number(i.realizedValue) > 0 ? Number(i.realizedValue) : Number(i.plannedValue)) || 0), 0);
-      const totalSum = pendingSum + doneSum;
-      const pct = totalSum > 0 ? Math.round((doneSum / totalSum) * 100) : 0;
+      base.forEach(p => {
+        const v = calcularTotalProjeto(p);
+        total += v;
+        if (p.status === 'concluido') {
+          realizado += v;
+          qtdReal++;
+        } else {
+          pendente += v;
+          qtdPend++;
+        }
+      });
 
-      document.getElementById('headerTitle').textContent = activeCategory === 'Todos'
-        ? 'Todos'
-        : `${CAT_MAP[activeCategory]?.icon || ''} ${activeCategory}`;
-      document.getElementById('headerCount').textContent = scoped.length;
+      const pct = total > 0 ? Math.round((realizado / total) * 100) : 0;
 
-      document.getElementById('kpiPendingVal').textContent = formatBRL(pendingSum);
-      document.getElementById('kpiPendingCount').textContent = `${pendingItems.length} ${pendingItems.length === 1 ? 'item' : 'itens'}`;
+      document.getElementById('kpi-pendente').textContent = formatBRL(pendente);
+      document.getElementById('kpi-pendente-sub').textContent = `${qtdPend} itens • Planejado ainda não concluído`;
+      document.getElementById('kpi-realizado').textContent = formatBRL(realizado);
+      document.getElementById('kpi-realizado-sub').textContent = `${qtdReal} itens • Projetos finalizados / pagos`;
+      document.getElementById('kpi-total').textContent = formatBRL(total);
+      document.getElementById('kpi-pct').textContent = `${pct}% concluído`;
+      document.getElementById('kpi-bar').style.width = `${pct}%`;
 
-      document.getElementById('kpiDoneVal').textContent = formatBRL(doneSum);
-      document.getElementById('kpiDoneCount').textContent = `${doneItems.length} ${doneItems.length === 1 ? 'item' : 'itens'}`;
-
-      document.getElementById('kpiTotalVal').textContent = formatBRL(totalSum);
-      document.getElementById('kpiPct').textContent = `${pct}%`;
-      document.getElementById('kpiBar').style.width = `${pct}%`;
-    }
-
-    function renderStatusChips() {
-      const scoped = getScopedItems();
-      const defs = [
-        { key: 'todos', label: 'Todos', count: scoped.length },
-        { key: 'pendente', label: 'Pendente', count: scoped.filter(i => i.status === 'pendente').length },
-        { key: 'em_execucao', label: 'Em execução', count: scoped.filter(i => i.status === 'em_execucao').length },
-        { key: 'concluido', label: 'Concluído', count: scoped.filter(i => i.status === 'concluido').length }
-      ];
-
-      document.getElementById('statusChips').innerHTML = defs.map(d => {
-        const active = activeStatus === d.key;
-        const activeCls = d.key === 'concluido'
-          ? 'bg-emerald-500/20 text-emerald-200 border-emerald-500/40'
-          : 'bg-cyan-500/20 text-cyan-200 border-cyan-500/40';
-        return `
-          <button type="button" onclick="selectStatus('${d.key}')"
-            class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
-              active ? activeCls : 'bg-[#181c22] text-slate-300 border-white/10 hover:bg-white/5 hover:text-white'
-            }">
-            <span>${d.label}</span>
-            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/15' : 'bg-white/5 text-slate-400'}">${d.count}</span>
-          </button>
-        `;
-      }).join('');
+      document.getElementById('cnt-todos').textContent = base.length;
+      document.getElementById('cnt-pendente').textContent = base.filter(p => p.status === 'pendente').length;
+      document.getElementById('cnt-execucao').textContent = base.filter(p => p.status === 'em_execucao').length;
+      document.getElementById('cnt-concluido').textContent = base.filter(p => p.status === 'concluido').length;
+      document.getElementById('titulo-area').textContent = estado.areaAtual;
+      document.getElementById('badge-area').textContent = base.length;
     }
 
     function renderCards() {
-      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const scoped = getScopedItems();
+      const container = document.getElementById('cards');
+      const q = estado.busca.trim().toLowerCase();
 
-      const filtered = scoped
-        .filter(i => activeStatus === 'todos' || i.status === activeStatus)
-        .filter(i => {
-          if (!query) return true;
-          return i.title.toLowerCase().includes(query) || i.notes.toLowerCase().includes(query);
-        })
-        .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+      const lista = projetosFiltradosArea().filter(p => {
+        if (estado.statusFiltro !== 'todos' && p.status !== estado.statusFiltro) return false;
+        if (!q) return true;
+        return (p.titulo || '').toLowerCase().includes(q) || (p.notas || '').toLowerCase().includes(q);
+      });
 
-      const grid = document.getElementById('cardsGrid');
-      const empty = document.getElementById('emptyState');
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        empty.classList.remove('hidden');
+      if (!lista.length) {
+        container.innerHTML = '<p style="color:var(--muted)">Nenhum projeto encontrado.</p>';
         return;
       }
 
-      empty.classList.add('hidden');
-      grid.innerHTML = filtered.map(item => {
-        const cat = CAT_MAP[item.category] || { icon: '⭐', label: 'Pessoal' };
-        const st = STATUS_MAP[item.status] || STATUS_MAP.pendente;
-        const isDone = item.status === 'concluido';
-        const val = isDone
-          ? (item.realizedValue > 0 ? item.realizedValue : item.plannedValue)
-          : item.plannedValue;
+      container.innerHTML = lista.map(p => {
+        const mats = Array.isArray(p.materiais) ? p.materiais : [];
+        const matsHtml = mats.length
+          ? `<div class="mats-box">${mats.map(m => {
+              const sub = (Number(m.qtd) || 0) * (Number(m.valorUnit) || 0);
+              return `<div class="mat-row ${m.comprado ? 'mat-done' : ''}">
+                <span>${m.comprado ? '☑' : '☐'} ${m.nome} (${m.qtd} ${m.unidade})</span>
+                <span>${formatBRL(sub)}</span>
+              </div>`;
+            }).join('')}</div>`
+          : '';
+
+        const linkHtml = p.link
+          ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);font-size:0.84rem;">Link do produto ↗</a>`
+          : '';
+
+        const conclusaoHtml = p.dataConclusao
+          ? `<span style="color:var(--accent-2)">Concluído: ${formatDataBR(p.dataConclusao)}</span>`
+          : '';
 
         return `
-          <article class="project-card card-surface rounded-2xl p-5 flex flex-col h-full"
-            data-id="${escapeHtml(item.id)}"
-            ondragover="onCardDragOver(event)"
-            ondragleave="onCardDragLeave(event)"
-            ondrop="onCardDrop(event)">
-
-            <!-- Topo: Alça de Arrastar (⠿) + Categoria + Status -->
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="drag-handle inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-400 hover:text-cyan-300 hover:bg-white/10 shrink-0 text-base leading-none"
-                  title="Arraste para reordenar"
-                  draggable="true"
-                  ondragstart="onHandleDragStart(event, '${escapeHtml(item.id)}')"
-                  ondragend="onHandleDragEnd(event)"
-                  onpointerdown="onHandlePointerDown(event, '${escapeHtml(item.id)}')">⠿</span>
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-medium text-slate-200 truncate">
-                  <span>${cat.icon}</span>
-                  <span class="truncate">${escapeHtml(cat.label)}</span>
-                </span>
+          <article class="card" data-id="${p.id}">
+            <div class="card-top">
+              <div>
+                <span class="badge">${p.area || 'Pessoal'}</span>
+                <span class="badge">${p.status === 'concluido' ? 'Concluído' : p.status === 'em_execucao' ? 'Em execução' : 'Pendente'}</span>
+                <h3 class="card-title">${p.titulo}</h3>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border shrink-0 ${st.cls}">
-                <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>
-                ${st.label}
-              </span>
+              <span class="drag-handle" title="Segure para mover">⠿</span>
             </div>
-
-            <!-- Título -->
-            <h3 class="text-base font-semibold leading-snug mb-3 break-words ${isDone ? 'text-slate-400 line-through decoration-slate-500/70' : 'text-white'}">
-              ${escapeHtml(item.title)}
-            </h3>
-
-            <!-- Valor -->
-            <div class="mt-auto pt-3 border-t border-white/5 flex items-baseline justify-between gap-2 mb-4">
-              <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-500">${isDone ? 'Realizado' : 'Planejado'}</span>
-              <span class="text-lg font-bold tracking-tight ${isDone ? 'text-emerald-400' : 'text-cyan-400'}">${formatBRL(val)}</span>
+            <div class="card-valor">${formatBRL(calcularTotalProjeto(p))}</div>
+            ${p.notas ? `<p class="card-notes">${p.notas}</p>` : ''}
+            ${matsHtml}
+            ${linkHtml}
+            <div class="dates-row">
+              <span>Incluído: ${formatDataBR(p.dataInclusao)}</span>
+              ${conclusaoHtml}
             </div>
-
-            <!-- Rodapé: APENAS 2 botões (Detalhes e Concluído/Reabrir) -->
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" onclick="openDetailsModal('${escapeHtml(item.id)}')"
-                class="w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 hover:text-white transition">
-                Detalhes
-              </button>
-              <button type="button" onclick="toggleDone('${escapeHtml(item.id)}')"
-                class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold border transition ${
-                  isDone
-                    ? 'bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-500/35 text-emerald-300'
-                    : 'bg-cyan-500/15 hover:bg-emerald-500/20 border-cyan-500/30 hover:border-emerald-500/40 text-cyan-200 hover:text-emerald-200'
-                }">
-                ${isDone ? 'Reabrir' : 'Concluído'}
+            <div class="card-actions">
+              <button type="button" class="btn" data-detalhes="${p.id}">Detalhes</button>
+              <button type="button" class="btn btn-primary" data-concluir="${p.id}">
+                ${p.status === 'concluido' ? 'Reabrir' : 'Concluído'}
               </button>
             </div>
           </article>
         `;
       }).join('');
-    }
 
-    function renderAll() {
-      renderSidebar();
-      renderKPIs();
-      renderStatusChips();
-      renderCards();
-      updateBackupAge();
-    }
+      // Drag apenas pela alça ⠿
+      container.querySelectorAll('.drag-handle').forEach(handle => {
+        handle.addEventListener('pointerdown', (e) => {
+          const card = handle.closest('.card');
+          if (!card) return;
+          dragId = card.dataset.id;
+          card.setAttribute('draggable', 'true');
+        });
+      });
 
-    // =========================================================
-    // 6. REORDENAÇÃO MANUAL (SOMENTE PELA ALÇA ⠿)
-    // =========================================================
-    function reorderItems(sourceId, targetId) {
-      if (!sourceId || !targetId || sourceId === targetId) return;
-      const fromIdx = items.findIndex(i => i.id === sourceId);
-      const toIdx = items.findIndex(i => i.id === targetId);
-      if (fromIdx === -1 || toIdx === -1) return;
+      container.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          card.classList.add('drag-over');
+        });
+        card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
+        card.addEventListener('drop', (e) => {
+          e.preventDefault();
+          card.classList.remove('drag-over');
+          const targetId = card.dataset.id;
+          if (!dragId || dragId === targetId) return;
+          const fromIdx = estado.projetos.findIndex(x => x.id === dragId);
+          const toIdx = estado.projetos.findIndex(x => x.id === targetId);
+          if (fromIdx > -1 && toIdx > -1) {
+            const [item] = estado.projetos.splice(fromIdx, 1);
+            estado.projetos.splice(toIdx, 0, item);
+            salvarDados();
+            render();
+          }
+          dragId = null;
+        });
+        card.addEventListener('dragend', () => {
+          card.removeAttribute('draggable');
+          dragId = null;
+        });
+      });
 
-      const [moved] = items.splice(fromIdx, 1);
-      items.splice(toIdx, 0, moved);
-      items.forEach((it, idx) => { it.order = idx; });
+      container.querySelectorAll('[data-detalhes]').forEach(btn => {
+        btn.addEventListener('click', () => abrirDetalhes(btn.dataset.detalhes));
+      });
 
-      saveData();
-      renderCards();
-      showToast('Ordem atualizada.', 'info');
-    }
-
-    // Desktop HTML5 Drag & Drop (iniciado exclusivamente na alça ⠿)
-    function onHandleDragStart(e, id) {
-      draggedId = id;
-      if (e.dataTransfer) {
-        e.dataTransfer.effectAllowed = 'move';
-        e.dataTransfer.setData('text/plain', id);
-      }
-      const card = e.target.closest('.project-card');
-      if (card) card.classList.add('is-dragging');
-    }
-
-    function onHandleDragEnd(e) {
-      draggedId = null;
-      document.querySelectorAll('.is-dragging, .is-drop-target').forEach(el => {
-        el.classList.remove('is-dragging', 'is-drop-target');
+      container.querySelectorAll('[data-concluir]').forEach(btn => {
+        btn.addEventListener('click', () => alternarConclusao(btn.dataset.concluir));
       });
     }
 
-    function onCardDragOver(e) {
-      if (!draggedId) return;
-      e.preventDefault();
-      const card = e.currentTarget;
-      if (card.dataset.id !== draggedId) {
-        card.classList.add('is-drop-target');
-      }
-    }
-
-    function onCardDragLeave(e) {
-      e.currentTarget.classList.remove('is-drop-target');
-    }
-
-    function onCardDrop(e) {
-      e.preventDefault();
-      const card = e.currentTarget;
-      card.classList.remove('is-drop-target');
-      const targetId = card.dataset.id;
-      const sourceId = draggedId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
-      draggedId = null;
-      reorderItems(sourceId, targetId);
-    }
-
-    // Mobile / Touch Pointer Events (ATIVADO SOMENTE NA ALÇA ⠿)
-    function onHandlePointerDown(e, id) {
-      if (e.pointerType === 'mouse') return; // No mouse usa HTML5 DnD acima
-      pointerDragId = id;
-      pointerTargetId = null;
-
-      const card = e.target.closest('.project-card');
-      if (card) card.classList.add('is-dragging');
-
-      const onMove = (ev) => {
-        if (!pointerDragId) return;
-        const el = document.elementFromPoint(ev.clientX, ev.clientY);
-        const target = el ? el.closest('.project-card') : null;
-
-        document.querySelectorAll('.is-drop-target').forEach(c => c.classList.remove('is-drop-target'));
-        if (target && target.dataset.id !== pointerDragId) {
-          pointerTargetId = target.dataset.id;
-          target.classList.add('is-drop-target');
-        } else {
-          pointerTargetId = null;
-        }
-      };
-
-      const onUp = () => {
-        document.removeEventListener('pointermove', onMove);
-        document.removeEventListener('pointerup', onUp);
-        document.removeEventListener('pointercancel', onUp);
-
-        document.querySelectorAll('.is-dragging, .is-drop-target').forEach(c => {
-          c.classList.remove('is-dragging', 'is-drop-target');
-        });
-
-        const src = pointerDragId;
-        const tgt = pointerTargetId;
-        pointerDragId = null;
-        pointerTargetId = null;
-
-        if (src && tgt && src !== tgt) {
-          reorderItems(src, tgt);
-        }
-      };
-
-      document.addEventListener('pointermove', onMove);
-      document.addEventListener('pointerup', onUp);
-      document.addEventListener('pointercancel', onUp);
-    }
-
-    // =========================================================
-    // 7. AÇÕES DOS PROJETOS (CONCLUIR, DETALHES, CRIAR, EDITAR, EXCLUIR)
-    // =========================================================
-    function toggleDone(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-
-      if (item.status === 'concluido') {
-        item.status = 'pendente';
-        item.completedAt = null;
-        showToast('Projeto reaberto.', 'info');
+    function alternarConclusao(id) {
+      const p = estado.projetos.find(x => x.id === id);
+      if (!p) return;
+      if (p.status === 'concluido') {
+        p.status = 'pendente';
+        p.dataConclusao = null;
       } else {
-        item.status = 'concluido';
-        if (item.realizedValue === 0 && item.plannedValue > 0) {
-          item.realizedValue = item.plannedValue;
-        }
-        item.completedAt = new Date().toISOString();
-        showToast('Projeto marcado como concluído!', 'success');
+        p.status = 'concluido';
+        p.dataConclusao = new Date().toISOString();
       }
-
-      saveData();
-      renderAll();
-
-      if (detailOpenId === id) {
-        openDetailsModal(id);
-      }
+      salvarDados();
+      render();
     }
 
-    function openDetailsModal(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      detailOpenId = id;
+    function renderMateriaisForm() {
+      const ul = document.getElementById('lista-materiais-form');
+      ul.innerHTML = materiaisTemp.map((m, idx) => {
+        const sub = (Number(m.qtd) || 0) * (Number(m.valorUnit) || 0);
+        return `<li style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);padding:7px 10px;border-radius:8px;font-size:0.85rem;">
+          <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;color:var(--text);">
+            <input type="checkbox" ${m.comprado ? 'checked' : ''} data-check="${idx}" style="width:auto;" />
+            <span><strong>${m.nome}</strong> — ${m.qtd} ${m.unidade} × ${formatBRL(m.valorUnit)} = <strong>${formatBRL(sub)}</strong></span>
+          </label>
+          <button type="button" data-del="${idx}" style="background:none;border:none;color:var(--danger);cursor:pointer;font-weight:bold;">✕</button>
+        </li>`;
+      }).join('');
 
-      const cat = CAT_MAP[item.category] || { icon: '⭐', label: 'Pessoal' };
-      const st = STATUS_MAP[item.status] || STATUS_MAP.pendente;
-      const isDone = item.status === 'concluido';
+      ul.querySelectorAll('[data-check]').forEach(ch => {
+        ch.addEventListener('change', (e) => {
+          materiaisTemp[Number(e.target.dataset.check)].comprado = e.target.checked;
+        });
+      });
 
-      document.getElementById('detailBadges').innerHTML = `
-        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">${cat.icon} ${escapeHtml(cat.label)}</span>
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${st.cls}">
-          <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${st.label}
-        </span>
+      ul.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          materiaisTemp.splice(Number(btn.dataset.del), 1);
+          renderMateriaisForm();
+        });
+      });
+    }
+
+    function abrirForm(projeto = null) {
+      document.getElementById('modal-form-titulo').textContent = projeto ? 'Alterar Projeto' : 'Novo Projeto';
+      document.getElementById('projeto-id').value = projeto ? projeto.id : '';
+      document.getElementById('input-titulo').value = projeto ? projeto.titulo : '';
+      document.getElementById('input-area').value = projeto ? projeto.area : (estado.areaAtual === 'Todos' ? 'Garagem' : estado.areaAtual);
+      document.getElementById('input-status').value = projeto ? projeto.status : 'pendente';
+      document.getElementById('input-valor-base').value = projeto && projeto.valorBase ? projeto.valorBase : '';
+      document.getElementById('input-mao-obra').value = projeto && projeto.maoObra ? projeto.maoObra : '';
+      document.getElementById('input-link').value = projeto && projeto.link ? projeto.link : '';
+      document.getElementById('input-notas').value = projeto && projeto.notas ? projeto.notas : '';
+      materiaisTemp = projeto && Array.isArray(projeto.materiais) ? projeto.materiais.map(m => ({ ...m })) : [];
+      renderMateriaisForm();
+      document.getElementById('modal-form').classList.add('open');
+    }
+
+    function abrirDetalhes(id) {
+      const p = estado.projetos.find(x => x.id === id);
+      if (!p) return;
+      const box = document.getElementById('detalhes-conteudo');
+      const mats = Array.isArray(p.materiais) ? p.materiais : [];
+
+      box.innerHTML = `
+        <h3 style="margin-top:0">${p.titulo}</h3>
+        <p style="color:var(--muted);margin:4px 0;">Área: ${p.area} • Total: <strong style="color:var(--accent-2)">${formatBRL(calcularTotalProjeto(p))}</strong></p>
+        <p style="font-size:0.84rem;color:var(--muted);">
+          Incluído em: ${formatDataBR(p.dataInclusao)}
+          ${p.dataConclusao ? ` • Concluído em: ${formatDataBR(p.dataConclusao)}` : ''}
+        </p>
+        ${p.maoObra ? `<p style="font-size:0.88rem;">Mão de obra / serviço: ${formatBRL(p.maoObra)}</p>` : ''}
+        ${p.link ? `<p><a href="${p.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2)">Abrir link do produto ↗</a></p>` : ''}
+        ${p.notas ? `<p style="white-space:pre-line;background:var(--bg);padding:10px;border-radius:8px;">${p.notas}</p>` : ''}
+        ${mats.length ? `<div class="mats-box" style="margin-bottom:12px;">${mats.map(m => `
+          <div class="mat-row ${m.comprado ? 'mat-done' : ''}">
+            <span>${m.comprado ? '☑' : '☐'} ${m.nome} (${m.qtd} ${m.unidade})</span>
+            <span>${formatBRL((m.qtd || 0) * (m.valorUnit || 0))}</span>
+          </div>
+        `).join('')}</div>` : ''}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+          <button type="button" class="btn" id="det-fechar">Fechar</button>
+          <button type="button" class="btn" id="det-alterar">Alterar</button>
+          <button type="button" class="btn btn-primary" id="det-concluir">${p.status === 'concluido' ? 'Reabrir' : 'Concluir'}</button>
+          <button type="button" class="btn btn-danger" id="det-excluir">Excluir</button>
+        </div>
       `;
 
-      document.getElementById('detailTitle').textContent = item.title;
-      document.getElementById('detailPlanned').textContent = formatBRL(item.plannedValue);
-      document.getElementById('detailRealized').textContent = formatBRL(item.realizedValue);
-      document.getElementById('detailCreatedAt').textContent = formatDate(item.createdAt);
-      document.getElementById('detailCompletedAt').textContent = item.completedAt ? formatDate(item.completedAt) : 'Em aberto';
-      document.getElementById('detailNotes').textContent = item.notes.trim() || 'Sem notas registradas.';
-
-      document.getElementById('btnDetailEdit').onclick = () => {
-        closeDetailsModal();
-        openFormModal(item.id);
+      document.getElementById('det-fechar').onclick = () => document.getElementById('modal-detalhes').classList.remove('open');
+      document.getElementById('det-alterar').onclick = () => {
+        document.getElementById('modal-detalhes').classList.remove('open');
+        abrirForm(p);
       };
-      document.getElementById('btnDetailDelete').onclick = () => deleteItem(item.id);
+      document.getElementById('det-concluir').onclick = () => {
+        alternarConclusao(p.id);
+        document.getElementById('modal-detalhes').classList.remove('open');
+      };
+      document.getElementById('det-excluir').onclick = () => {
+        estado.projetos = estado.projetos.filter(x => x.id !== p.id);
+        salvarDados();
+        document.getElementById('modal-detalhes').classList.remove('open');
+        render();
+      };
 
-      const toggleBtn = document.getElementById('btnDetailToggle');
-      toggleBtn.textContent = isDone ? 'Reabrir' : 'Concluir';
-      toggleBtn.onclick = () => toggleDone(item.id);
-
-      const modal = document.getElementById('detailsModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      document.getElementById('modal-detalhes').classList.add('open');
     }
 
-    function closeDetailsModal() {
-      const modal = document.getElementById('detailsModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      detailOpenId = null;
+    function render() {
+      renderSidebar();
+      renderKPIs();
+      renderCards();
     }
 
-    function deleteItem(id) {
-      const idx = items.findIndex(i => i.id === id);
-      if (idx === -1) return;
+    // Eventos
+    document.getElementById('btn-menu').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
 
-      undoSnapshot = { item: items[idx], index: idx };
-      items.splice(idx, 1);
-      saveData();
-      closeDetailsModal();
-      renderAll();
+    document.getElementById('btn-novo').addEventListener('click', () => abrirForm(null));
+    document.getElementById('btn-cancelar-form').addEventListener('click', () => {
+      document.getElementById('modal-form').classList.remove('open');
+    });
 
-      showToast('Projeto excluído.', 'info', {
-        label: 'Desfazer',
-        onClick: () => {
-          if (!undoSnapshot) return;
-          items.splice(undoSnapshot.index, 0, undoSnapshot.item);
-          undoSnapshot = null;
-          reindexOrders();
-          saveData();
-          renderAll();
-          showToast('Exclusão desfeita!', 'success');
-        }
-      });
-    }
+    document.getElementById('btn-add-mat').addEventListener('click', () => {
+      const nome = document.getElementById('mat-nome').value.trim();
+      const qtd = parseFloat(document.getElementById('mat-qtd').value);
+      const unidade = document.getElementById('mat-unidade').value;
+      const valorUnit = parseFloat(document.getElementById('mat-valor').value);
+      if (!nome || isNaN(qtd) || isNaN(valorUnit)) return;
 
-    function fillCategorySelect() {
-      document.getElementById('fCategory').innerHTML = CATEGORIES
-        .map(c => `<option value="${escapeHtml(c.id)}">${c.icon} ${escapeHtml(c.label)}</option>`)
-        .join('');
-    }
+      materiaisTemp.push({ nome, qtd, unidade, valorUnit, comprado: false });
+      document.getElementById('mat-nome').value = '';
+      document.getElementById('mat-qtd').value = '';
+      document.getElementById('mat-valor').value = '';
+      renderMateriaisForm();
+    });
 
-    function openFormModal(editId) {
-      fillCategorySelect();
-      document.getElementById('projectForm').reset();
-
-      if (editId) {
-        const item = items.find(i => i.id === editId);
-        if (!item) return;
-        document.getElementById('formTitle').textContent = 'Alterar Projeto';
-        document.getElementById('fId').value = item.id;
-        document.getElementById('fTitle').value = item.title;
-        document.getElementById('fCategory').value = item.category;
-        document.getElementById('fStatus').value = item.status;
-        document.getElementById('fPlanned').value = item.plannedValue || '';
-        document.getElementById('fRealized').value = item.realizedValue || '';
-        document.getElementById('fNotes').value = item.notes || '';
-      } else {
-        document.getElementById('formTitle').textContent = 'Novo Projeto';
-        document.getElementById('fId').value = '';
-        document.getElementById('fCategory').value = activeCategory !== 'Todos' ? activeCategory : 'Sala';
-        document.getElementById('fStatus').value = 'pendente';
-      }
-
-      const modal = document.getElementById('formModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeFormModal() {
-      const modal = document.getElementById('formModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveForm(e) {
+    document.getElementById('form-projeto').addEventListener('submit', (e) => {
       e.preventDefault();
-      const id = document.getElementById('fId').value;
-      const status = document.getElementById('fStatus').value;
-      const planned = Math.max(0, parseFloat(document.getElementById('fPlanned').value) || 0);
-      const realized = Math.max(0, parseFloat(document.getElementById('fRealized').value) || 0);
+      const id = document.getElementById('projeto-id').value;
+      const status = document.getElementById('input-status').value;
+      const existente = id ? estado.projetos.find(x => x.id === id) : null;
 
-      const data = {
-        title: document.getElementById('fTitle').value.trim(),
-        category: document.getElementById('fCategory').value,
+      const dataInclusao = existente ? existente.dataInclusao : new Date().toISOString();
+      let dataConclusao = existente ? existente.dataConclusao : null;
+      if (status === 'concluido' && !dataConclusao) dataConclusao = new Date().toISOString();
+      if (status !== 'concluido') dataConclusao = null;
+
+      const obj = {
+        id: id || uid(),
+        titulo: document.getElementById('input-titulo').value.trim(),
+        area: document.getElementById('input-area').value,
         status,
-        plannedValue: planned,
-        realizedValue: status === 'concluido' && realized === 0 ? planned : realized,
-        notes: document.getElementById('fNotes').value.trim()
+        valorBase: parseFloat(document.getElementById('input-valor-base').value) || 0,
+        maoObra: parseFloat(document.getElementById('input-mao-obra').value) || 0,
+        link: normalizarLink(document.getElementById('input-link').value),
+        materiais: materiaisTemp.map(m => ({ ...m })),
+        notas: document.getElementById('input-notas').value.trim(),
+        dataInclusao,
+        dataConclusao
       };
 
-      if (id) {
-        const idx = items.findIndex(i => i.id === id);
-        if (idx !== -1) {
-          const prev = items[idx];
-          items[idx] = {
-            ...prev,
-            ...data,
-            completedAt: status === 'concluido' ? (prev.completedAt || new Date().toISOString()) : null
-          };
-          showToast('Projeto atualizado!', 'success');
-        }
+      if (existente) {
+        estado.projetos = estado.projetos.map(x => x.id === id ? obj : x);
       } else {
-        const minOrder = items.length > 0 ? Math.min(...items.map(i => Number(i.order) || 0)) : 0;
-        items.unshift({
-          id: 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          ...data,
-          createdAt: new Date().toISOString(),
-          completedAt: status === 'concluido' ? new Date().toISOString() : null,
-          order: minOrder - 1
-        });
-        reindexOrders();
-        showToast('Projeto criado!', 'success');
+        estado.projetos.unshift(obj);
       }
 
-      saveData();
-      closeFormModal();
-      renderAll();
-    }
+      salvarDados();
+      document.getElementById('modal-form').classList.remove('open');
+      render();
+    });
 
-    // =========================================================
-    // 8. BACKUP JSON (EXPORTAR / IMPORTAR COM MIGRAÇÃO)
-    // =========================================================
-    function exportJSON() {
-      const payload = {
-        app: 'Plano & Projetos',
-        version: 3,
-        exportedAt: new Date().toISOString(),
-        items
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        estado.statusFiltro = btn.dataset.status;
+        renderCards();
+      });
+    });
+
+    document.getElementById('busca').addEventListener('input', (e) => {
+      estado.busca = e.target.value;
+      renderCards();
+    });
+
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(estado.projetos, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `plano-e-projetos-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
+      a.download = `plano-projetos-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
-      a.remove();
       URL.revokeObjectURL(url);
 
-      localStorage.setItem(BACKUP_KEY, new Date().toISOString());
-      updateBackupAge();
-      showToast('Backup JSON exportado!', 'success');
-    }
-
-    function triggerImport() {
-      document.getElementById('importInput').click();
-    }
-
-    function handleImportFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || '{}'));
-          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
-          if (!list) {
-            showToast('JSON inválido.', 'error');
-            return;
-          }
-          items = list.map((it, idx) => normalizeItem(it, idx));
-          reindexOrders();
-          saveData();
-          renderAll();
-          showToast(`${items.length} projeto(s) importado(s)!`, 'success');
-        } catch (err) {
-          console.error(err);
-          showToast('Erro ao ler o arquivo JSON.', 'error');
-        } finally {
-          event.target.value = '';
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    // =========================================================
-    // 9. TOASTS
-    // =========================================================
-    function showToast(msg, type, action) {
-      const area = document.getElementById('toastArea');
-      const div = document.createElement('div');
-      const border = type === 'success'
-        ? 'border-emerald-500/40'
-        : (type === 'error' ? 'border-rose-500/40' : 'border-cyan-500/40');
-
-      div.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#181c22]/95 border ${border} shadow-2xl text-sm text-white transition-opacity duration-200`;
-
-      const span = document.createElement('span');
-      span.textContent = msg;
-      div.appendChild(span);
-
-      if (action && action.label) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = action.label;
-        btn.className = 'shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold';
-        btn.onclick = () => {
-          action.onClick();
-          div.remove();
-        };
-        div.appendChild(btn);
-      }
-
-      area.appendChild(div);
-      setTimeout(() => {
-        div.style.opacity = '0';
-        setTimeout(() => div.remove(), 220);
-      }, action ? 6000 : 3000);
-    }
-
-    // Atalho ESC para fechar modais/drawer
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeDetailsModal();
-        closeFormModal();
-        toggleSidebar(false);
-      }
+      const agora = new Date().toLocaleString('pt-BR');
+      localStorage.setItem(BACKUP_KEY, agora);
+      document.getElementById('ultimo-backup').textContent = agora;
     });
 
-    // Inicialização
-    loadData();
-    renderAll();
+    document.getElementById('btn-import').addEventListener('click', () => {
+      document.getElementById('input-import-file').click();
+    });
+
+    document.getElementById('input-import-file').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const txt = await file.text();
+        const dados = JSON.parse(txt);
+        if (!Array.isArray(dados)) throw new Error('Formato inválido');
+        estado.projetos = dados;
+        salvarDados();
+        render();
+      } catch (_) {
+        alert('Arquivo JSON inválido.');
+      }
+      e.target.value = '';
+    });
+
+    preencherSelectAreas();
+    carregarDados();
+    render();
   </script>
 </body>
 </html>
-```
