@@ -155,13 +155,29 @@
       gap: 8px;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .sector-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
       margin-bottom: 14px;
+    }
+
+    .sector-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-right: 4px;
+      font-weight: 600;
     }
 
     .tabs, .chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      align-items: center;
     }
 
     .chip {
@@ -173,12 +189,19 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .chip.active {
       background: var(--accent-soft);
       border-color: rgba(24, 195, 140, 0.45);
       color: var(--text);
+    }
+
+    .chip.done-toggle.active {
+      background: rgba(24, 195, 140, 0.22);
+      border-color: var(--accent);
+      color: #79f2c6;
     }
 
     /* KPIs */
@@ -215,7 +238,7 @@
       flex-shrink: 0;
     }
 
-    .ring::inner, .ring::after { content: ""; }
+    .ring::after { content: ""; }
     .ring span {
       width: 36px;
       height: 36px;
@@ -318,11 +341,12 @@
       align-items: center;
       gap: 6px;
       min-width: 0;
+      flex-wrap: wrap;
     }
 
     .drag-handle {
       cursor: grab;
-      touch-action: none; /* permite arrastar no celular sem rolar a tela */
+      touch-action: none;
       user-select: none;
       -webkit-user-select: none;
       display: inline-flex;
@@ -357,6 +381,11 @@
       border-radius: 999px;
       background: rgba(36, 183, 214, 0.14);
       color: #8ee5f7;
+    }
+
+    .badge.sector {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
     }
 
     .badge.prio {
@@ -635,7 +664,7 @@
       </div>
 
       <div class="controls">
-        <input id="searchInput" class="input search" type="search" placeholder="Buscar projeto, obra, item..." />
+        <input id="searchInput" class="input search" type="search" placeholder="Buscar projeto, setor, item..." />
         <select id="sortSelect" class="select" title="Ordenar">
           <option value="manual">Ordem manual</option>
           <option value="recent">Mais recentes</option>
@@ -655,19 +684,29 @@
       <div class="tabs" id="tabBar">
         <button class="chip active" data-tab="painel">Painel</button>
         <button class="chip" data-tab="prioridades">Prioridades</button>
-        <button class="chip" data-tab="obras">Obras</button>
+        <button class="chip" data-tab="casa">Casa</button>
         <button class="chip" data-tab="grade">Grade</button>
+        <button class="chip done-toggle" id="btnOnlyDone" type="button">✓ Só concluídos</button>
       </div>
 
       <div class="chips" id="catChips">
         <button class="chip active" data-cat="todas">Todas</button>
-        <button class="chip" data-cat="obras">🏗 Obras</button>
         <button class="chip" data-cat="casa">🏡 Casa</button>
-        <button class="chip" data-cat="eletronicos">🔌 Eletrônicos</button>
         <button class="chip" data-cat="cursos">📚 Cursos</button>
-        <button class="chip" data-cat="automoveis">🚗 Automóveis</button>
         <button class="chip" data-cat="pessoal">🧭 Pessoal</button>
       </div>
+    </div>
+
+    <div class="sector-row" id="sectorBar" style="display:none;">
+      <span class="sector-label">Setor:</span>
+      <button class="chip active" data-sector="todos">Todos</button>
+      <button class="chip" data-sector="Sala">Sala</button>
+      <button class="chip" data-sector="Quarto P">Quarto P</button>
+      <button class="chip" data-sector="Quarto M">Quarto M</button>
+      <button class="chip" data-sector="Corredor">Corredor</button>
+      <button class="chip" data-sector="Quintal">Quintal</button>
+      <button class="chip" data-sector="Cozinha">Cozinha</button>
+      <button class="chip" data-sector="Escritório">Escritório</button>
     </div>
 
     <section class="kpis" id="kpis"></section>
@@ -691,7 +730,7 @@
   <nav class="dock" id="dockNav">
     <button class="active" data-tab="painel">Painel</button>
     <button data-tab="prioridades">Priorid.</button>
-    <button data-tab="obras">Obras</button>
+    <button data-tab="casa">Casa</button>
     <button data-tab="grade">Grade</button>
     <button id="dockNew">+ Novo</button>
   </nav>
@@ -715,14 +754,27 @@
           </label>
           <label>Categoria
             <select id="fCategory" class="select">
-              <option value="obras">Obras</option>
               <option value="casa">Casa</option>
-              <option value="eletronicos">Eletrônicos</option>
               <option value="cursos">Cursos</option>
-              <option value="automoveis">Automóveis</option>
               <option value="pessoal">Pessoal</option>
             </select>
           </label>
+        </div>
+
+        <div class="grid-2" id="sectorFieldWrap">
+          <label>Setor da casa
+            <select id="fSector" class="select">
+              <option value="">Sem setor específico</option>
+              <option value="Sala">Sala</option>
+              <option value="Quarto P">Quarto P</option>
+              <option value="Quarto M">Quarto M</option>
+              <option value="Corredor">Corredor</option>
+              <option value="Quintal">Quintal</option>
+              <option value="Cozinha">Cozinha</option>
+              <option value="Escritório">Escritório</option>
+            </select>
+          </label>
+          <div></div>
         </div>
 
         <div class="grid-2">
@@ -750,7 +802,7 @@
         </div>
 
         <details open>
-          <summary>Detalhes, capa, link e obra</summary>
+          <summary>Detalhes, capa, link e materiais</summary>
           <div style="display:grid; gap:10px; margin-top:10px;">
             <div class="grid-2">
               <label>URL da foto de capa
@@ -766,7 +818,7 @@
               <textarea id="fNotes" placeholder="Escopo, fornecedor, etapa atual..."></textarea>
             </label>
 
-            <div id="obraFields" style="display:grid; gap:10px;">
+            <div id="casaFields" style="display:grid; gap:10px;">
               <div class="grid-2">
                 <label>Mão de obra (R$)
                   <input id="fLabor" class="input" type="number" step="0.01" min="0" value="0" />
@@ -777,7 +829,7 @@
               </div>
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-size:12px; color:var(--muted);">Materiais de obra</span>
+                  <span style="font-size:12px; color:var(--muted);">Materiais</span>
                   <button type="button" class="btn btn-sm" id="btnAddMat">+ Material</button>
                 </div>
                 <div id="materialsList"></div>
@@ -797,16 +849,15 @@
 
   <script>
     const STORAGE_KEY = "plano_projetos_v21_state";
-    const SCHEMA_VERSION = 2.1;
+    const SCHEMA_VERSION = 2.3;
 
     const CAT_LABELS = {
-      obras: "🏗 Obras",
       casa: "🏡 Casa",
-      eletronicos: "🔌 Eletrônicos",
       cursos: "📚 Cursos",
-      automoveis: "🚗 Automóveis",
       pessoal: "🧭 Pessoal"
     };
+
+    const SECTORS = ["Sala", "Quarto P", "Quarto M", "Corredor", "Quintal", "Cozinha", "Escritório"];
 
     const defaultState = () => ({
       schemaVersion: SCHEMA_VERSION,
@@ -818,7 +869,8 @@
           id: "demo-1",
           order: 0,
           title: "Reforma da cozinha e bancada",
-          category: "obras",
+          category: "casa",
+          sector: "Cozinha",
           priority: "prioridade",
           status: "pendente",
           previsto: 18000,
@@ -840,7 +892,8 @@
           id: "demo-2",
           order: 1,
           title: "Plano do automóvel",
-          category: "automoveis",
+          category: "pessoal",
+          sector: "",
           priority: "normal",
           status: "pendente",
           previsto: 52000,
@@ -877,10 +930,19 @@
       return Number.isFinite(n) && n >= 0 ? n : 0;
     }
 
-    // Função pura centralizada de cálculo
+    function isCasaCategory(cat) {
+      return cat === "casa" || cat === "obras";
+    }
+
     function calcValores(item) {
       const previsto = num(item.previsto);
-      if (item.category === "obras") {
+      const hasBreakdown = isCasaCategory(item.category) && (
+        (Array.isArray(item.materials) && item.materials.length > 0) ||
+        num(item.labor) > 0 ||
+        num(item.legacy) > 0
+      );
+
+      if (hasBreakdown) {
         const mats = Array.isArray(item.materials) ? item.materials : [];
         const matDone = mats.reduce((acc, m) => acc + (m.done ? num(m.value) : 0), 0);
         const matTotal = mats.reduce((acc, m) => acc + num(m.value), 0);
@@ -890,41 +952,50 @@
           ? Math.max(matTotal + labor + legacy, num(item.realizadoManual))
           : matDone + labor + legacy;
         const pct = previsto > 0 ? Math.min(100, Math.round((realizado / previsto) * 100)) : (item.status === "concluido" ? 100 : 0);
-        return { previsto, realizado, matDone, matTotal, labor, legacy, pct };
+        return { previsto, realizado, matDone, matTotal, labor, legacy, pct, hasBreakdown: true };
       }
+
       const realizado = num(item.realizadoManual);
       const pct = previsto > 0 ? Math.min(100, Math.round((realizado / previsto) * 100)) : (item.status === "concluido" ? 100 : 0);
-      return { previsto, realizado, matDone: 0, matTotal: 0, labor: 0, legacy: 0, pct };
+      return { previsto, realizado, matDone: 0, matTotal: 0, labor: 0, legacy: 0, pct, hasBreakdown: false };
     }
 
     function migrateAndValidate(raw) {
       const base = defaultState();
       if (!raw || typeof raw !== "object" || !Array.isArray(raw.items)) return base;
-      const items = raw.items.map((it, idx) => ({
-        id: String(it.id || uid()),
-        order: Number.isFinite(Number(it.order)) ? Number(it.order) : idx,
-        title: String(it.title || "Sem título").trim(),
-        category: Object.keys(CAT_LABELS).includes(it.category) ? it.category : "pessoal",
-        priority: it.priority === "prioridade" ? "prioridade" : "normal",
-        status: it.status === "concluido" ? "concluido" : "pendente",
-        previsto: num(it.previsto),
-        realizadoManual: num(it.realizadoManual ?? it.realizado),
-        labor: num(it.labor ?? it.maoDeObra),
-        legacy: num(it.legacy ?? it.legado),
-        materials: Array.isArray(it.materials)
-          ? it.materials.map((m) => ({
-              name: String(m.name || "").trim(),
-              value: num(m.value),
-              done: Boolean(m.done)
-            }))
-          : [],
-        cover: typeof it.cover === "string" ? it.cover : "",
-        link: typeof it.link === "string" ? it.link : "",
-        notes: typeof it.notes === "string" ? it.notes : "",
-        createdAt: it.createdAt || new Date().toISOString(),
-        completedAt: it.completedAt || null,
-        history: Array.isArray(it.history) ? it.history.slice(-15) : []
-      }));
+      const items = raw.items.map((it, idx) => {
+        let rawCat = it.category;
+        if (rawCat === "obras") rawCat = "casa";
+        if (rawCat === "eletronicos" || rawCat === "automoveis") rawCat = "pessoal";
+        const category = Object.keys(CAT_LABELS).includes(rawCat) ? rawCat : "pessoal";
+        const sector = typeof it.sector === "string" && SECTORS.includes(it.sector) ? it.sector : "";
+        return {
+          id: String(it.id || uid()),
+          order: Number.isFinite(Number(it.order)) ? Number(it.order) : idx,
+          title: String(it.title || "Sem título").trim(),
+          category,
+          sector,
+          priority: it.priority === "prioridade" ? "prioridade" : "normal",
+          status: it.status === "concluido" ? "concluido" : "pendente",
+          previsto: num(it.previsto),
+          realizadoManual: num(it.realizadoManual ?? it.realizado),
+          labor: num(it.labor ?? it.maoDeObra),
+          legacy: num(it.legacy ?? it.legado),
+          materials: Array.isArray(it.materials)
+            ? it.materials.map((m) => ({
+                name: String(m.name || "").trim(),
+                value: num(m.value),
+                done: Boolean(m.done)
+              }))
+            : [],
+          cover: typeof it.cover === "string" ? it.cover : "",
+          link: typeof it.link === "string" ? it.link : "",
+          notes: typeof it.notes === "string" ? it.notes : "",
+          createdAt: it.createdAt || new Date().toISOString(),
+          completedAt: it.completedAt || null,
+          history: Array.isArray(it.history) ? it.history.slice(-15) : []
+        };
+      });
       return {
         schemaVersion: SCHEMA_VERSION,
         updatedAt: raw.updatedAt || new Date().toISOString(),
@@ -946,6 +1017,8 @@
     let ui = {
       tab: "painel",
       cat: "todas",
+      sector: "todos",
+      onlyDone: false,
       search: "",
       sort: "manual",
       lastDeleted: null,
@@ -966,7 +1039,6 @@
 
     function ensureManualSort() {
       if (ui.sort !== "manual") {
-        // Congela a ordem atual exibida antes de mudar para manual
         const currentIds = filteredItems().map((i) => i.id);
         let pos = 0;
         currentIds.forEach((id) => {
@@ -1013,11 +1085,13 @@
     function filteredItems() {
       const q = ui.search.trim().toLowerCase();
       let list = state.items.filter((it) => {
+        if (ui.onlyDone && it.status !== "concluido") return false;
         if (ui.cat !== "todas" && it.category !== ui.cat) return false;
         if (ui.tab === "prioridades" && it.priority !== "prioridade") return false;
-        if (ui.tab === "obras" && it.category !== "obras") return false;
+        if (ui.tab === "casa" && it.category !== "casa") return false;
+        if ((ui.tab === "casa" || ui.cat === "casa") && ui.sector !== "todos" && it.sector !== ui.sector) return false;
         if (!q) return true;
-        const hay = [it.title, it.notes, CAT_LABELS[it.category], ...(it.materials || []).map((m) => m.name)]
+        const hay = [it.title, it.notes, it.sector, CAT_LABELS[it.category], ...(it.materials || []).map((m) => m.name)]
           .join(" ")
           .toLowerCase();
         return hay.includes(q);
@@ -1070,8 +1144,8 @@
         </div>
         <div class="kpi">
           <div>
-            <div class="kpi-label">Obras Ativas</div>
-            <div class="kpi-val">${state.items.filter((i) => i.category === "obras" && i.status !== "concluido").length}</div>
+            <div class="kpi-label">Casa (Ativos)</div>
+            <div class="kpi-val">${state.items.filter((i) => i.category === "casa" && i.status !== "concluido").length}</div>
             <div class="kpi-sub">Schema v${state.schemaVersion}</div>
           </div>
         </div>
@@ -1083,7 +1157,10 @@
       const cover = it.cover
         ? `<img class="card-cover" src="${escapeAttr(it.cover)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
         : "";
-      const obraBreakdown = it.category === "obras"
+      const sectorBadge = it.category === "casa" && it.sector
+        ? `<span class="badge sector">${escapeHTML(it.sector)}</span>`
+        : "";
+      const casaBreakdown = v.hasBreakdown
         ? `<div class="meta-dates">Mat: ${fmtBRL(v.matDone)}/${fmtBRL(v.matTotal)} · Mão obra: ${fmtBRL(v.labor)} · Legado: ${fmtBRL(v.legacy)}</div>`
         : "";
 
@@ -1097,6 +1174,7 @@
               <div class="card-top-left">
                 <span class="drag-handle" title="Segure e arraste para reordenar" aria-label="Arrastar">⋮⋮</span>
                 <span class="badge">${CAT_LABELS[it.category]}</span>
+                ${sectorBadge}
               </div>
               <span class="badge ${it.status === "concluido" ? "done" : (it.priority === "prioridade" ? "prio" : "")}">
                 ${it.status === "concluido" ? "Concluído" : (it.priority === "prioridade" ? "Prioridade" : "Normal")}
@@ -1108,7 +1186,7 @@
               <span>Prev: <strong>${fmtBRL(v.previsto)}</strong></span>
               <span>Real: <strong>${fmtBRL(v.realizado)}</strong> (${v.pct}%)</span>
             </div>
-            ${obraBreakdown}
+            ${casaBreakdown}
             <div class="meta-dates">
               <span>Inclusão: ${fmtDate(it.createdAt)}</span>
               ${it.completedAt ? `<span>Conclusão: ${fmtDate(it.completedAt)}</span>` : ""}
@@ -1128,7 +1206,6 @@
       `;
     }
 
-    // Pointer Events para arraste suave (funciona em touch no celular e mouse no PC)
     let dragState = null;
 
     function attachDragHandlers() {
@@ -1194,11 +1271,18 @@
     function render() {
       renderKPIs();
 
-      document.querySelectorAll("#tabBar .chip, #dockNav button[data-tab]").forEach((el) => {
+      document.querySelectorAll("#tabBar .chip[data-tab], #dockNav button[data-tab]").forEach((el) => {
         el.classList.toggle("active", el.dataset.tab === ui.tab);
       });
       document.querySelectorAll("#catChips .chip").forEach((el) => {
         el.classList.toggle("active", el.dataset.cat === ui.cat);
+      });
+      document.getElementById("btnOnlyDone").classList.toggle("active", ui.onlyDone);
+
+      const showSectors = ui.tab === "casa" || ui.cat === "casa";
+      document.getElementById("sectorBar").style.display = showSectors ? "flex" : "none";
+      document.querySelectorAll("#sectorBar .chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.sector === ui.sector);
       });
 
       document.getElementById("sortSelect").value = ui.sort;
@@ -1209,7 +1293,7 @@
       if (ui.tab === "grade") {
         const cats = Object.keys(CAT_LABELS);
         const rows = cats.map((c) => {
-          const items = state.items.filter((i) => i.category === c);
+          const items = state.items.filter((i) => i.category === c && (!ui.onlyDone || i.status === "concluido"));
           const prev = items.reduce((s, i) => s + calcValores(i).previsto, 0);
           const real = items.reduce((s, i) => s + calcValores(i).realizado, 0);
           const diff = real - prev;
@@ -1226,7 +1310,7 @@
 
         container.innerHTML = `
           <div class="section-box">
-            <div class="section-head"><h2>Comparativo por Categoria</h2></div>
+            <div class="section-head"><h2>Comparativo por Categoria${ui.onlyDone ? " (Só concluídos)" : ""}</h2></div>
             <table>
               <thead>
                 <tr><th>Categoria</th><th>Itens</th><th>Previsto</th><th>Realizado</th><th>Diferença</th></tr>
@@ -1234,6 +1318,13 @@
               <tbody>${rows}</tbody>
             </table>
           </div>
+        `;
+      } else if (ui.onlyDone) {
+        container.innerHTML = `
+          <section class="section-box">
+            <div class="section-head"><h2>Concluídos (${list.length})</h2></div>
+            <div class="cards">${list.map((it, i) => cardHTML(it, i, list.length, "concluido")).join("") || `<p style="color:var(--muted)">Nenhum projeto concluído com esses filtros.</p>`}</div>
+          </section>
         `;
       } else if (ui.tab === "painel") {
         const pending = list.filter((i) => i.status !== "concluido");
@@ -1251,7 +1342,7 @@
           </div>
         `;
       } else {
-        const title = ui.tab === "prioridades" ? "Prioridades" : "Obras";
+        const title = ui.tab === "prioridades" ? "Prioridades" : "Casa";
         container.innerHTML = `
           <section class="section-box">
             <div class="section-head"><h2>${title} (${list.length})</h2></div>
@@ -1284,7 +1375,7 @@
       } else {
         it.status = "concluido";
         it.completedAt = new Date().toISOString();
-        if (it.category !== "obras" && num(it.realizadoManual) === 0 && num(it.previsto) > 0) {
+        if (!calcValores(it).hasBreakdown && num(it.realizadoManual) === 0 && num(it.previsto) > 0) {
           it.realizadoManual = num(it.previsto);
         }
         const nowReal = calcValores(it).realizado;
@@ -1325,7 +1416,8 @@
       document.getElementById("modalTitle").textContent = it ? "Editar Projeto" : "Novo Projeto";
       document.getElementById("fId").value = it ? it.id : "";
       document.getElementById("fTitle").value = it ? it.title : "";
-      document.getElementById("fCategory").value = it ? it.category : "obras";
+      document.getElementById("fCategory").value = it ? it.category : "casa";
+      document.getElementById("fSector").value = it ? (it.sector || "") : (ui.sector !== "todos" ? ui.sector : "");
       document.getElementById("fPrevisto").value = it ? it.previsto : 0;
       document.getElementById("fRealizado").value = it ? calcValores(it).realizado : 0;
       document.getElementById("fPriority").value = it ? it.priority : "normal";
@@ -1338,7 +1430,7 @@
 
       renderMaterials(it ? it.materials : []);
       updateCoverPreview();
-      toggleObraFields();
+      toggleCasaFields();
 
       document.getElementById("auditLogBox").innerHTML = it && it.history?.length
         ? "<strong>Histórico:</strong> " + it.history.slice(-4).map((h) => `${fmtDate(h.at)} — ${escapeHTML(h.msg)}`).join(" | ")
@@ -1347,9 +1439,10 @@
       modal.showModal();
     }
 
-    function toggleObraFields() {
-      const isObra = document.getElementById("fCategory").value === "obras";
-      document.getElementById("obraFields").style.display = isObra ? "grid" : "none";
+    function toggleCasaFields() {
+      const isCasa = document.getElementById("fCategory").value === "casa";
+      document.getElementById("casaFields").style.display = isCasa ? "grid" : "none";
+      document.getElementById("sectorFieldWrap").style.display = isCasa ? "grid" : "none";
     }
 
     function updateCoverPreview() {
@@ -1381,7 +1474,7 @@
     }
 
     document.getElementById("btnAddMat").addEventListener("click", () => addMaterialRow());
-    document.getElementById("fCategory").addEventListener("change", toggleObraFields);
+    document.getElementById("fCategory").addEventListener("change", toggleCasaFields);
     document.getElementById("fCover").addEventListener("input", updateCoverPreview);
     document.getElementById("btnNew").addEventListener("click", () => openModal());
     document.getElementById("dockNew").addEventListener("click", () => openModal());
@@ -1400,6 +1493,7 @@
 
       const status = document.getElementById("fStatus").value;
       const category = document.getElementById("fCategory").value;
+      const sector = category === "casa" ? document.getElementById("fSector").value : "";
       const minOrder = state.items.length ? Math.min(...state.items.map((x) => x.order ?? 0)) : 0;
 
       const item = {
@@ -1407,6 +1501,7 @@
         order: existing ? (existing.order ?? 0) : minOrder - 1,
         title: document.getElementById("fTitle").value.trim(),
         category,
+        sector,
         priority: document.getElementById("fPriority").value,
         status,
         previsto: num(document.getElementById("fPrevisto").value),
@@ -1474,11 +1569,18 @@
     document.getElementById("importFileFoot").addEventListener("change", (e) => importJSON(e.target.files[0]));
 
     // Navegação e filtros
-    document.querySelectorAll("#tabBar .chip, #dockNav button[data-tab]").forEach((el) => {
+    document.querySelectorAll("#tabBar .chip[data-tab], #dockNav button[data-tab]").forEach((el) => {
       el.addEventListener("click", () => { ui.tab = el.dataset.tab; render(); });
     });
     document.querySelectorAll("#catChips .chip").forEach((el) => {
       el.addEventListener("click", () => { ui.cat = el.dataset.cat; render(); });
+    });
+    document.querySelectorAll("#sectorBar .chip").forEach((el) => {
+      el.addEventListener("click", () => { ui.sector = el.dataset.sector; render(); });
+    });
+    document.getElementById("btnOnlyDone").addEventListener("click", () => {
+      ui.onlyDone = !ui.onlyDone;
+      render();
     });
     document.getElementById("searchInput").addEventListener("input", (e) => { ui.search = e.target.value; render(); });
     document.getElementById("sortSelect").addEventListener("change", (e) => { ui.sort = e.target.value; render(); });
