@@ -1,362 +1,49 @@
+```html
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plano &amp; Projetos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            base: '#111418',
+            surface: '#181c22',
+            surfaceHover: '#1e242c',
+            borderSubtle: 'rgba(255, 255, 255, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #0b0f12;
-      --surface: #12181d;
-      --surface-2: #182026;
-      --surface-3: #1f2931;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
-      --text: #eef3f6;
-      --muted: #8b9aa6;
-      --accent: #18c38c;
-      --accent-soft: rgba(24, 195, 140, 0.14);
-      --cyan: #24b7d6;
-      --cyan-soft: rgba(36, 183, 214, 0.16);
-      --warn: #e5a93c;
-      --danger: #e05a65;
-      --radius-lg: 18px;
-      --radius-md: 13px;
-      --radius-sm: 9px;
-      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
-    }
-
-    * { box-sizing: border-box; }
-
     body {
-      margin: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 12% 0%, rgba(24, 195, 140, 0.09), transparent 42%),
-        radial-gradient(circle at 88% 8%, rgba(36, 183, 214, 0.08), transparent 40%),
-        var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 84px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #111418;
+      background-image:
+        radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.06), transparent 38%),
+        radial-gradient(circle at 90% 4%, rgba(6, 182, 212, 0.07), transparent 36%);
+      color: #e5e7eb;
     }
 
-    .app {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 18px 16px 32px;
+    .card-surface {
+      background-color: #181c22;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
     }
 
-    /* Topbar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(11, 15, 18, 0.84);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: var(--accent-soft);
-      border: 1px solid rgba(24, 195, 140, 0.35);
-      color: var(--accent);
-      font-weight: 800;
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 16px;
-      letter-spacing: -0.01em;
-    }
-
-    .brand small {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      flex: 1 1 420px;
-      justify-content: flex-end;
-    }
-
-    .input, .select, .btn {
-      height: 38px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 13px;
-      padding: 0 12px;
-      outline: none;
-    }
-
-    .input:focus, .select:focus, textarea:focus {
-      border-color: rgba(24, 195, 140, 0.55);
-    }
-
-    .search {
-      min-width: 190px;
-      flex: 1 1 200px;
-    }
-
-    .btn {
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .btn:hover { border-color: var(--border-strong); }
-    .btn:active { transform: scale(0.98); }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #06140f;
-      border-color: transparent;
-    }
-
-    .btn-ghost { background: transparent; }
-
-    .btn-danger {
-      background: rgba(224, 90, 101, 0.14);
-      border-color: rgba(224, 90, 101, 0.35);
-      color: #ff9ca4;
-    }
-
-    /* Tabs & filters */
-    .nav-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .subfilter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .sector-row, .status-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .filter-label {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-right: 4px;
-      font-weight: 600;
-    }
-
-    .tabs, .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .chip.active {
-      background: var(--accent-soft);
-      border-color: rgba(24, 195, 140, 0.45);
-      color: var(--text);
-    }
-
-    .chip.status-chip[data-status="execucao"].active {
-      background: var(--cyan-soft);
-      border-color: rgba(36, 183, 214, 0.55);
-      color: #9be8f8;
-    }
-
-    .chip.status-chip[data-status="concluido"].active {
-      background: rgba(24, 195, 140, 0.22);
-      border-color: var(--accent);
-      color: #79f2c6;
-    }
-
-    /* KPIs */
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .kpi-val { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-
-    .ring {
-      --pct: 0;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: conic-gradient(var(--accent) calc(var(--pct) * 1%), rgba(255, 255, 255, 0.08) 0);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .ring::after { content: ""; }
-    .ring span {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--surface);
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    /* Split view */
-    .split {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 14px;
-      align-items: start;
-    }
-
-    .section-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: 14px;
-      letter-spacing: -0.01em;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 12px;
-    }
-
-    .card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
-      position: relative;
-    }
-
-    .card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
-    .card.dragging {
-      opacity: 0.55;
-      transform: scale(1.02);
-      border-color: var(--accent);
-      box-shadow: var(--shadow);
-      z-index: 15;
-    }
-
-    .card.drag-over {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 2px rgba(36, 183, 214, 0.35);
-    }
-
-    .card-cover {
-      width: 100%;
-      height: 116px;
-      object-fit: cover;
-      background: var(--surface-3);
-      display: block;
-    }
-
-    .card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-top-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-      flex-wrap: wrap;
+    .card-surface:hover {
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
 
     .drag-handle {
@@ -364,1295 +51,1204 @@
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-3);
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    .drag-handle:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
     }
 
     .drag-handle:active {
       cursor: grabbing;
-      background: var(--accent-soft);
-      color: var(--accent);
     }
 
-    .badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(36, 183, 214, 0.14);
-      color: #8ee5f7;
+    .is-dragging {
+      opacity: 0.4;
+      border-style: dashed !important;
+      border-color: rgba(6, 182, 212, 0.7) !important;
     }
 
-    .badge.sector {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
+    .is-drop-target {
+      border-color: #06b6d4 !important;
+      box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.35) !important;
+      transform: translateY(-2px);
     }
 
-    .badge.prio {
-      background: rgba(229, 169, 60, 0.16);
-      color: #ffd37d;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .badge.exec {
-      background: var(--cyan-soft);
-      color: #9be8f8;
-    }
-
-    .badge.done {
-      background: var(--accent-soft);
-      color: #79f2c6;
-    }
-
-    .card-title {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.25;
-    }
-
-    .bar {
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-    }
-
-    .bar > i {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, var(--cyan), var(--accent));
-      border-radius: 999px;
-    }
-
-    .money-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .money-row strong { color: var(--text); }
-
-    .meta-dates {
-      font-size: 11px;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .card-actions {
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .move-btns {
-      display: inline-flex;
-      gap: 4px;
-      margin-left: auto;
-    }
-
-    .btn-sm {
-      height: 30px;
-      padding: 0 9px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    /* Table */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
-    th { color: var(--muted); font-size: 11.5px; font-weight: 600; }
-
-    /* Footer backup bar */
-    .footer-bar {
-      margin-top: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-    }
-
-    .status-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .dot.warn { background: var(--warn); }
-
-    /* Mobile bottom dock */
-    .dock {
-      display: none;
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: 10px;
-      z-index: 30;
-      background: rgba(18, 24, 29, 0.94);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-strong);
-      border-radius: 16px;
-      padding: 6px;
-      box-shadow: var(--shadow);
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-    }
-
-    .dock button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      border-radius: 11px;
-      padding: 7px 4px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .dock button.active {
-      background: var(--accent-soft);
-      color: var(--text);
-    }
-
-    /* Modal */
-    dialog {
-      width: min(720px, 94vw);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-lg);
-      background: var(--surface);
-      color: var(--text);
-      padding: 0;
-      box-shadow: var(--shadow);
-    }
-
-    dialog::backdrop {
-      background: rgba(0, 0, 0, 0.68);
-      backdrop-filter: blur(4px);
-    }
-
-    .modal-head, .modal-foot {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .modal-foot {
-      border-bottom: 0;
-      border-top: 1px solid var(--border);
-      justify-content: flex-end;
-    }
-
-    .modal-body {
-      padding: 16px;
-      display: grid;
-      gap: 12px;
-      max-height: 74vh;
-      overflow: auto;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    label { display: grid; gap: 5px; font-size: 12px; color: var(--muted); }
-    textarea {
-      width: 100%;
-      min-height: 72px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 10px;
-      font-family: inherit;
-    }
-
-    details {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      background: var(--surface-2);
-    }
-
-    summary { cursor: pointer; font-weight: 600; font-size: 13px; }
-
-    .mat-row {
-      display: grid;
-      grid-template-columns: 24px 1fr 110px 34px;
-      gap: 6px;
-      align-items: center;
-      margin-top: 8px;
-    }
-
-    .preview-img {
-      width: 100%;
-      max-height: 150px;
-      object-fit: cover;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      display: none;
-    }
-
-    /* Toast Undo */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 78px;
-      transform: translateX(-50%);
-      z-index: 50;
-      background: var(--surface-3);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: none;
-      align-items: center;
-      gap: 12px;
-      box-shadow: var(--shadow);
-      font-size: 13px;
-    }
-
-    .toast.show { display: flex; }
-
-    @media (max-width: 900px) {
-      .kpis { grid-template-columns: 1fr; }
-      .split { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 680px) {
-      .dock { display: grid; }
-      .grid-2 { grid-template-columns: 1fr; }
-      .desktop-only { display: none; }
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.38); }
   </style>
 </head>
-<body>
-  <div class="app">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark">P</div>
+<body class="min-h-screen antialiased overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Backdrop Mobile da Sidebar -->
+  <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm hidden lg:hidden" onclick="toggleSidebar(false)"></div>
+
+  <div class="flex min-h-screen w-full">
+    <!-- Sidebar Responsiva -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out bg-[#14181e] border-r border-white/10 flex flex-col">
+      <!-- Topo da Sidebar -->
+      <div class="px-5 py-4 border-b border-white/5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-950/50">
+            <svg class="w-5 h-5 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base font-bold text-white tracking-tight truncate">Plano &amp; Projetos</h1>
+            <p class="text-[11px] text-slate-400 truncate">Gestão por setores</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10" aria-label="Fechar menu">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lista de Categorias Independentes -->
+      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-1" aria-label="Categorias">
+        <p class="px-3 pb-2 text-[10px] font-semibold uppercase tracking-widest text-slate-500">Setores &amp; Categorias</p>
+        <div id="sidebarList" class="space-y-1"></div>
+      </nav>
+
+      <!-- Rodapé: Backup JSON + Idade do Backup -->
+      <div class="p-4 border-t border-white/5 bg-[#111418]/70 space-y-2.5">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="flex items-center gap-1.5 text-slate-400">
+            <span id="backupDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Último backup
+          </span>
+          <span id="backupAge" class="font-medium text-slate-200 truncate">Nunca</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="exportJSON()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 transition">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            Exportar
+          </button>
+          <button type="button" onclick="triggerImport()" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-medium text-slate-200 transition">
+            <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12" />
+            </svg>
+            Importar
+          </button>
+        </div>
+        <input id="importInput" type="file" accept=".json,application/json" class="hidden" onchange="handleImportFile(event)" />
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <!-- Topbar -->
+      <header class="sticky top-0 z-30 bg-[#111418]/90 backdrop-blur-md border-b border-white/5 px-4 sm:px-6 lg:px-8 py-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <button type="button" onclick="toggleSidebar(true)" class="lg:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200" aria-label="Abrir menu de categorias">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+              </svg>
+            </button>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 id="headerTitle" class="text-lg sm:text-xl font-bold text-white truncate">Todos</h2>
+                <span id="headerCount" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">0</span>
+              </div>
+              <p class="text-xs text-slate-400 hidden sm:block">Acompanhe valores pendentes, realizados e organize os cards pela alça ⠿.</p>
+            </div>
+          </div>
+
+          <button type="button" onclick="openFormModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold shadow-lg shadow-emerald-950/40 transition active:scale-[0.98]">
+            <span>+ Novo Projeto</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Área Principal -->
+      <div class="flex-1 px-4 sm:px-6 lg:px-8 py-6">
+        <div class="max-w-7xl mx-auto space-y-6">
+
+          <!-- 3 KPI Cards (Ordem Exata: Pendente -> Realizado -> Total Geral) -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-4" aria-label="Resumo financeiro">
+            <!-- 1. Pendente -->
+            <div class="rounded-2xl p-5 bg-[#181c22] border border-cyan-500/25 shadow-lg">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                  Pendente
+                </span>
+                <span id="kpiPendingCount" class="text-[11px] font-medium text-slate-400">0 itens</span>
+              </div>
+              <p id="kpiPendingVal" class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">R$ 0,00</p>
+              <p class="mt-1.5 text-xs text-slate-400">Planejado ainda não concluído</p>
+            </div>
+
+            <!-- 2. Realizado -->
+            <div class="rounded-2xl p-5 bg-[#181c22] border border-emerald-500/25 shadow-lg">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  Realizado
+                </span>
+                <span id="kpiDoneCount" class="text-[11px] font-medium text-slate-400">0 itens</span>
+              </div>
+              <p id="kpiDoneVal" class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">R$ 0,00</p>
+              <p class="mt-1.5 text-xs text-slate-400">Projetos finalizados / pagos</p>
+            </div>
+
+            <!-- 3. Total Geral -->
+            <div class="rounded-2xl p-5 bg-[#181c22] border border-white/10 shadow-lg">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                  Total Geral
+                </span>
+                <span id="kpiPct" class="text-[11px] font-semibold text-emerald-300">0%</span>
+              </div>
+              <p id="kpiTotalVal" class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-white tracking-tight">R$ 0,00</p>
+              <div class="mt-2.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div id="kpiBar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Barra de Filtros -->
+          <section class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div id="statusChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <div class="flex items-center gap-2.5 w-full md:w-auto">
+              <div class="relative flex-1 md:w-64">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.1 5.1a7.5 7.5 0 0011.55 11.55z" />
+                </svg>
+                <input id="searchInput" type="text" placeholder="Buscar por título ou notas..." oninput="renderCards()" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#181c22] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60 transition" />
+              </div>
+              <button type="button" onclick="exportJSON()" title="Exportar backup JSON" class="lg:hidden shrink-0 px-3 py-2.5 rounded-xl bg-[#181c22] border border-white/10 text-xs font-medium text-slate-200 hover:bg-white/10 transition">
+                Backup
+              </button>
+            </div>
+          </section>
+
+          <!-- Grid de Cards -->
+          <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></section>
+
+          <!-- Estado Vazio -->
+          <div id="emptyState" class="hidden rounded-2xl bg-[#181c22] border border-dashed border-white/15 p-10 text-center">
+            <p class="text-base font-semibold text-white">Nenhum projeto encontrado</p>
+            <p class="text-sm text-slate-400 mt-1">Altere o filtro ou adicione um novo projeto.</p>
+            <button type="button" onclick="openFormModal()" class="mt-4 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-sm font-semibold transition">
+              + Novo Projeto
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Detalhes (3 ações: Alterar, Excluir, Concluir/Reabrir) -->
+  <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="if (event.target === this) closeDetailsModal()">
+    <div class="w-full max-w-lg rounded-2xl bg-[#181c22] border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-white/5 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div id="detailBadges" class="flex flex-wrap items-center gap-2 mb-2"></div>
+          <h3 id="detailTitle" class="text-lg font-bold text-white leading-snug break-words"></h3>
+        </div>
+        <button type="button" onclick="closeDetailsModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10" aria-label="Fechar">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-[#111418] border border-white/5 p-3.5">
+            <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Valor Planejado</span>
+            <span id="detailPlanned" class="mt-1 block text-lg font-bold text-cyan-400"></span>
+          </div>
+          <div class="rounded-xl bg-[#111418] border border-white/5 p-3.5">
+            <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Valor Realizado</span>
+            <span id="detailRealized" class="mt-1 block text-lg font-bold text-emerald-400"></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div class="rounded-xl bg-white/[0.03] border border-white/5 p-3">
+            <span class="block text-[11px] text-slate-400">Criado em</span>
+            <span id="detailCreatedAt" class="font-medium text-slate-200"></span>
+          </div>
+          <div class="rounded-xl bg-white/[0.03] border border-white/5 p-3">
+            <span class="block text-[11px] text-slate-400">Concluído em</span>
+            <span id="detailCompletedAt" class="font-medium text-slate-200"></span>
+          </div>
+        </div>
+
         <div>
-          <h1>Plano &amp; Projetos</h1>
-          <small id="metaStatus">Carregando...</small>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Notas</span>
+          <div id="detailNotes" class="rounded-xl bg-[#111418] border border-white/5 p-3.5 text-sm text-slate-300 whitespace-pre-wrap leading-relaxed"></div>
         </div>
       </div>
 
-      <div class="controls">
-        <input id="searchInput" class="input search" type="search" placeholder="Buscar projeto, setor, item..." />
-        <select id="sortSelect" class="select" title="Ordenar">
-          <option value="manual">Ordem manual</option>
-          <option value="recent">Mais recentes</option>
-          <option value="previsto_desc">Maior previsto</option>
-          <option value="realizado_desc">Maior realizado</option>
-          <option value="prio">Prioridade primeiro</option>
-        </select>
-        <button id="btnNew" class="btn btn-primary">+ Novo Projeto</button>
-        <button id="btnExport" class="btn btn-ghost desktop-only">Exportar JSON</button>
-        <label class="btn btn-ghost desktop-only" style="margin:0;">
-          Importar <input id="importFile" type="file" accept="application/json" hidden />
-        </label>
-      </div>
-    </header>
-
-    <div class="nav-row">
-      <div class="tabs" id="tabBar">
-        <button class="chip active" data-tab="painel">Painel</button>
-        <button class="chip" data-tab="prioridades">Prioridades</button>
-        <button class="chip" data-tab="casa">Casa</button>
-        <button class="chip" data-tab="grade">Grade</button>
-      </div>
-
-      <div class="chips" id="catChips">
-        <button class="chip active" data-cat="todas">Todas</button>
-        <button class="chip" data-cat="casa">🏡 Casa</button>
-        <button class="chip" data-cat="cursos">📚 Cursos</button>
-        <button class="chip" data-cat="pessoal">🧭 Pessoal</button>
+      <!-- Apenas 3 botões: Alterar, Excluir, Concluir/Reabrir -->
+      <div class="px-6 py-4 border-t border-white/5 bg-[#111418]/70 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnDetailEdit" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-sm font-semibold text-white transition">
+            Alterar
+          </button>
+          <button type="button" id="btnDetailDelete" class="px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-sm font-semibold text-rose-300 transition">
+            Excluir
+          </button>
+        </div>
+        <button type="button" id="btnDetailToggle" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">
+          Concluir
+        </button>
       </div>
     </div>
-
-    <div class="subfilter-row">
-      <div class="status-row" id="statusBar">
-        <span class="filter-label">Status:</span>
-        <button class="chip status-chip active" data-status="todos">Todos</button>
-        <button class="chip status-chip" data-status="pendente">Pendentes</button>
-        <button class="chip status-chip" data-status="execucao">Em execução</button>
-        <button class="chip status-chip" data-status="concluido">✓ Só concluídos</button>
-      </div>
-
-      <div class="sector-row" id="sectorBar" style="display:none;">
-        <span class="filter-label">Setor:</span>
-        <button class="chip active" data-sector="todos">Todos</button>
-        <button class="chip" data-sector="Sala">Sala</button>
-        <button class="chip" data-sector="Quarto P">Quarto P</button>
-        <button class="chip" data-sector="Quarto M">Quarto M</button>
-        <button class="chip" data-sector="Corredor">Corredor</button>
-        <button class="chip" data-sector="Quintal">Quintal</button>
-        <button class="chip" data-sector="Cozinha">Cozinha</button>
-        <button class="chip" data-sector="Escritório">Escritório</button>
-      </div>
-    </div>
-
-    <section class="kpis" id="kpis"></section>
-
-    <main id="viewContainer"></main>
-
-    <footer class="footer-bar">
-      <div class="status-dot">
-        <span class="dot" id="backupDot"></span>
-        <span id="backupText">JSON: sem exportação registrada</span>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button id="btnExportFoot" class="btn btn-sm">Exportar JSON</button>
-        <label class="btn btn-sm" style="margin:0;">
-          Importar <input id="importFileFoot" type="file" accept="application/json" hidden />
-        </label>
-      </div>
-    </footer>
   </div>
 
-  <nav class="dock" id="dockNav">
-    <button class="active" data-tab="painel">Painel</button>
-    <button data-tab="prioridades">Priorid.</button>
-    <button data-tab="casa">Casa</button>
-    <button data-tab="grade">Grade</button>
-    <button id="dockNew">+ Novo</button>
-  </nav>
-
-  <div class="toast" id="toast">
-    <span id="toastMsg">Item removido</span>
-    <button class="btn btn-sm btn-primary" id="btnUndo">Desfazer</button>
-  </div>
-
-  <dialog id="modal">
-    <form id="projectForm" method="dialog">
-      <div class="modal-head">
-        <strong id="modalTitle">Novo Projeto</strong>
-        <button type="button" class="btn btn-sm btn-ghost" id="btnCloseModal">Fechar</button>
+  <!-- Modal Criar / Editar -->
+  <div id="formModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="if (event.target === this) closeFormModal()">
+    <div class="w-full max-w-lg rounded-2xl bg-[#181c22] border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-6 py-4 border-b border-white/5 flex items-center justify-between">
+        <h3 id="formTitle" class="text-lg font-bold text-white">Novo Projeto</h3>
+        <button type="button" onclick="closeFormModal()" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10" aria-label="Fechar">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
       </div>
-      <div class="modal-body">
+
+      <form id="projectForm" onsubmit="saveForm(event)" class="p-6 overflow-y-auto space-y-4">
         <input type="hidden" id="fId" />
-        <div class="grid-2">
-          <label>Título *
-            <input id="fTitle" class="input" required placeholder="Ex.: Cobertura da garagem" />
-          </label>
-          <label>Categoria
-            <select id="fCategory" class="select">
-              <option value="casa">Casa</option>
-              <option value="cursos">Cursos</option>
-              <option value="pessoal">Pessoal</option>
-            </select>
-          </label>
+
+        <div>
+          <label for="fTitle" class="block text-xs font-semibold text-slate-300 mb-1.5">Título *</label>
+          <input id="fTitle" type="text" required placeholder="Ex.: Bancada da área gourmet" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111418] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60" />
         </div>
 
-        <div class="grid-2" id="sectorFieldWrap">
-          <label>Setor da casa
-            <select id="fSector" class="select">
-              <option value="">Sem setor específico</option>
-              <option value="Sala">Sala</option>
-              <option value="Quarto P">Quarto P</option>
-              <option value="Quarto M">Quarto M</option>
-              <option value="Corredor">Corredor</option>
-              <option value="Quintal">Quintal</option>
-              <option value="Cozinha">Cozinha</option>
-              <option value="Escritório">Escritório</option>
-            </select>
-          </label>
-          <div></div>
-        </div>
-
-        <div class="grid-2">
-          <label>Valor previsto (R$)
-            <input id="fPrevisto" class="input" type="number" step="0.01" min="0" value="0" />
-          </label>
-          <label>Valor realizado / pago (R$)
-            <input id="fRealizado" class="input" type="number" step="0.01" min="0" value="0" />
-          </label>
-        </div>
-
-        <div class="grid-2">
-          <label>Prioridade
-            <select id="fPriority" class="select">
-              <option value="normal">Normal</option>
-              <option value="prioridade">Prioridade</option>
-            </select>
-          </label>
-          <label>Status
-            <select id="fStatus" class="select">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fCategory" class="block text-xs font-semibold text-slate-300 mb-1.5">Categoria *</label>
+            <select id="fCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#111418] border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-500/60"></select>
+          </div>
+          <div>
+            <label for="fStatus" class="block text-xs font-semibold text-slate-300 mb-1.5">Status</label>
+            <select id="fStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111418] border border-white/10 text-sm text-white focus:outline-none focus:border-cyan-500/60">
               <option value="pendente">Pendente</option>
-              <option value="execucao">Em execução</option>
+              <option value="em_execucao">Em execução</option>
               <option value="concluido">Concluído</option>
             </select>
-          </label>
+          </div>
         </div>
 
-        <details open>
-          <summary>Detalhes, capa, link e materiais</summary>
-          <div style="display:grid; gap:10px; margin-top:10px;">
-            <div class="grid-2">
-              <label>URL da foto de capa
-                <input id="fCover" class="input" type="url" placeholder="https://..." />
-              </label>
-              <label>Link de compra / referência
-                <input id="fLink" class="input" type="url" placeholder="https://..." />
-              </label>
-            </div>
-            <img id="coverPreview" class="preview-img" alt="Prévia da capa" />
-
-            <label>Observações
-              <textarea id="fNotes" placeholder="Escopo, fornecedor, etapa atual..."></textarea>
-            </label>
-
-            <div id="casaFields" style="display:grid; gap:10px;">
-              <div class="grid-2">
-                <label>Mão de obra (R$)
-                  <input id="fLabor" class="input" type="number" step="0.01" min="0" value="0" />
-                </label>
-                <label>Legado / lançado anteriormente (R$)
-                  <input id="fLegacy" class="input" type="number" step="0.01" min="0" value="0" />
-                </label>
-              </div>
-              <div>
-                <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-size:12px; color:var(--muted);">Materiais</span>
-                  <button type="button" class="btn btn-sm" id="btnAddMat">+ Material</button>
-                </div>
-                <div id="materialsList"></div>
-              </div>
-            </div>
-
-            <div id="auditLogBox" style="font-size:11.5px; color:var(--muted);"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="fPlanned" class="block text-xs font-semibold text-slate-300 mb-1.5">Valor Planejado (R$)</label>
+            <input id="fPlanned" type="number" step="0.01" min="0" placeholder="0,00" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111418] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60" />
           </div>
-        </details>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="btn btn-ghost" id="btnCancelModal">Cancelar</button>
-        <button type="submit" class="btn btn-primary">Salvar</button>
-      </div>
-    </form>
-  </dialog>
+          <div>
+            <label for="fRealized" class="block text-xs font-semibold text-slate-300 mb-1.5">Valor Realizado (R$)</label>
+            <input id="fRealized" type="number" step="0.01" min="0" placeholder="0,00" class="w-full px-3.5 py-2.5 rounded-xl bg-[#111418] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500/60" />
+          </div>
+        </div>
+
+        <div>
+          <label for="fNotes" class="block text-xs font-semibold text-slate-300 mb-1.5">Notas</label>
+          <textarea id="fNotes" rows="3" placeholder="Detalhes, medidas, links ou observações..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#111418] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/60 resize-none"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-white/5 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeFormModal()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium text-slate-300 transition">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition">
+            Salvar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toasts (Notificações e Desfazer) -->
+  <div id="toastArea" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
 
   <script>
-    const STORAGE_KEY = "plano_projetos_v21_state";
-    const SCHEMA_VERSION = 2.4;
+    'use strict';
 
-    const CAT_LABELS = {
-      casa: "🏡 Casa",
-      cursos: "📚 Cursos",
-      pessoal: "🧭 Pessoal"
-    };
+    // =========================================================
+    // 1. CONSTANTES E CATEGORIAS
+    // =========================================================
+    const STORAGE_KEY = 'plano_projetos_items_v3';
+    const BACKUP_KEY = 'plano_projetos_last_backup_v3';
 
-    const STATUS_LABELS = {
-      pendente: "Pendente",
-      execucao: "Em execução",
-      concluido: "Concluído"
-    };
+    const CATEGORIES = [
+      { id: 'Sala', label: 'Sala', icon: '🛋️' },
+      { id: 'Quarto P', label: 'Quarto P', icon: '🛏️' },
+      { id: 'Quarto M', label: 'Quarto M', icon: '🛌' },
+      { id: 'Cozinha', label: 'Cozinha', icon: '🍳' },
+      { id: 'Banheiro', label: 'Banheiro', icon: '🚿' },
+      { id: 'Corredor', label: 'Corredor', icon: '🚪' },
+      { id: 'Quintal', label: 'Quintal', icon: '🏡' },
+      { id: 'Escritório', label: 'Escritório', icon: '💻' },
+      { id: 'Garagem', label: 'Garagem', icon: '🚗' },
+      { id: 'Frente da casa', label: 'Frente da casa', icon: '🏠' },
+      { id: 'Pets', label: 'Pets', icon: '🐾' },
+      { id: 'Área gourmet', label: 'Área gourmet', icon: '🔥' },
+      { id: 'Jardim', label: 'Jardim', icon: '🌿' },
+      { id: 'Cursos', label: 'Cursos', icon: '📚' },
+      { id: 'Pessoal', label: 'Pessoal', icon: '⭐' }
+    ];
 
-    const SECTORS = ["Sala", "Quarto P", "Quarto M", "Corredor", "Quintal", "Cozinha", "Escritório"];
+    const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
-    const defaultState = () => ({
-      schemaVersion: SCHEMA_VERSION,
-      updatedAt: new Date().toISOString(),
-      lastExportAt: null,
-      dirtyBackup: false,
-      items: [
-        {
-          id: "demo-1",
-          order: 0,
-          title: "Reforma da cozinha e bancada",
-          category: "casa",
-          sector: "Cozinha",
-          priority: "prioridade",
-          status: "execucao",
-          previsto: 18000,
-          realizadoManual: 0,
-          labor: 3200,
-          legacy: 1500,
-          materials: [
-            { name: "Porcelanato acetinado", value: 4100, done: true },
-            { name: "Argamassa e rejunte", value: 950, done: false }
-          ],
-          cover: "",
-          link: "",
-          notes: "Priorizar fechamento de materiais antes da mão de obra.",
-          createdAt: new Date().toISOString(),
-          completedAt: null,
-          history: []
-        },
-        {
-          id: "demo-2",
-          order: 1,
-          title: "Plano do automóvel",
-          category: "pessoal",
-          sector: "",
-          priority: "normal",
-          status: "pendente",
-          previsto: 52000,
-          realizadoManual: 12000,
-          labor: 0,
-          legacy: 0,
-          materials: [],
-          cover: "",
-          link: "",
-          notes: "Reserva acumulada para troca.",
-          createdAt: new Date().toISOString(),
-          completedAt: null,
-          history: []
-        }
-      ]
-    });
-
-    function uid() {
-      return "p-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6);
-    }
-
-    function fmtBRL(v) {
-      return (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    }
-
-    function fmtDate(iso) {
-      if (!iso) return "—";
-      const d = new Date(iso);
-      return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString("pt-BR");
-    }
-
-    function num(v) {
-      const n = Number(v);
-      return Number.isFinite(n) && n >= 0 ? n : 0;
-    }
-
-    function isCasaCategory(cat) {
-      return cat === "casa" || cat === "obras";
-    }
-
-    function normalizeStatus(st) {
-      if (st === "concluido") return "concluido";
-      if (st === "execucao" || st === "em_execucao") return "execucao";
-      return "pendente";
-    }
-
-    function calcValores(item) {
-      const previsto = num(item.previsto);
-      const hasBreakdown = isCasaCategory(item.category) && (
-        (Array.isArray(item.materials) && item.materials.length > 0) ||
-        num(item.labor) > 0 ||
-        num(item.legacy) > 0
-      );
-
-      if (hasBreakdown) {
-        const mats = Array.isArray(item.materials) ? item.materials : [];
-        const matDone = mats.reduce((acc, m) => acc + (m.done ? num(m.value) : 0), 0);
-        const matTotal = mats.reduce((acc, m) => acc + num(m.value), 0);
-        const labor = num(item.labor);
-        const legacy = num(item.legacy);
-        const realizado = item.status === "concluido"
-          ? Math.max(matTotal + labor + legacy, num(item.realizadoManual))
-          : matDone + labor + legacy;
-        const pct = previsto > 0 ? Math.min(100, Math.round((realizado / previsto) * 100)) : (item.status === "concluido" ? 100 : 0);
-        const restante = item.status === "concluido" ? 0 : Math.max(0, previsto - realizado);
-        return { previsto, realizado, restante, matDone, matTotal, labor, legacy, pct, hasBreakdown: true };
+    const STATUS_MAP = {
+      pendente: {
+        label: 'Pendente',
+        cls: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+        dot: 'bg-cyan-400'
+      },
+      em_execucao: {
+        label: 'Em execução',
+        cls: 'bg-cyan-500/15 text-cyan-200 border-cyan-400/40',
+        dot: 'bg-cyan-300'
+      },
+      concluido: {
+        label: 'Concluído',
+        cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        dot: 'bg-emerald-400'
       }
+    };
 
-      const realizado = num(item.realizadoManual);
-      const pct = previsto > 0 ? Math.min(100, Math.round((realizado / previsto) * 100)) : (item.status === "concluido" ? 100 : 0);
-      const restante = item.status === "concluido" ? 0 : Math.max(0, previsto - realizado);
-      return { previsto, realizado, restante, matDone: 0, matTotal: 0, labor: 0, legacy: 0, pct, hasBreakdown: false };
+    const SEED_ITEMS = [
+      {
+        id: 'seed-1',
+        title: 'Iluminação em LED da bancada',
+        category: 'Área gourmet',
+        status: 'pendente',
+        plannedValue: 650,
+        realizedValue: 0,
+        notes: 'Fita de LED 3000K com perfil de alumínio sob o armário.',
+        createdAt: new Date(Date.now() - 86400000 * 5).toISOString(),
+        completedAt: null,
+        order: 0
+      },
+      {
+        id: 'seed-2',
+        title: 'Suporte articulado para monitor',
+        category: 'Escritório',
+        status: 'em_execucao',
+        plannedValue: 320,
+        realizedValue: 180,
+        notes: 'Suporte já comprado, falta organizar a passagem dos cabos.',
+        createdAt: new Date(Date.now() - 86400000 * 4).toISOString(),
+        completedAt: null,
+        order: 1
+      },
+      {
+        id: 'seed-3',
+        title: 'Vasos e substrato para novas mudas',
+        category: 'Jardim',
+        status: 'concluido',
+        plannedValue: 240,
+        realizedValue: 215,
+        notes: 'Vasos de cerâmica e adubo orgânico instalados.',
+        createdAt: new Date(Date.now() - 86400000 * 10).toISOString(),
+        completedAt: new Date(Date.now() - 86400000 * 2).toISOString(),
+        order: 2
+      },
+      {
+        id: 'seed-4',
+        title: 'Curso de produtividade e finanças',
+        category: 'Cursos',
+        status: 'concluido',
+        plannedValue: 299,
+        realizedValue: 249,
+        notes: 'Aproveitado cupom de desconto. Certificado salvo.',
+        createdAt: new Date(Date.now() - 86400000 * 12).toISOString(),
+        completedAt: new Date(Date.now() - 86400000 * 3).toISOString(),
+        order: 3
+      },
+      {
+        id: 'seed-5',
+        title: 'Pastas organizadoras de documentos',
+        category: 'Pessoal',
+        status: 'pendente',
+        plannedValue: 140,
+        realizedValue: 0,
+        notes: 'Separar comprovantes físicos e digitalizar os principais.',
+        createdAt: new Date(Date.now() - 86400000 * 1).toISOString(),
+        completedAt: null,
+        order: 4
+      }
+    ];
+
+    // =========================================================
+    // 2. ESTADO GLOBAL
+    // =========================================================
+    let items = [];
+    let activeCategory = 'Todos';
+    let activeStatus = 'todos';
+    let detailOpenId = null;
+    let undoSnapshot = null;
+
+    // Estado leve para drag & drop
+    let draggedId = null;
+    let pointerDragId = null;
+    let pointerTargetId = null;
+
+    // =========================================================
+    // 3. UTILITÁRIOS
+    // =========================================================
+    function formatBRL(val) {
+      const n = Number(val) || 0;
+      return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    function migrateAndValidate(raw) {
-      const base = defaultState();
-      if (!raw || typeof raw !== "object" || !Array.isArray(raw.items)) return base;
-      const items = raw.items.map((it, idx) => {
-        let rawCat = it.category;
-        if (rawCat === "obras") rawCat = "casa";
-        if (rawCat === "eletronicos" || rawCat === "automoveis") rawCat = "pessoal";
-        const category = Object.keys(CAT_LABELS).includes(rawCat) ? rawCat : "pessoal";
-        const sector = typeof it.sector === "string" && SECTORS.includes(it.sector) ? it.sector : "";
-        return {
-          id: String(it.id || uid()),
-          order: Number.isFinite(Number(it.order)) ? Number(it.order) : idx,
-          title: String(it.title || "Sem título").trim(),
-          category,
-          sector,
-          priority: it.priority === "prioridade" ? "prioridade" : "normal",
-          status: normalizeStatus(it.status),
-          previsto: num(it.previsto),
-          realizadoManual: num(it.realizadoManual ?? it.realizado),
-          labor: num(it.labor ?? it.maoDeObra),
-          legacy: num(it.legacy ?? it.legado),
-          materials: Array.isArray(it.materials)
-            ? it.materials.map((m) => ({
-                name: String(m.name || "").trim(),
-                value: num(m.value),
-                done: Boolean(m.done)
-              }))
-            : [],
-          cover: typeof it.cover === "string" ? it.cover : "",
-          link: typeof it.link === "string" ? it.link : "",
-          notes: typeof it.notes === "string" ? it.notes : "",
-          createdAt: it.createdAt || new Date().toISOString(),
-          completedAt: it.completedAt || null,
-          history: Array.isArray(it.history) ? it.history.slice(-15) : []
-        };
-      });
+    function formatDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '—';
+      return d.toLocaleDateString('pt-BR');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function migrateCategory(rawCat) {
+      const val = String(rawCat || '').trim();
+      if (CAT_MAP[val]) return val;
+
+      const key = val.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      if (key === 'obras' || key === 'obra' || key === 'casa') return 'Sala';
+      if (key === 'eletronicos' || key === 'eletronico' || key === 'automovel' || key === 'automoveis') return 'Pessoal';
+      if (key === 'area gourmet' || key === 'area_gourmet') return 'Área gourmet';
+      if (key === 'frente da casa' || key === 'frente_casa') return 'Frente da casa';
+      if (key === 'quarto p' || key === 'quarto_p') return 'Quarto P';
+      if (key === 'quarto m' || key === 'quarto_m') return 'Quarto M';
+      if (key === 'escritorio') return 'Escritório';
+      if (key === 'cachorro' || key === 'pet' || key === 'pets') return 'Pets';
+
+      const found = CATEGORIES.find(c =>
+        c.label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === key
+      );
+      return found ? found.id : 'Pessoal';
+    }
+
+    function normalizeItem(raw, idx) {
+      const stRaw = String(raw.status || 'pendente').toLowerCase();
+      let status = 'pendente';
+      if (stRaw === 'concluido' || stRaw === 'concluído') status = 'concluido';
+      else if (stRaw === 'em_execucao' || stRaw.includes('exec')) status = 'em_execucao';
+
+      const planned = Math.max(0, Number(raw.plannedValue ?? raw.valorPrevisto ?? 0) || 0);
+      const realized = Math.max(0, Number(raw.realizedValue ?? raw.actualValue ?? raw.valorRealizado ?? 0) || 0);
+      const ord = Number(raw.order);
+
       return {
-        schemaVersion: SCHEMA_VERSION,
-        updatedAt: raw.updatedAt || new Date().toISOString(),
-        lastExportAt: raw.lastExportAt || null,
-        dirtyBackup: Boolean(raw.dirtyBackup),
-        items
+        id: raw.id ? String(raw.id) : ('id-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 6)),
+        title: String(raw.title || raw.titulo || 'Sem título').trim(),
+        category: migrateCategory(raw.category || raw.categoria || raw.setor),
+        status,
+        plannedValue: planned,
+        realizedValue: realized,
+        notes: String(raw.notes ?? raw.observacoes ?? ''),
+        createdAt: raw.createdAt || new Date().toISOString(),
+        completedAt: status === 'concluido' ? (raw.completedAt || new Date().toISOString()) : null,
+        order: Number.isFinite(ord) ? ord : idx
       };
     }
 
-    let state = (() => {
+    function reindexOrders() {
+      items.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
+      items.forEach((it, i) => { it.order = i; });
+    }
+
+    // =========================================================
+    // 4. PERSISTÊNCIA (LOCALSTORAGE)
+    // =========================================================
+    function loadData() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        return saved ? migrateAndValidate(JSON.parse(saved)) : defaultState();
-      } catch {
-        return defaultState();
-      }
-    })();
-
-    let ui = {
-      tab: "painel",
-      cat: "todas",
-      sector: "todos",
-      statusFilter: "todos",
-      search: "",
-      sort: "manual",
-      lastDeleted: null,
-      toastTimer: null
-    };
-
-    function persist(markDirty = true) {
-      state.updatedAt = new Date().toISOString();
-      if (markDirty) state.dirtyBackup = true;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      render();
-    }
-
-    function normalizeOrders() {
-      const sorted = [...state.items].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-      sorted.forEach((it, idx) => { it.order = idx; });
-    }
-
-    function ensureManualSort() {
-      if (ui.sort !== "manual") {
-        const currentIds = filteredItems().map((i) => i.id);
-        let pos = 0;
-        currentIds.forEach((id) => {
-          const item = state.items.find((x) => x.id === id);
-          if (item) item.order = pos++;
-        });
-        state.items.forEach((item) => {
-          if (!currentIds.includes(item.id)) item.order = pos++;
-        });
-        ui.sort = "manual";
-        document.getElementById("sortSelect").value = "manual";
-      }
-    }
-
-    function moveCardByOffset(id, delta, scopeStatus = null) {
-      ensureManualSort();
-      const visible = filteredItems().filter((i) =>
-        scopeStatus === null ? true : (scopeStatus === "concluido" ? i.status === "concluido" : i.status !== "concluido")
-      );
-      const fromIdx = visible.findIndex((i) => i.id === id);
-      const toIdx = fromIdx + delta;
-      if (fromIdx === -1 || toIdx < 0 || toIdx >= visible.length) return;
-      reorderVisibleList(visible, visible[fromIdx].id, visible[toIdx].id);
-    }
-
-    function reorderVisibleList(visible, draggedId, targetId) {
-      if (draggedId === targetId) return;
-      const fromIdx = visible.findIndex((i) => i.id === draggedId);
-      const toIdx = visible.findIndex((i) => i.id === targetId);
-      if (fromIdx === -1 || toIdx === -1) return;
-
-      const slots = visible.map((i) => i.order).sort((a, b) => a - b);
-      const reordered = [...visible];
-      const [moved] = reordered.splice(fromIdx, 1);
-      reordered.splice(toIdx, 0, moved);
-
-      reordered.forEach((item, i) => {
-        item.order = slots[i];
-      });
-      normalizeOrders();
-      persist(true);
-    }
-
-    function filteredItems() {
-      const q = ui.search.trim().toLowerCase();
-      let list = state.items.filter((it) => {
-        if (ui.statusFilter !== "todos" && it.status !== ui.statusFilter) return false;
-        if (ui.cat !== "todas" && it.category !== ui.cat) return false;
-        if (ui.tab === "prioridades" && it.priority !== "prioridade") return false;
-        if (ui.tab === "casa" && it.category !== "casa") return false;
-        if ((ui.tab === "casa" || ui.cat === "casa") && ui.sector !== "todos" && it.sector !== ui.sector) return false;
-        if (!q) return true;
-        const hay = [it.title, it.notes, it.sector, CAT_LABELS[it.category], STATUS_LABELS[it.status], ...(it.materials || []).map((m) => m.name)]
-          .join(" ")
-          .toLowerCase();
-        return hay.includes(q);
-      });
-
-      list.sort((a, b) => {
-        if (ui.sort === "manual") return (a.order ?? 0) - (b.order ?? 0);
-        if (ui.sort === "prio") {
-          const pa = a.priority === "prioridade" ? 1 : 0;
-          const pb = b.priority === "prioridade" ? 1 : 0;
-          if (pb !== pa) return pb - pa;
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          items = SEED_ITEMS.map((it, i) => normalizeItem(it, i));
+          saveData();
+          return;
         }
-        if (ui.sort === "previsto_desc") return num(b.previsto) - num(a.previsto);
-        if (ui.sort === "realizado_desc") return calcValores(b).realizado - calcValores(a).realizado;
-        return new Date(b.createdAt) - new Date(a.createdAt);
-      });
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          items = parsed.map((it, i) => normalizeItem(it, i));
+        } else {
+          items = [];
+        }
+        reindexOrders();
+      } catch (err) {
+        console.error('Erro ao ler localStorage:', err);
+        items = SEED_ITEMS.map((it, i) => normalizeItem(it, i));
+      }
+    }
 
-      return list;
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (err) {
+        console.error('Erro ao salvar localStorage:', err);
+        showToast('Erro ao salvar no navegador.', 'error');
+      }
+    }
+
+    function updateBackupAge() {
+      const dot = document.getElementById('backupDot');
+      const el = document.getElementById('backupAge');
+      const iso = localStorage.getItem(BACKUP_KEY);
+
+      if (!iso) {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        el.textContent = 'Nunca';
+        return;
+      }
+
+      const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+      if (days <= 0) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        el.textContent = 'Hoje';
+      } else if (days <= 7) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        el.textContent = `Há ${days}d`;
+      } else if (days <= 30) {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        el.textContent = `Há ${days}d`;
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        el.textContent = `Há ${days}d`;
+      }
+    }
+
+    // =========================================================
+    // 5. NAVEGAÇÃO & RENDERIZAÇÃO
+    // =========================================================
+    function toggleSidebar(open) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (open) {
+        sb.classList.remove('-translate-x-full');
+        bd.classList.remove('hidden');
+      } else {
+        sb.classList.add('-translate-x-full');
+        bd.classList.add('hidden');
+      }
+    }
+
+    function selectCategory(catId) {
+      activeCategory = catId;
+      toggleSidebar(false);
+      renderAll();
+    }
+
+    function selectStatus(st) {
+      activeStatus = st;
+      renderStatusChips();
+      renderCards();
+    }
+
+    function getScopedItems() {
+      if (activeCategory === 'Todos') return items;
+      return items.filter(i => i.category === activeCategory);
+    }
+
+    function renderSidebar() {
+      const counts = {};
+      for (const it of items) {
+        counts[it.category] = (counts[it.category] || 0) + 1;
+      }
+
+      const isAll = activeCategory === 'Todos';
+      let html = `
+        <button type="button" onclick="selectCategory('Todos')"
+          class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium transition ${
+            isAll
+              ? 'bg-cyan-500/15 text-white border border-cyan-500/30'
+              : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
+          }">
+          <span class="flex items-center gap-2.5 truncate">
+            <span>📋</span>
+            <span class="truncate">Todos</span>
+          </span>
+          <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full ${isAll ? 'bg-cyan-500/25 text-cyan-200' : 'bg-white/10 text-slate-300'}">${items.length}</span>
+        </button>
+        <div class="my-2 border-t border-white/5"></div>
+      `;
+
+      for (const c of CATEGORIES) {
+        const active = activeCategory === c.id;
+        const cnt = counts[c.id] || 0;
+        html += `
+          <button type="button" onclick="selectCategory('${escapeHtml(c.id)}')"
+            class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-sm transition ${
+              active
+                ? 'bg-cyan-500/15 text-white font-semibold border border-cyan-500/30'
+                : 'text-slate-300 hover:text-white hover:bg-white/5 border border-transparent'
+            }">
+            <span class="flex items-center gap-2.5 truncate">
+              <span>${c.icon}</span>
+              <span class="truncate">${escapeHtml(c.label)}</span>
+            </span>
+            <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full ${
+              active ? 'bg-cyan-500/25 text-cyan-200' : (cnt > 0 ? 'bg-white/10 text-slate-200' : 'bg-white/[0.03] text-slate-500')
+            }">${cnt}</span>
+          </button>
+        `;
+      }
+
+      document.getElementById('sidebarList').innerHTML = html;
     }
 
     function renderKPIs() {
-      const totalGeral = state.items.reduce((s, i) => s + calcValores(i).previsto, 0);
-      const totalReal = state.items.reduce((s, i) => s + calcValores(i).realizado, 0);
-      const aPlanejar = state.items
-        .filter((i) => i.status !== "concluido")
-        .reduce((s, i) => s + calcValores(i).restante, 0);
+      const scoped = getScopedItems();
+      const pendingItems = scoped.filter(i => i.status !== 'concluido');
+      const doneItems = scoped.filter(i => i.status === 'concluido');
 
-      const pendentesCount = state.items.filter((i) => i.status === "pendente").length;
-      const execCount = state.items.filter((i) => i.status === "execucao").length;
-      const concluidosCount = state.items.filter((i) => i.status === "concluido").length;
-      const pctGeral = totalGeral > 0 ? Math.min(100, Math.round((totalReal / totalGeral) * 100)) : 0;
+      const pendingSum = pendingItems.reduce((s, i) => s + (Number(i.plannedValue) || 0), 0);
+      const doneSum = doneItems.reduce((s, i) => s + ((Number(i.realizedValue) > 0 ? Number(i.realizedValue) : Number(i.plannedValue)) || 0), 0);
+      const totalSum = pendingSum + doneSum;
+      const pct = totalSum > 0 ? Math.round((doneSum / totalSum) * 100) : 0;
 
-      document.getElementById("kpis").innerHTML = `
-        <div class="kpi">
-          <div>
-            <div class="kpi-label">Total Geral</div>
-            <div class="kpi-val">${fmtBRL(totalGeral)}</div>
-            <div class="kpi-sub">${state.items.length} planos no total</div>
-          </div>
-        </div>
-        <div class="kpi">
-          <div>
-            <div class="kpi-label">A Planejar (Pendente)</div>
-            <div class="kpi-val">${fmtBRL(aPlanejar)}</div>
-            <div class="kpi-sub">${pendentesCount} pendentes · ${execCount} em execução</div>
-          </div>
-        </div>
-        <div class="kpi">
-          <div>
-            <div class="kpi-label">Valor Realizado</div>
-            <div class="kpi-val">${fmtBRL(totalReal)}</div>
-            <div class="kpi-sub">${concluidosCount} concluídos</div>
-          </div>
-          <div class="ring" style="--pct:${pctGeral}"><span>${pctGeral}%</span></div>
-        </div>
-      `;
+      document.getElementById('headerTitle').textContent = activeCategory === 'Todos'
+        ? 'Todos'
+        : `${CAT_MAP[activeCategory]?.icon || ''} ${activeCategory}`;
+      document.getElementById('headerCount').textContent = scoped.length;
+
+      document.getElementById('kpiPendingVal').textContent = formatBRL(pendingSum);
+      document.getElementById('kpiPendingCount').textContent = `${pendingItems.length} ${pendingItems.length === 1 ? 'item' : 'itens'}`;
+
+      document.getElementById('kpiDoneVal').textContent = formatBRL(doneSum);
+      document.getElementById('kpiDoneCount').textContent = `${doneItems.length} ${doneItems.length === 1 ? 'item' : 'itens'}`;
+
+      document.getElementById('kpiTotalVal').textContent = formatBRL(totalSum);
+      document.getElementById('kpiPct').textContent = `${pct}%`;
+      document.getElementById('kpiBar').style.width = `${pct}%`;
     }
 
-    function statusBadge(it) {
-      if (it.status === "concluido") return `<span class="badge done">Concluído</span>`;
-      if (it.status === "execucao") return `<span class="badge exec">Em execução</span>`;
-      if (it.priority === "prioridade") return `<span class="badge prio">Prioridade</span>`;
-      return `<span class="badge sector">Pendente</span>`;
+    function renderStatusChips() {
+      const scoped = getScopedItems();
+      const defs = [
+        { key: 'todos', label: 'Todos', count: scoped.length },
+        { key: 'pendente', label: 'Pendente', count: scoped.filter(i => i.status === 'pendente').length },
+        { key: 'em_execucao', label: 'Em execução', count: scoped.filter(i => i.status === 'em_execucao').length },
+        { key: 'concluido', label: 'Concluído', count: scoped.filter(i => i.status === 'concluido').length }
+      ];
+
+      document.getElementById('statusChips').innerHTML = defs.map(d => {
+        const active = activeStatus === d.key;
+        const activeCls = d.key === 'concluido'
+          ? 'bg-emerald-500/20 text-emerald-200 border-emerald-500/40'
+          : 'bg-cyan-500/20 text-cyan-200 border-cyan-500/40';
+        return `
+          <button type="button" onclick="selectStatus('${d.key}')"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+              active ? activeCls : 'bg-[#181c22] text-slate-300 border-white/10 hover:bg-white/5 hover:text-white'
+            }">
+            <span>${d.label}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/15' : 'bg-white/5 text-slate-400'}">${d.count}</span>
+          </button>
+        `;
+      }).join('');
     }
 
-    function cardHTML(it, idx, total, scopeAttr) {
-      const v = calcValores(it);
-      const cover = it.cover
-        ? `<img class="card-cover" src="${escapeAttr(it.cover)}" alt="" loading="lazy" onerror="this.style.display='none'" />`
-        : "";
-      const sectorBadge = it.category === "casa" && it.sector
-        ? `<span class="badge sector">${escapeHTML(it.sector)}</span>`
-        : "";
-      const prioBadge = it.priority === "prioridade" && it.status !== "concluido" && it.status !== "pendente"
-        ? `<span class="badge prio">Prioridade</span>`
-        : "";
-      const casaBreakdown = v.hasBreakdown
-        ? `<div class="meta-dates">Mat: ${fmtBRL(v.matDone)}/${fmtBRL(v.matTotal)} · Mão obra: ${fmtBRL(v.labor)} · Legado: ${fmtBRL(v.legacy)}</div>`
-        : "";
+    function renderCards() {
+      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const scoped = getScopedItems();
 
-      const scopeJS = scopeAttr === null ? "null" : `'${scopeAttr}'`;
-      const actionBtn = it.status === "concluido"
-        ? `<button class="btn btn-sm" onclick="setStatus('${it.id}', 'pendente')">Reabrir</button>`
-        : it.status === "execucao"
-          ? `<button class="btn btn-sm" onclick="setStatus('${it.id}', 'concluido')">Concluir</button>`
-          : `<button class="btn btn-sm" onclick="setStatus('${it.id}', 'execucao')">Iniciar</button>
-             <button class="btn btn-sm" onclick="setStatus('${it.id}', 'concluido')">Concluir</button>`;
+      const filtered = scoped
+        .filter(i => activeStatus === 'todos' || i.status === activeStatus)
+        .filter(i => {
+          if (!query) return true;
+          return i.title.toLowerCase().includes(query) || i.notes.toLowerCase().includes(query);
+        })
+        .sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0));
 
-      return `
-        <article class="card" data-id="${escapeAttr(it.id)}" data-scope="${scopeAttr ?? "all"}">
-          ${cover}
-          <div class="card-body">
-            <div class="card-top">
-              <div class="card-top-left">
-                <span class="drag-handle" title="Segure e arraste para reordenar" aria-label="Arrastar">⋮⋮</span>
-                <span class="badge">${CAT_LABELS[it.category]}</span>
-                ${sectorBadge}
-                ${prioBadge}
+      const grid = document.getElementById('cardsGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const cat = CAT_MAP[item.category] || { icon: '⭐', label: 'Pessoal' };
+        const st = STATUS_MAP[item.status] || STATUS_MAP.pendente;
+        const isDone = item.status === 'concluido';
+        const val = isDone
+          ? (item.realizedValue > 0 ? item.realizedValue : item.plannedValue)
+          : item.plannedValue;
+
+        return `
+          <article class="project-card card-surface rounded-2xl p-5 flex flex-col h-full"
+            data-id="${escapeHtml(item.id)}"
+            ondragover="onCardDragOver(event)"
+            ondragleave="onCardDragLeave(event)"
+            ondrop="onCardDrop(event)">
+
+            <!-- Topo: Alça de Arrastar (⠿) + Categoria + Status -->
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="drag-handle inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-400 hover:text-cyan-300 hover:bg-white/10 shrink-0 text-base leading-none"
+                  title="Arraste para reordenar"
+                  draggable="true"
+                  ondragstart="onHandleDragStart(event, '${escapeHtml(item.id)}')"
+                  ondragend="onHandleDragEnd(event)"
+                  onpointerdown="onHandlePointerDown(event, '${escapeHtml(item.id)}')">⠿</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-medium text-slate-200 truncate">
+                  <span>${cat.icon}</span>
+                  <span class="truncate">${escapeHtml(cat.label)}</span>
+                </span>
               </div>
-              ${statusBadge(it)}
-            </div>
-            <h3 class="card-title">${escapeHTML(it.title)}</h3>
-            <div class="bar"><i style="width:${v.pct}%"></i></div>
-            <div class="money-row">
-              <span>Prev: <strong>${fmtBRL(v.previsto)}</strong></span>
-              <span>Real: <strong>${fmtBRL(v.realizado)}</strong> (${v.pct}%)</span>
-            </div>
-            ${casaBreakdown}
-            <div class="meta-dates">
-              <span>Inclusão: ${fmtDate(it.createdAt)}</span>
-              ${it.completedAt ? `<span>Conclusão: ${fmtDate(it.completedAt)}</span>` : ""}
-            </div>
-            <div class="card-actions">
-              ${actionBtn}
-              <button class="btn btn-sm" onclick="openModal('${it.id}')">Editar</button>
-              ${it.link ? `<a class="btn btn-sm btn-ghost" href="${escapeAttr(it.link)}" target="_blank" rel="noopener">Link</a>` : ""}
-              <button class="btn btn-sm btn-danger" onclick="removeItem('${it.id}')">Excluir</button>
-              <span class="move-btns">
-                <button class="btn btn-sm btn-ghost" title="Subir" ${idx === 0 ? "disabled" : ""} onclick="moveCardByOffset('${it.id}', -1, ${scopeJS})">↑</button>
-                <button class="btn btn-sm btn-ghost" title="Descer" ${idx === total - 1 ? "disabled" : ""} onclick="moveCardByOffset('${it.id}', 1, ${scopeJS})">↓</button>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold border shrink-0 ${st.cls}">
+                <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>
+                ${st.label}
               </span>
             </div>
-          </div>
-        </article>
-      `;
+
+            <!-- Título -->
+            <h3 class="text-base font-semibold leading-snug mb-3 break-words ${isDone ? 'text-slate-400 line-through decoration-slate-500/70' : 'text-white'}">
+              ${escapeHtml(item.title)}
+            </h3>
+
+            <!-- Valor -->
+            <div class="mt-auto pt-3 border-t border-white/5 flex items-baseline justify-between gap-2 mb-4">
+              <span class="text-[11px] uppercase tracking-wider font-semibold text-slate-500">${isDone ? 'Realizado' : 'Planejado'}</span>
+              <span class="text-lg font-bold tracking-tight ${isDone ? 'text-emerald-400' : 'text-cyan-400'}">${formatBRL(val)}</span>
+            </div>
+
+            <!-- Rodapé: APENAS 2 botões (Detalhes e Concluído/Reabrir) -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="openDetailsModal('${escapeHtml(item.id)}')"
+                class="w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 hover:text-white transition">
+                Detalhes
+              </button>
+              <button type="button" onclick="toggleDone('${escapeHtml(item.id)}')"
+                class="w-full py-2.5 px-3 rounded-xl text-xs font-semibold border transition ${
+                  isDone
+                    ? 'bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-500/35 text-emerald-300'
+                    : 'bg-cyan-500/15 hover:bg-emerald-500/20 border-cyan-500/30 hover:border-emerald-500/40 text-cyan-200 hover:text-emerald-200'
+                }">
+                ${isDone ? 'Reabrir' : 'Concluído'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    let dragState = null;
-
-    function attachDragHandlers() {
-      document.querySelectorAll(".drag-handle").forEach((handle) => {
-        handle.addEventListener("pointerdown", (e) => {
-          const card = handle.closest(".card");
-          if (!card) return;
-          e.preventDefault();
-          ensureManualSort();
-
-          dragState = {
-            draggedId: card.dataset.id,
-            scope: card.dataset.scope,
-            sourceCard: card,
-            overCard: null
-          };
-
-          card.classList.add("dragging");
-          handle.setPointerCapture?.(e.pointerId);
-        });
-
-        handle.addEventListener("pointermove", (e) => {
-          if (!dragState) return;
-          const el = document.elementFromPoint(e.clientX, e.clientY);
-          const targetCard = el ? el.closest(".card") : null;
-
-          if (dragState.overCard && dragState.overCard !== targetCard) {
-            dragState.overCard.classList.remove("drag-over");
-            dragState.overCard = null;
-          }
-
-          if (
-            targetCard &&
-            targetCard !== dragState.sourceCard &&
-            targetCard.dataset.scope === dragState.scope
-          ) {
-            targetCard.classList.add("drag-over");
-            dragState.overCard = targetCard;
-          }
-        });
-
-        const finishDrag = () => {
-          if (!dragState) return;
-          const { draggedId, scope, sourceCard, overCard } = dragState;
-          sourceCard.classList.remove("dragging");
-          if (overCard) overCard.classList.remove("drag-over");
-          dragState = null;
-
-          if (overCard) {
-            const scopeStatus = scope === "all" ? null : scope;
-            const visible = filteredItems().filter((i) =>
-              scopeStatus === null ? true : (scopeStatus === "concluido" ? i.status === "concluido" : i.status !== "concluido")
-            );
-            reorderVisibleList(visible, draggedId, overCard.dataset.id);
-          }
-        };
-
-        handle.addEventListener("pointerup", finishDrag);
-        handle.addEventListener("pointercancel", finishDrag);
-      });
-    }
-
-    function render() {
+    function renderAll() {
+      renderSidebar();
       renderKPIs();
+      renderStatusChips();
+      renderCards();
+      updateBackupAge();
+    }
 
-      document.querySelectorAll("#tabBar .chip[data-tab], #dockNav button[data-tab]").forEach((el) => {
-        el.classList.toggle("active", el.dataset.tab === ui.tab);
-      });
-      document.querySelectorAll("#catChips .chip").forEach((el) => {
-        el.classList.toggle("active", el.dataset.cat === ui.cat);
-      });
-      document.querySelectorAll("#statusBar .chip").forEach((el) => {
-        el.classList.toggle("active", el.dataset.status === ui.statusFilter);
-      });
+    // =========================================================
+    // 6. REORDENAÇÃO MANUAL (SOMENTE PELA ALÇA ⠿)
+    // =========================================================
+    function reorderItems(sourceId, targetId) {
+      if (!sourceId || !targetId || sourceId === targetId) return;
+      const fromIdx = items.findIndex(i => i.id === sourceId);
+      const toIdx = items.findIndex(i => i.id === targetId);
+      if (fromIdx === -1 || toIdx === -1) return;
 
-      const showSectors = ui.tab === "casa" || ui.cat === "casa";
-      document.getElementById("sectorBar").style.display = showSectors ? "flex" : "none";
-      document.querySelectorAll("#sectorBar .chip").forEach((el) => {
-        el.classList.toggle("active", el.dataset.sector === ui.sector);
-      });
+      const [moved] = items.splice(fromIdx, 1);
+      items.splice(toIdx, 0, moved);
+      items.forEach((it, idx) => { it.order = idx; });
 
-      document.getElementById("sortSelect").value = ui.sort;
+      saveData();
+      renderCards();
+      showToast('Ordem atualizada.', 'info');
+    }
 
-      const list = filteredItems();
-      const container = document.getElementById("viewContainer");
-
-      if (ui.tab === "grade") {
-        const cats = Object.keys(CAT_LABELS);
-        const rows = cats.map((c) => {
-          const items = state.items.filter((i) => i.category === c && (ui.statusFilter === "todos" || i.status === ui.statusFilter));
-          const prev = items.reduce((s, i) => s + calcValores(i).previsto, 0);
-          const real = items.reduce((s, i) => s + calcValores(i).realizado, 0);
-          const diff = real - prev;
-          return `
-            <tr>
-              <td>${CAT_LABELS[c]}</td>
-              <td>${items.length}</td>
-              <td>${fmtBRL(prev)}</td>
-              <td>${fmtBRL(real)}</td>
-              <td style="color:${diff > 0 ? "var(--warn)" : "var(--accent)"}">${fmtBRL(diff)}</td>
-            </tr>
-          `;
-        }).join("");
-
-        const suffix = ui.statusFilter === "todos" ? "" : ` (${STATUS_LABELS[ui.statusFilter]})`;
-        container.innerHTML = `
-          <div class="section-box">
-            <div class="section-head"><h2>Comparativo por Categoria${suffix}</h2></div>
-            <table>
-              <thead>
-                <tr><th>Categoria</th><th>Itens</th><th>Previsto</th><th>Realizado</th><th>Diferença</th></tr>
-              </thead>
-              <tbody>${rows}</tbody>
-            </table>
-          </div>
-        `;
-      } else if (ui.statusFilter !== "todos") {
-        const heading = STATUS_LABELS[ui.statusFilter];
-        container.innerHTML = `
-          <section class="section-box">
-            <div class="section-head"><h2>${heading} (${list.length})</h2></div>
-            <div class="cards">${list.map((it, i) => cardHTML(it, i, list.length, ui.statusFilter)).join("") || `<p style="color:var(--muted)">Nenhum projeto com esse filtro.</p>`}</div>
-          </section>
-        `;
-      } else if (ui.tab === "painel") {
-        const pending = list.filter((i) => i.status !== "concluido");
-        const done = list.filter((i) => i.status === "concluido");
-        container.innerHTML = `
-          <div class="split">
-            <section class="section-box">
-              <div class="section-head"><h2>Pendentes &amp; Em execução (${pending.length})</h2></div>
-              <div class="cards">${pending.map((it, i) => cardHTML(it, i, pending.length, "pendente")).join("") || `<p style="color:var(--muted)">Nenhum projeto ativo.</p>`}</div>
-            </section>
-            <section class="section-box">
-              <div class="section-head"><h2>Concluídos (${done.length})</h2></div>
-              <div class="cards">${done.map((it, i) => cardHTML(it, i, done.length, "concluido")).join("") || `<p style="color:var(--muted)">Nenhum projeto concluído.</p>`}</div>
-            </section>
-          </div>
-        `;
-      } else {
-        const title = ui.tab === "prioridades" ? "Prioridades" : "Casa";
-        container.innerHTML = `
-          <section class="section-box">
-            <div class="section-head"><h2>${title} (${list.length})</h2></div>
-            <div class="cards">${list.map((it, i) => cardHTML(it, i, list.length, null)).join("") || `<p style="color:var(--muted)">Nada encontrado.</p>`}</div>
-          </section>
-        `;
+    // Desktop HTML5 Drag & Drop (iniciado exclusivamente na alça ⠿)
+    function onHandleDragStart(e, id) {
+      draggedId = id;
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', id);
       }
-
-      attachDragHandlers();
-
-      document.getElementById("metaStatus").textContent =
-        `Atualizado em ${fmtDate(state.updatedAt)} · ${state.items.length} planos`;
-
-      const dot = document.getElementById("backupDot");
-      const txt = document.getElementById("backupText");
-      dot.classList.toggle("warn", state.dirtyBackup);
-      txt.textContent = state.lastExportAt
-        ? `Último JSON: ${fmtDate(state.lastExportAt)}${state.dirtyBackup ? " (alterações pendentes)" : " (sincronizado)"}`
-        : "JSON: sem exportação registrada";
+      const card = e.target.closest('.project-card');
+      if (card) card.classList.add('is-dragging');
     }
 
-    function setStatus(id, nextStatus) {
-      const it = state.items.find((x) => x.id === id);
-      if (!it) return;
-      const prevReal = calcValores(it).realizado;
-      const status = normalizeStatus(nextStatus);
-
-      if (status === "concluido") {
-        it.status = "concluido";
-        it.completedAt = it.completedAt || new Date().toISOString();
-        if (!calcValores(it).hasBreakdown && num(it.realizadoManual) === 0 && num(it.previsto) > 0) {
-          it.realizadoManual = num(it.previsto);
-        }
-        const nowReal = calcValores(it).realizado;
-        it.history.push({ at: new Date().toISOString(), msg: `Concluído (${fmtBRL(prevReal)} → ${fmtBRL(nowReal)})` });
-      } else {
-        it.status = status;
-        it.completedAt = null;
-        it.history.push({ at: new Date().toISOString(), msg: `Status: ${STATUS_LABELS[status]}` });
-      }
-      persist(true);
+    function onHandleDragEnd(e) {
+      draggedId = null;
+      document.querySelectorAll('.is-dragging, .is-drop-target').forEach(el => {
+        el.classList.remove('is-dragging', 'is-drop-target');
+      });
     }
 
-    function removeItem(id) {
-      const idx = state.items.findIndex((x) => x.id === id);
-      if (idx === -1) return;
-      const [removed] = state.items.splice(idx, 1);
-      ui.lastDeleted = { item: removed, index: idx };
-      persist(true);
-      showToast(`"${removed.title}" removido`);
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      document.getElementById("toastMsg").textContent = msg;
-      el.classList.add("show");
-      clearTimeout(ui.toastTimer);
-      ui.toastTimer = setTimeout(() => el.classList.remove("show"), 6000);
-    }
-
-    document.getElementById("btnUndo").addEventListener("click", () => {
-      if (!ui.lastDeleted) return;
-      state.items.splice(ui.lastDeleted.index, 0, ui.lastDeleted.item);
-      ui.lastDeleted = null;
-      document.getElementById("toast").classList.remove("show");
-      persist(true);
-    });
-
-    // Modal
-    const modal = document.getElementById("modal");
-    function openModal(id = null) {
-      const it = id ? state.items.find((x) => x.id === id) : null;
-      document.getElementById("modalTitle").textContent = it ? "Editar Projeto" : "Novo Projeto";
-      document.getElementById("fId").value = it ? it.id : "";
-      document.getElementById("fTitle").value = it ? it.title : "";
-      document.getElementById("fCategory").value = it ? it.category : "casa";
-      document.getElementById("fSector").value = it ? (it.sector || "") : (ui.sector !== "todos" ? ui.sector : "");
-      document.getElementById("fPrevisto").value = it ? it.previsto : 0;
-      document.getElementById("fRealizado").value = it ? calcValores(it).realizado : 0;
-      document.getElementById("fPriority").value = it ? it.priority : "normal";
-      document.getElementById("fStatus").value = it ? it.status : "pendente";
-      document.getElementById("fCover").value = it ? it.cover : "";
-      document.getElementById("fLink").value = it ? it.link : "";
-      document.getElementById("fNotes").value = it ? it.notes : "";
-      document.getElementById("fLabor").value = it ? it.labor : 0;
-      document.getElementById("fLegacy").value = it ? it.legacy : 0;
-
-      renderMaterials(it ? it.materials : []);
-      updateCoverPreview();
-      toggleCasaFields();
-
-      document.getElementById("auditLogBox").innerHTML = it && it.history?.length
-        ? "<strong>Histórico:</strong> " + it.history.slice(-4).map((h) => `${fmtDate(h.at)} — ${escapeHTML(h.msg)}`).join(" | ")
-        : "";
-
-      modal.showModal();
-    }
-
-    function toggleCasaFields() {
-      const isCasa = document.getElementById("fCategory").value === "casa";
-      document.getElementById("casaFields").style.display = isCasa ? "grid" : "none";
-      document.getElementById("sectorFieldWrap").style.display = isCasa ? "grid" : "none";
-    }
-
-    function updateCoverPreview() {
-      const url = document.getElementById("fCover").value.trim();
-      const img = document.getElementById("coverPreview");
-      if (!url) { img.style.display = "none"; return; }
-      img.src = url;
-      img.style.display = "block";
-    }
-
-    function renderMaterials(mats) {
-      const box = document.getElementById("materialsList");
-      box.innerHTML = "";
-      (mats || []).forEach((m) => addMaterialRow(m));
-    }
-
-    function addMaterialRow(m = { name: "", value: 0, done: false }) {
-      const box = document.getElementById("materialsList");
-      const row = document.createElement("div");
-      row.className = "mat-row";
-      row.innerHTML = `
-        <input type="checkbox" class="m-done" ${m.done ? "checked" : ""} />
-        <input class="input m-name" placeholder="Material" value="${escapeAttr(m.name)}" />
-        <input class="input m-val" type="number" step="0.01" min="0" value="${num(m.value)}" />
-        <button type="button" class="btn btn-sm btn-danger">×</button>
-      `;
-      row.querySelector("button").addEventListener("click", () => row.remove());
-      box.appendChild(row);
-    }
-
-    document.getElementById("btnAddMat").addEventListener("click", () => addMaterialRow());
-    document.getElementById("fCategory").addEventListener("change", toggleCasaFields);
-    document.getElementById("fCover").addEventListener("input", updateCoverPreview);
-    document.getElementById("btnNew").addEventListener("click", () => openModal());
-    document.getElementById("dockNew").addEventListener("click", () => openModal());
-    document.getElementById("btnCloseModal").addEventListener("click", () => modal.close());
-    document.getElementById("btnCancelModal").addEventListener("click", () => modal.close());
-
-    document.getElementById("projectForm").addEventListener("submit", (e) => {
+    function onCardDragOver(e) {
+      if (!draggedId) return;
       e.preventDefault();
-      const id = document.getElementById("fId").value;
-      const existing = id ? state.items.find((x) => x.id === id) : null;
-      const materials = [...document.querySelectorAll("#materialsList .mat-row")].map((r) => ({
-        name: r.querySelector(".m-name").value.trim(),
-        value: num(r.querySelector(".m-val").value),
-        done: r.querySelector(".m-done").checked
-      })).filter((m) => m.name || m.value > 0);
+      const card = e.currentTarget;
+      if (card.dataset.id !== draggedId) {
+        card.classList.add('is-drop-target');
+      }
+    }
 
-      const status = normalizeStatus(document.getElementById("fStatus").value);
-      const category = document.getElementById("fCategory").value;
-      const sector = category === "casa" ? document.getElementById("fSector").value : "";
-      const minOrder = state.items.length ? Math.min(...state.items.map((x) => x.order ?? 0)) : 0;
+    function onCardDragLeave(e) {
+      e.currentTarget.classList.remove('is-drop-target');
+    }
 
-      const item = {
-        id: existing ? existing.id : uid(),
-        order: existing ? (existing.order ?? 0) : minOrder - 1,
-        title: document.getElementById("fTitle").value.trim(),
-        category,
-        sector,
-        priority: document.getElementById("fPriority").value,
-        status,
-        previsto: num(document.getElementById("fPrevisto").value),
-        realizadoManual: num(document.getElementById("fRealizado").value),
-        labor: num(document.getElementById("fLabor").value),
-        legacy: num(document.getElementById("fLegacy").value),
-        materials,
-        cover: document.getElementById("fCover").value.trim(),
-        link: document.getElementById("fLink").value.trim(),
-        notes: document.getElementById("fNotes").value.trim(),
-        createdAt: existing ? existing.createdAt : new Date().toISOString(),
-        completedAt: status === "concluido" ? (existing?.completedAt || new Date().toISOString()) : null,
-        history: existing ? [...existing.history] : []
+    function onCardDrop(e) {
+      e.preventDefault();
+      const card = e.currentTarget;
+      card.classList.remove('is-drop-target');
+      const targetId = card.dataset.id;
+      const sourceId = draggedId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : null);
+      draggedId = null;
+      reorderItems(sourceId, targetId);
+    }
+
+    // Mobile / Touch Pointer Events (ATIVADO SOMENTE NA ALÇA ⠿)
+    function onHandlePointerDown(e, id) {
+      if (e.pointerType === 'mouse') return; // No mouse usa HTML5 DnD acima
+      pointerDragId = id;
+      pointerTargetId = null;
+
+      const card = e.target.closest('.project-card');
+      if (card) card.classList.add('is-dragging');
+
+      const onMove = (ev) => {
+        if (!pointerDragId) return;
+        const el = document.elementFromPoint(ev.clientX, ev.clientY);
+        const target = el ? el.closest('.project-card') : null;
+
+        document.querySelectorAll('.is-drop-target').forEach(c => c.classList.remove('is-drop-target'));
+        if (target && target.dataset.id !== pointerDragId) {
+          pointerTargetId = target.dataset.id;
+          target.classList.add('is-drop-target');
+        } else {
+          pointerTargetId = null;
+        }
       };
 
-      item.history.push({
-        at: new Date().toISOString(),
-        msg: existing ? `Editado (prev ${fmtBRL(item.previsto)})` : "Criado"
-      });
+      const onUp = () => {
+        document.removeEventListener('pointermove', onMove);
+        document.removeEventListener('pointerup', onUp);
+        document.removeEventListener('pointercancel', onUp);
 
-      if (existing) {
-        state.items = state.items.map((x) => (x.id === id ? item : x));
-      } else {
-        state.items.unshift(item);
-        normalizeOrders();
-      }
-      modal.close();
-      persist(true);
-    });
+        document.querySelectorAll('.is-dragging, .is-drop-target').forEach(c => {
+          c.classList.remove('is-dragging', 'is-drop-target');
+        });
 
-    // Export / Import JSON
-    function exportJSON() {
-      state.lastExportAt = new Date().toISOString();
-      state.dirtyBackup = false;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `plano-projetos-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-      render();
+        const src = pointerDragId;
+        const tgt = pointerTargetId;
+        pointerDragId = null;
+        pointerTargetId = null;
+
+        if (src && tgt && src !== tgt) {
+          reorderItems(src, tgt);
+        }
+      };
+
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+      document.addEventListener('pointercancel', onUp);
     }
 
-    function importJSON(file) {
+    // =========================================================
+    // 7. AÇÕES DOS PROJETOS (CONCLUIR, DETALHES, CRIAR, EDITAR, EXCLUIR)
+    // =========================================================
+    function toggleDone(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+
+      if (item.status === 'concluido') {
+        item.status = 'pendente';
+        item.completedAt = null;
+        showToast('Projeto reaberto.', 'info');
+      } else {
+        item.status = 'concluido';
+        if (item.realizedValue === 0 && item.plannedValue > 0) {
+          item.realizedValue = item.plannedValue;
+        }
+        item.completedAt = new Date().toISOString();
+        showToast('Projeto marcado como concluído!', 'success');
+      }
+
+      saveData();
+      renderAll();
+
+      if (detailOpenId === id) {
+        openDetailsModal(id);
+      }
+    }
+
+    function openDetailsModal(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      detailOpenId = id;
+
+      const cat = CAT_MAP[item.category] || { icon: '⭐', label: 'Pessoal' };
+      const st = STATUS_MAP[item.status] || STATUS_MAP.pendente;
+      const isDone = item.status === 'concluido';
+
+      document.getElementById('detailBadges').innerHTML = `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-slate-200">${cat.icon} ${escapeHtml(cat.label)}</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${st.cls}">
+          <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>${st.label}
+        </span>
+      `;
+
+      document.getElementById('detailTitle').textContent = item.title;
+      document.getElementById('detailPlanned').textContent = formatBRL(item.plannedValue);
+      document.getElementById('detailRealized').textContent = formatBRL(item.realizedValue);
+      document.getElementById('detailCreatedAt').textContent = formatDate(item.createdAt);
+      document.getElementById('detailCompletedAt').textContent = item.completedAt ? formatDate(item.completedAt) : 'Em aberto';
+      document.getElementById('detailNotes').textContent = item.notes.trim() || 'Sem notas registradas.';
+
+      document.getElementById('btnDetailEdit').onclick = () => {
+        closeDetailsModal();
+        openFormModal(item.id);
+      };
+      document.getElementById('btnDetailDelete').onclick = () => deleteItem(item.id);
+
+      const toggleBtn = document.getElementById('btnDetailToggle');
+      toggleBtn.textContent = isDone ? 'Reabrir' : 'Concluir';
+      toggleBtn.onclick = () => toggleDone(item.id);
+
+      const modal = document.getElementById('detailsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailsModal() {
+      const modal = document.getElementById('detailsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      detailOpenId = null;
+    }
+
+    function deleteItem(id) {
+      const idx = items.findIndex(i => i.id === id);
+      if (idx === -1) return;
+
+      undoSnapshot = { item: items[idx], index: idx };
+      items.splice(idx, 1);
+      saveData();
+      closeDetailsModal();
+      renderAll();
+
+      showToast('Projeto excluído.', 'info', {
+        label: 'Desfazer',
+        onClick: () => {
+          if (!undoSnapshot) return;
+          items.splice(undoSnapshot.index, 0, undoSnapshot.item);
+          undoSnapshot = null;
+          reindexOrders();
+          saveData();
+          renderAll();
+          showToast('Exclusão desfeita!', 'success');
+        }
+      });
+    }
+
+    function fillCategorySelect() {
+      document.getElementById('fCategory').innerHTML = CATEGORIES
+        .map(c => `<option value="${escapeHtml(c.id)}">${c.icon} ${escapeHtml(c.label)}</option>`)
+        .join('');
+    }
+
+    function openFormModal(editId) {
+      fillCategorySelect();
+      document.getElementById('projectForm').reset();
+
+      if (editId) {
+        const item = items.find(i => i.id === editId);
+        if (!item) return;
+        document.getElementById('formTitle').textContent = 'Alterar Projeto';
+        document.getElementById('fId').value = item.id;
+        document.getElementById('fTitle').value = item.title;
+        document.getElementById('fCategory').value = item.category;
+        document.getElementById('fStatus').value = item.status;
+        document.getElementById('fPlanned').value = item.plannedValue || '';
+        document.getElementById('fRealized').value = item.realizedValue || '';
+        document.getElementById('fNotes').value = item.notes || '';
+      } else {
+        document.getElementById('formTitle').textContent = 'Novo Projeto';
+        document.getElementById('fId').value = '';
+        document.getElementById('fCategory').value = activeCategory !== 'Todos' ? activeCategory : 'Sala';
+        document.getElementById('fStatus').value = 'pendente';
+      }
+
+      const modal = document.getElementById('formModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFormModal() {
+      const modal = document.getElementById('formModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('fId').value;
+      const status = document.getElementById('fStatus').value;
+      const planned = Math.max(0, parseFloat(document.getElementById('fPlanned').value) || 0);
+      const realized = Math.max(0, parseFloat(document.getElementById('fRealized').value) || 0);
+
+      const data = {
+        title: document.getElementById('fTitle').value.trim(),
+        category: document.getElementById('fCategory').value,
+        status,
+        plannedValue: planned,
+        realizedValue: status === 'concluido' && realized === 0 ? planned : realized,
+        notes: document.getElementById('fNotes').value.trim()
+      };
+
+      if (id) {
+        const idx = items.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          const prev = items[idx];
+          items[idx] = {
+            ...prev,
+            ...data,
+            completedAt: status === 'concluido' ? (prev.completedAt || new Date().toISOString()) : null
+          };
+          showToast('Projeto atualizado!', 'success');
+        }
+      } else {
+        const minOrder = items.length > 0 ? Math.min(...items.map(i => Number(i.order) || 0)) : 0;
+        items.unshift({
+          id: 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          ...data,
+          createdAt: new Date().toISOString(),
+          completedAt: status === 'concluido' ? new Date().toISOString() : null,
+          order: minOrder - 1
+        });
+        reindexOrders();
+        showToast('Projeto criado!', 'success');
+      }
+
+      saveData();
+      closeFormModal();
+      renderAll();
+    }
+
+    // =========================================================
+    // 8. BACKUP JSON (EXPORTAR / IMPORTAR COM MIGRAÇÃO)
+    // =========================================================
+    function exportJSON() {
+      const payload = {
+        app: 'Plano & Projetos',
+        version: 3,
+        exportedAt: new Date().toISOString(),
+        items
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `plano-e-projetos-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+      localStorage.setItem(BACKUP_KEY, new Date().toISOString());
+      updateBackupAge();
+      showToast('Backup JSON exportado!', 'success');
+    }
+
+    function triggerImport() {
+      document.getElementById('importInput').click();
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files && event.target.files[0];
       if (!file) return;
+
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(String(reader.result || "{}"));
-          state = migrateAndValidate(parsed);
-          state.dirtyBackup = false;
-          persist(false);
-          showToast("Backup JSON importado com sucesso.");
-        } catch {
-          showToast("Arquivo JSON inválido.");
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
+          if (!list) {
+            showToast('JSON inválido.', 'error');
+            return;
+          }
+          items = list.map((it, idx) => normalizeItem(it, idx));
+          reindexOrders();
+          saveData();
+          renderAll();
+          showToast(`${items.length} projeto(s) importado(s)!`, 'success');
+        } catch (err) {
+          console.error(err);
+          showToast('Erro ao ler o arquivo JSON.', 'error');
+        } finally {
+          event.target.value = '';
         }
       };
       reader.readAsText(file);
     }
 
-    document.getElementById("btnExport").addEventListener("click", exportJSON);
-    document.getElementById("btnExportFoot").addEventListener("click", exportJSON);
-    document.getElementById("importFile").addEventListener("change", (e) => importJSON(e.target.files[0]));
-    document.getElementById("importFileFoot").addEventListener("change", (e) => importJSON(e.target.files[0]));
+    // =========================================================
+    // 9. TOASTS
+    // =========================================================
+    function showToast(msg, type, action) {
+      const area = document.getElementById('toastArea');
+      const div = document.createElement('div');
+      const border = type === 'success'
+        ? 'border-emerald-500/40'
+        : (type === 'error' ? 'border-rose-500/40' : 'border-cyan-500/40');
 
-    // Navegação e filtros
-    document.querySelectorAll("#tabBar .chip[data-tab], #dockNav button[data-tab]").forEach((el) => {
-      el.addEventListener("click", () => { ui.tab = el.dataset.tab; render(); });
-    });
-    document.querySelectorAll("#catChips .chip").forEach((el) => {
-      el.addEventListener("click", () => { ui.cat = el.dataset.cat; render(); });
-    });
-    document.querySelectorAll("#statusBar .chip").forEach((el) => {
-      el.addEventListener("click", () => { ui.statusFilter = el.dataset.status; render(); });
-    });
-    document.querySelectorAll("#sectorBar .chip").forEach((el) => {
-      el.addEventListener("click", () => { ui.sector = el.dataset.sector; render(); });
-    });
-    document.getElementById("searchInput").addEventListener("input", (e) => { ui.search = e.target.value; render(); });
-    document.getElementById("sortSelect").addEventListener("change", (e) => { ui.sort = e.target.value; render(); });
+      div.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#181c22]/95 border ${border} shadow-2xl text-sm text-white transition-opacity duration-200`;
 
-    function escapeHTML(s) {
-      return String(s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+      const span = document.createElement('span');
+      span.textContent = msg;
+      div.appendChild(span);
+
+      if (action && action.label) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = action.label;
+        btn.className = 'shrink-0 px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold';
+        btn.onclick = () => {
+          action.onClick();
+          div.remove();
+        };
+        div.appendChild(btn);
+      }
+
+      area.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        setTimeout(() => div.remove(), 220);
+      }, action ? 6000 : 3000);
     }
-    function escapeAttr(s) { return escapeHTML(s); }
 
-    render();
+    // Atalho ESC para fechar modais/drawer
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDetailsModal();
+        closeFormModal();
+        toggleSidebar(false);
+      }
+    });
+
+    // Inicialização
+    loadData();
+    renderAll();
   </script>
 </body>
 </html>
+```
