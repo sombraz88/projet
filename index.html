@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="esmeralda">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plano & Projetos</title>
   <style>
-    :root {
+    :root,
+    [data-theme="esmeralda"] {
       --bg: #071110;
       --surface: #0d1d1b;
       --surface-2: #122724;
@@ -16,6 +17,83 @@
       --accent-2: #2dd4bf;
       --amber: #f59e0b;
       --danger: #f87171;
+      --glow: rgba(45, 212, 191, 0.09);
+      --header-bg: rgba(7, 17, 16, 0.9);
+      --primary-text: #041510;
+      --badge-ok-bg: rgba(16, 185, 129, 0.14);
+      --badge-ok-text: #2dd4bf;
+    }
+
+    [data-theme="ciano"] {
+      --bg: #071017;
+      --surface: #0c1b26;
+      --surface-2: #122636;
+      --border: #1d3b52;
+      --text: #e6f0f7;
+      --muted: #8da6b8;
+      --accent: #0ea5e9;
+      --accent-2: #38bdf8;
+      --amber: #f59e0b;
+      --danger: #f87171;
+      --glow: rgba(56, 189, 248, 0.1);
+      --header-bg: rgba(7, 16, 23, 0.9);
+      --primary-text: #04121c;
+      --badge-ok-bg: rgba(14, 165, 233, 0.16);
+      --badge-ok-text: #7dd3fc;
+    }
+
+    [data-theme="ambar"] {
+      --bg: #120e08;
+      --surface: #1c160e;
+      --surface-2: #281f14;
+      --border: #3d2f1e;
+      --text: #f5efe6;
+      --muted: #b3a490;
+      --accent: #d97706;
+      --accent-2: #fbbf24;
+      --amber: #fb923c;
+      --danger: #f87171;
+      --glow: rgba(251, 191, 36, 0.09);
+      --header-bg: rgba(18, 14, 8, 0.92);
+      --primary-text: #1c1103;
+      --badge-ok-bg: rgba(217, 119, 6, 0.18);
+      --badge-ok-text: #fcd34d;
+    }
+
+    [data-theme="ametista"] {
+      --bg: #0e0a17;
+      --surface: #171126;
+      --surface-2: #221938;
+      --border: #342654;
+      --text: #efeaf7;
+      --muted: #a498bd;
+      --accent: #8b5cf6;
+      --accent-2: #c084fc;
+      --amber: #f59e0b;
+      --danger: #fb7185;
+      --glow: rgba(192, 132, 252, 0.1);
+      --header-bg: rgba(14, 10, 23, 0.92);
+      --primary-text: #140826;
+      --badge-ok-bg: rgba(139, 92, 246, 0.18);
+      --badge-ok-text: #d8b4fe;
+    }
+
+    [data-theme="claro"] {
+      --bg: #f1f5f4;
+      --surface: #ffffff;
+      --surface-2: #e6efec;
+      --border: #c8dad4;
+      --text: #10211d;
+      --muted: #526862;
+      --accent: #059669;
+      --accent-2: #0d9488;
+      --amber: #d97706;
+      --danger: #dc2626;
+      --glow: rgba(5, 150, 105, 0.08);
+      --header-bg: rgba(241, 245, 244, 0.92);
+      --primary-text: #ffffff;
+      --badge-ok-bg: rgba(5, 150, 105, 0.12);
+      --badge-ok-text: #047857;
     }
 
     * { box-sizing: border-box; }
@@ -23,7 +101,7 @@
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(900px 420px at 75% -10%, rgba(45, 212, 191, 0.08), transparent 60%),
+        radial-gradient(900px 420px at 75% -10%, var(--glow), transparent 60%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -47,18 +125,40 @@
       top: 0;
       z-index: 20;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 12px 14px;
-      background: rgba(7, 17, 16, 0.9);
+      background: var(--header-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
-    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .area-title-wrap { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-2); }
     .area-title-wrap strong { color: var(--text); font-size: 1.02rem; }
+
+    .theme-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 6px;
+    }
+    .theme-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .theme-dot:hover { transform: scale(1.08); }
+    .theme-dot.active { border-color: var(--text); box-shadow: 0 0 0 2px var(--surface); }
 
     .btn {
       border: 1px solid var(--border);
@@ -74,15 +174,15 @@
       gap: 6px;
       transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
     }
-    .btn:hover { border-color: rgba(45, 212, 191, 0.55); background: var(--surface-2); }
+    .btn:hover { border-color: var(--accent-2); background: var(--surface-2); }
     .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       border-color: transparent;
-      color: #041510;
+      color: var(--primary-text);
     }
-    .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .btn-primary:hover { filter: brightness(1.05); }
 
     .btn-danger {
       background: rgba(248, 113, 113, 0.14);
@@ -132,7 +232,7 @@
     }
     .cat-btn-left { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); }
     .cat-btn-left span { color: var(--text); }
-    .cat-btn:hover { background: rgba(18, 39, 36, 0.7); }
+    .cat-btn:hover { background: var(--surface-2); }
     .cat-btn.active {
       background: var(--surface-2);
       border-color: var(--accent);
@@ -151,7 +251,7 @@
     }
 
     .kpi-card {
-      background: linear-gradient(180deg, rgba(18, 39, 36, 0.72), var(--surface));
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
@@ -167,9 +267,9 @@
       font-weight: 700;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .dot-pend { background: var(--amber); box-shadow: 0 0 8px rgba(245, 158, 11, 0.5); }
-    .dot-real { background: var(--accent); box-shadow: 0 0 8px rgba(16, 185, 129, 0.55); }
-    .dot-tot  { background: var(--accent-2); box-shadow: 0 0 8px rgba(45, 212, 191, 0.55); }
+    .dot-pend { background: var(--amber); }
+    .dot-real { background: var(--accent); }
+    .dot-tot  { background: var(--accent-2); }
 
     .kpi-value { font-size: 1.72rem; font-weight: 800; margin: 7px 0 4px; font-variant-numeric: tabular-nums; }
     .kpi-sub { font-size: 0.82rem; color: var(--muted); }
@@ -209,9 +309,9 @@
       gap: 6px;
     }
     .filter-btn.active {
-      background: rgba(16, 185, 129, 0.16);
+      background: var(--badge-ok-bg);
       border-color: var(--accent);
-      color: var(--accent-2);
+      color: var(--badge-ok-text);
     }
 
     .search-wrap {
@@ -252,14 +352,14 @@
       gap: 8px;
       transition: border-color 0.15s ease;
     }
-    .card:hover { border-color: rgba(45, 212, 191, 0.35); }
+    .card:hover { border-color: var(--accent-2); }
     .card.drag-over { outline: 2px dashed var(--accent-2); }
 
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .card-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
     .badge-area { display: inline-flex; align-items: center; gap: 5px; }
-    .badge-status-ok { color: var(--accent-2); border-color: rgba(45, 212, 191, 0.35); background: rgba(16, 185, 129, 0.12); }
-    .badge-status-exec { color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); }
+    .badge-status-ok { color: var(--badge-ok-text); border-color: var(--accent); background: var(--badge-ok-bg); }
+    .badge-status-exec { color: var(--amber); border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); }
 
     .drag-handle {
       cursor: grab;
@@ -365,7 +465,7 @@
       .sidebar {
         display: none;
         position: fixed;
-        inset: 58px 0 0 0;
+        inset: 64px 0 0 0;
         z-index: 30;
         overflow-y: auto;
       }
@@ -386,10 +486,20 @@
       </div>
       <span class="badge" id="badge-area">0</span>
     </div>
-    <button type="button" class="btn btn-primary" id="btn-novo">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-      Novo Projeto
-    </button>
+
+    <div class="topbar-right">
+      <div class="theme-picker" id="theme-picker" title="Paleta de cores">
+        <button type="button" class="theme-dot" data-theme-btn="esmeralda" title="Esmeralda" style="background:linear-gradient(135deg,#10b981,#2dd4bf)"></button>
+        <button type="button" class="theme-dot" data-theme-btn="ciano" title="Grafite Ciano" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)"></button>
+        <button type="button" class="theme-dot" data-theme-btn="ambar" title="Âmbar Noturno" style="background:linear-gradient(135deg,#d97706,#fbbf24)"></button>
+        <button type="button" class="theme-dot" data-theme-btn="ametista" title="Ametista" style="background:linear-gradient(135deg,#8b5cf6,#c084fc)"></button>
+        <button type="button" class="theme-dot" data-theme-btn="claro" title="Claro Papel" style="background:linear-gradient(135deg,#f8fafc,#059669)"></button>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-novo">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Novo Projeto
+      </button>
+    </div>
   </header>
 
   <div class="layout">
@@ -529,23 +639,13 @@
   <script>
     const STORAGE_KEY = 'plano_projetos_v1';
     const BACKUP_KEY = 'plano_projetos_ultimo_backup';
+    const THEME_KEY = 'plano_projetos_tema';
+    const TEMAS_VALIDOS = ['esmeralda', 'ciano', 'ambar', 'ametista', 'claro'];
 
     const AREAS = [
-      'Todos',
-      'Sala',
-      'Quarto P',
-      'Quarto M',
-      'Corredor',
-      'Quintal',
-      'Cozinha',
-      'Escritório',
-      'Banheiro',
-      'Garagem',
-      'Frente da casa',
-      'Pets',
-      'Área gourmet',
-      'Jardim',
-      'Pessoal'
+      'Todos', 'Sala', 'Quarto P', 'Quarto M', 'Corredor', 'Quintal',
+      'Cozinha', 'Escritório', 'Banheiro', 'Garagem', 'Frente da casa',
+      'Pets', 'Área gourmet', 'Jardim', 'Pessoal'
     ];
 
     const ICONS = {
@@ -580,11 +680,22 @@
       areaAtual: 'Todos',
       statusFiltro: 'todos',
       busca: '',
+      tema: 'esmeralda',
       projetos: []
     };
 
     let materiaisTemp = [];
     let dragId = null;
+
+    function aplicarTema(tema) {
+      const escolhido = TEMAS_VALIDOS.includes(tema) ? tema : 'esmeralda';
+      estado.tema = escolhido;
+      document.documentElement.setAttribute('data-theme', escolhido);
+      localStorage.setItem(THEME_KEY, escolhido);
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.themeBtn === escolhido);
+      });
+    }
 
     function esc(str) {
       return String(str || '').replace(/[&<>"']/g, s => ({
@@ -630,6 +741,9 @@
 
       const backup = localStorage.getItem(BACKUP_KEY);
       if (backup) document.getElementById('ultimo-backup').textContent = backup;
+
+      const temaSalvo = localStorage.getItem(THEME_KEY);
+      aplicarTema(temaSalvo || 'esmeralda');
     }
 
     function salvarDados() {
@@ -937,6 +1051,10 @@
       renderKPIs();
       renderCards();
     }
+
+    document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+      btn.addEventListener('click', () => aplicarTema(btn.dataset.themeBtn));
+    });
 
     document.getElementById('btn-menu').addEventListener('click', () => {
       document.getElementById('sidebar').classList.toggle('open');
