@@ -14,6 +14,7 @@
       --muted: #8ea7a2;
       --accent: #10b981;
       --accent-2: #2dd4bf;
+      --amber: #f59e0b;
       --danger: #f87171;
     }
 
@@ -21,10 +22,25 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(900px 420px at 75% -10%, rgba(45, 212, 191, 0.08), transparent 60%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
+
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ico-sm { width: 14px; height: 14px; }
+    .ico-lg { width: 18px; height: 18px; }
 
     .topbar {
       position: sticky;
@@ -35,12 +51,15 @@
       justify-content: space-between;
       gap: 10px;
       padding: 12px 14px;
-      background: rgba(7, 17, 16, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(7, 17, 16, 0.9);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
 
     .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .area-title-wrap { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-2); }
+    .area-title-wrap strong { color: var(--text); font-size: 1.02rem; }
+
     .btn {
       border: 1px solid var(--border);
       background: var(--surface);
@@ -49,12 +68,22 @@
       border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
     }
+    .btn:hover { border-color: rgba(45, 212, 191, 0.55); background: var(--surface-2); }
+    .btn:active { transform: scale(0.98); }
+
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
       color: #041510;
     }
+    .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+
     .btn-danger {
       background: rgba(248, 113, 113, 0.14);
       border-color: rgba(248, 113, 113, 0.4);
@@ -66,13 +95,14 @@
       border: 1px solid var(--border);
       padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
     .layout {
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 248px 1fr;
       min-height: calc(100vh - 58px);
     }
 
@@ -81,7 +111,7 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       background: var(--surface);
     }
 
@@ -92,18 +122,24 @@
       border: 1px solid transparent;
       color: var(--text);
       padding: 9px 11px;
-      border-radius: 9px;
+      border-radius: 10px;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
+    .cat-btn-left { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); }
+    .cat-btn-left span { color: var(--text); }
+    .cat-btn:hover { background: rgba(18, 39, 36, 0.7); }
     .cat-btn.active {
       background: var(--surface-2);
       border-color: var(--accent);
       color: var(--accent-2);
     }
+    .cat-btn.active .cat-btn-left,
+    .cat-btn.active .cat-btn-left span { color: var(--accent-2); }
 
     .main { padding: 14px; max-width: 1080px; width: 100%; margin: 0 auto; }
 
@@ -115,18 +151,33 @@
     }
 
     .kpi-card {
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(18, 39, 36, 0.72), var(--surface));
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
     }
-    .kpi-label { font-size: 0.8rem; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
-    .kpi-value { font-size: 1.75rem; font-weight: 800; margin: 6px 0; }
+    .kpi-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.79rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-pend { background: var(--amber); box-shadow: 0 0 8px rgba(245, 158, 11, 0.5); }
+    .dot-real { background: var(--accent); box-shadow: 0 0 8px rgba(16, 185, 129, 0.55); }
+    .dot-tot  { background: var(--accent-2); box-shadow: 0 0 8px rgba(45, 212, 191, 0.55); }
+
+    .kpi-value { font-size: 1.72rem; font-weight: 800; margin: 7px 0 4px; font-variant-numeric: tabular-nums; }
     .kpi-sub { font-size: 0.82rem; color: var(--muted); }
 
     .progress-track {
       height: 8px;
-      background: var(--surface-2);
+      background: var(--bg);
+      border: 1px solid var(--border);
       border-radius: 999px;
       overflow: hidden;
       margin-top: 10px;
@@ -141,7 +192,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       align-items: center;
     }
 
@@ -163,13 +214,25 @@
       color: var(--accent-2);
     }
 
-    .search-box {
+    .search-wrap {
+      position: relative;
       flex: 1;
-      min-width: 190px;
+      min-width: 195px;
+      display: flex;
+      align-items: center;
+    }
+    .search-wrap .ico {
+      position: absolute;
+      left: 11px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-box {
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 9px 12px;
+      padding: 9px 12px 9px 34px;
       border-radius: 10px;
     }
 
@@ -187,13 +250,30 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      transition: border-color 0.15s ease;
     }
+    .card:hover { border-color: rgba(45, 212, 191, 0.35); }
     .card.drag-over { outline: 2px dashed var(--accent-2); }
 
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .drag-handle { cursor: grab; user-select: none; color: var(--muted); font-size: 1.15rem; padding: 2px 6px; touch-action: none; }
+    .card-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .badge-area { display: inline-flex; align-items: center; gap: 5px; }
+    .badge-status-ok { color: var(--accent-2); border-color: rgba(45, 212, 191, 0.35); background: rgba(16, 185, 129, 0.12); }
+    .badge-status-exec { color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.12); }
+
+    .drag-handle {
+      cursor: grab;
+      user-select: none;
+      color: var(--muted);
+      font-size: 1.15rem;
+      padding: 2px 6px;
+      border-radius: 7px;
+      touch-action: none;
+    }
+    .drag-handle:hover { background: var(--surface-2); color: var(--accent-2); }
+
     .card-title { margin: 0; font-size: 1.05rem; }
-    .card-valor { font-size: 1.2rem; font-weight: 800; color: var(--accent-2); }
+    .card-valor { font-size: 1.22rem; font-weight: 800; color: var(--accent-2); font-variant-numeric: tabular-nums; }
     .card-notes { margin: 0; font-size: 0.86rem; color: var(--muted); white-space: pre-line; }
 
     .mats-box {
@@ -204,8 +284,19 @@
       gap: 4px;
       font-size: 0.82rem;
     }
-    .mat-row { display: flex; justify-content: space-between; gap: 8px; }
+    .mat-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .mat-label { display: inline-flex; align-items: center; gap: 6px; }
     .mat-done { text-decoration: line-through; color: var(--muted); }
+
+    .link-out {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--accent-2);
+      font-size: 0.84rem;
+      text-decoration: none;
+    }
+    .link-out:hover { text-decoration: underline; }
 
     .dates-row {
       display: flex;
@@ -214,6 +305,7 @@
       font-size: 0.76rem;
       color: var(--muted);
     }
+    .date-item { display: inline-flex; align-items: center; gap: 4px; }
 
     .card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
     .card-actions .btn { flex: 1; text-align: center; }
@@ -255,11 +347,18 @@
 
     .item-builder {
       display: grid;
-      grid-template-columns: 1.4fr 0.7fr 0.8fr 1fr auto;
+      grid-template-columns: 1.3fr 0.65fr 0.75fr 0.95fr auto;
       gap: 6px;
     }
 
-    .backup-info { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+    .backup-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
 
     @media (max-width: 780px) {
       .layout { grid-template-columns: 1fr; }
@@ -278,11 +377,19 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <button type="button" class="btn" id="btn-menu">☰</button>
-      <strong id="titulo-area">Todos</strong>
+      <button type="button" class="btn" id="btn-menu" aria-label="Menu">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="area-title-wrap">
+        <span id="icone-area-topo"></span>
+        <strong id="titulo-area">Todos</strong>
+      </div>
       <span class="badge" id="badge-area">0</span>
     </div>
-    <button type="button" class="btn btn-primary" id="btn-novo">+ Novo Projeto</button>
+    <button type="button" class="btn btn-primary" id="btn-novo">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Novo Projeto
+    </button>
   </header>
 
   <div class="layout">
@@ -291,17 +398,17 @@
     <main class="main">
       <section class="kpis">
         <div class="kpi-card">
-          <div class="kpi-label">● Pendente</div>
+          <div class="kpi-label"><span class="dot dot-pend"></span> Pendente</div>
           <div class="kpi-value" id="kpi-pendente">R$ 0,00</div>
           <div class="kpi-sub" id="kpi-pendente-sub">0 itens • Planejado ainda não concluído</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">● Realizado</div>
+          <div class="kpi-label"><span class="dot dot-real"></span> Realizado</div>
           <div class="kpi-value" id="kpi-realizado">R$ 0,00</div>
           <div class="kpi-sub" id="kpi-realizado-sub">0 itens • Projetos finalizados / pagos</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">● Total Geral</div>
+          <div class="kpi-label"><span class="dot dot-tot"></span> Total Geral</div>
           <div class="kpi-value" id="kpi-total">R$ 0,00</div>
           <div class="kpi-sub" id="kpi-pct">0% concluído</div>
           <div class="progress-track"><div class="progress-fill" id="kpi-bar" style="width:0%"></div></div>
@@ -310,16 +417,37 @@
 
       <section class="toolbar">
         <button type="button" class="filter-btn active" data-status="todos">Todos <span class="badge" id="cnt-todos">0</span></button>
-        <button type="button" class="filter-btn" data-status="pendente">Pendente <span class="badge" id="cnt-pendente">0</span></button>
-        <button type="button" class="filter-btn" data-status="em_execucao">Em execução <span class="badge" id="cnt-execucao">0</span></button>
-        <button type="button" class="filter-btn" data-status="concluido">Concluído <span class="badge" id="cnt-concluido">0</span></button>
-        <input type="search" class="search-box" id="busca" placeholder="Buscar por título ou notas..." />
-        <button type="button" class="btn" id="btn-export">Backup</button>
-        <button type="button" class="btn" id="btn-import">Importar</button>
+        <button type="button" class="filter-btn" data-status="pendente">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>
+          Pendente <span class="badge" id="cnt-pendente">0</span>
+        </button>
+        <button type="button" class="filter-btn" data-status="em_execucao">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+          Em execução <span class="badge" id="cnt-execucao">0</span>
+        </button>
+        <button type="button" class="filter-btn" data-status="concluido">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          Concluído <span class="badge" id="cnt-concluido">0</span>
+        </button>
+
+        <div class="search-wrap">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" class="search-box" id="busca" placeholder="Buscar por título ou notas..." />
+        </div>
+
+        <button type="button" class="btn" id="btn-export">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Backup
+        </button>
+        <button type="button" class="btn" id="btn-import">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Importar
+        </button>
         <input type="file" id="input-import-file" accept="application/json" hidden />
       </section>
 
       <div class="backup-info">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
         Último backup JSON: <strong id="ultimo-backup">nunca exportado</strong>
       </div>
 
@@ -370,10 +498,14 @@
               <option value="un">un</option>
               <option value="cx">cx</option>
               <option value="m">m</option>
+              <option value="m²">m²</option>
+              <option value="m³">m³</option>
               <option value="saco">saco</option>
             </select>
             <input type="number" id="mat-valor" min="0" step="0.01" placeholder="R$ unit." />
-            <button type="button" class="btn" id="btn-add-mat">+</button>
+            <button type="button" class="btn" id="btn-add-mat" aria-label="Adicionar material">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
           </div>
           <ul id="lista-materiais-form" style="list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:5px;"></ul>
         </div>
@@ -416,6 +548,34 @@
       'Pessoal'
     ];
 
+    const ICONS = {
+      'Todos': '<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+      'Sala': '<svg class="ico" viewBox="0 0 24 24"><path d="M4 13v5h16v-5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z"/><path d="M6 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/><path d="M5 18v2M19 18v2"/></svg>',
+      'Quarto P': '<svg class="ico" viewBox="0 0 24 24"><path d="M3 19V7M21 19v-7a2 2 0 0 0-2-2H3"/><path d="M7 10V8a2 2 0 0 1 2-2h2v4"/><path d="M3 15h18"/></svg>',
+      'Quarto M': '<svg class="ico" viewBox="0 0 24 24"><path d="M3 19V6M21 19v-6a2 2 0 0 0-2-2H3"/><path d="M6 11V8a2 2 0 0 1 2-2h3v5"/><path d="M13 11V8a2 2 0 0 1 2-2h3v5"/><path d="M3 15h18"/></svg>',
+      'Corredor': '<svg class="ico" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="m15 7 5 5-5 5"/><path d="M4 5v14"/></svg>',
+      'Quintal': '<svg class="ico" viewBox="0 0 24 24"><path d="M3 18h18"/><path d="M7 18V9l5-4 5 4v9"/><path d="M12 18v-5"/></svg>',
+      'Cozinha': '<svg class="ico" viewBox="0 0 24 24"><path d="M6 3v8a3 3 0 0 0 3 3v7"/><path d="M9 3v8"/><path d="M18 3v18"/><path d="M18 3a3 3 0 0 0-3 3v5h3"/></svg>',
+      'Escritório': '<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M8 20h8M12 15v5"/></svg>',
+      'Banheiro': '<svg class="ico" viewBox="0 0 24 24"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 20v1M17 20v1"/></svg>',
+      'Garagem': '<svg class="ico" viewBox="0 0 24 24"><path d="M3 20V9l9-6 9 6v11"/><path d="M7 20v-7h10v7"/><path d="M7 16h10"/></svg>',
+      'Frente da casa': '<svg class="ico" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+      'Pets': '<svg class="ico" viewBox="0 0 24 24"><circle cx="7.5" cy="8.5" r="1.8"/><circle cx="16.5" cy="8.5" r="1.8"/><circle cx="5.5" cy="13.5" r="1.6"/><circle cx="18.5" cy="13.5" r="1.6"/><path d="M12 12.5c-2.8 0-4.5 2-4.5 4.2 0 1.4 1.1 2.3 2.4 2.3 1 0 1.5-.4 2.1-.4s1.1.4 2.1.4c1.3 0 2.4-.9 2.4-2.3 0-2.2-1.7-4.2-4.5-4.2z"/></svg>',
+      'Área gourmet': '<svg class="ico" viewBox="0 0 24 24"><path d="M5 11h14a7 7 0 0 1-14 0z"/><path d="M9 18l-2 3M15 18l2 3"/><path d="M9 5v2M12 4v3M15 5v2"/></svg>',
+      'Jardim': '<svg class="ico" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c-4 0-7-2.5-7-6 3.5 0 7 2.5 7 6z"/><path d="M12 14c4 0 7-2.5 7-6-3.5 0-7 2.5-7 6z"/></svg>',
+      'Pessoal': '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>'
+    };
+
+    const SVG_LINK = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>';
+    const SVG_CAL = '<svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+    const SVG_CHECK = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>';
+    const SVG_EDIT = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+    const SVG_TRASH = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+    const SVG_EYE = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const SVG_UNDO = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+    const SVG_BOX_OK = '<svg class="ico ico-sm" style="color:var(--accent-2)" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m9 12 2 2 4-4"/></svg>';
+    const SVG_BOX_EMPTY = '<svg class="ico ico-sm" style="color:var(--muted)" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/></svg>';
+
     let estado = {
       areaAtual: 'Todos',
       statusFiltro: 'todos',
@@ -425,6 +585,12 @@
 
     let materiaisTemp = [];
     let dragId = null;
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
 
     function uid() {
       return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -473,7 +639,7 @@
     function preencherSelectAreas() {
       const sel = document.getElementById('input-area');
       sel.innerHTML = AREAS.filter(a => a !== 'Todos')
-        .map(a => `<option value="${a}">${a}</option>`).join('');
+        .map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
     }
 
     function renderSidebar() {
@@ -483,8 +649,9 @@
           ? estado.projetos.length
           : estado.projetos.filter(p => p.area === area).length;
         const active = estado.areaAtual === area ? 'active' : '';
-        return `<button type="button" class="cat-btn ${active}" data-area="${area}">
-          <span>${area}</span><span class="badge">${qtd}</span>
+        return `<button type="button" class="cat-btn ${active}" data-area="${esc(area)}">
+          <span class="cat-btn-left">${ICONS[area] || ICONS['Pessoal']}<span>${esc(area)}</span></span>
+          <span class="badge">${qtd}</span>
         </button>`;
       }).join('');
 
@@ -535,6 +702,7 @@
       document.getElementById('cnt-execucao').textContent = base.filter(p => p.status === 'em_execucao').length;
       document.getElementById('cnt-concluido').textContent = base.filter(p => p.status === 'concluido').length;
       document.getElementById('titulo-area').textContent = estado.areaAtual;
+      document.getElementById('icone-area-topo').innerHTML = ICONS[estado.areaAtual] || ICONS['Pessoal'];
       document.getElementById('badge-area').textContent = base.length;
     }
 
@@ -559,51 +727,59 @@
           ? `<div class="mats-box">${mats.map(m => {
               const sub = (Number(m.qtd) || 0) * (Number(m.valorUnit) || 0);
               return `<div class="mat-row ${m.comprado ? 'mat-done' : ''}">
-                <span>${m.comprado ? '☑' : '☐'} ${m.nome} (${m.qtd} ${m.unidade})</span>
+                <span class="mat-label">${m.comprado ? SVG_BOX_OK : SVG_BOX_EMPTY} ${esc(m.nome)} (${esc(m.qtd)} ${esc(m.unidade)})</span>
                 <span>${formatBRL(sub)}</span>
               </div>`;
             }).join('')}</div>`
           : '';
 
         const linkHtml = p.link
-          ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2);font-size:0.84rem;">Link do produto ↗</a>`
+          ? `<a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer" class="link-out">Link do produto ${SVG_LINK}</a>`
           : '';
 
         const conclusaoHtml = p.dataConclusao
-          ? `<span style="color:var(--accent-2)">Concluído: ${formatDataBR(p.dataConclusao)}</span>`
+          ? `<span class="date-item" style="color:var(--accent-2)">${SVG_CHECK} Concluído: ${formatDataBR(p.dataConclusao)}</span>`
           : '';
 
+        const statusClass = p.status === 'concluido'
+          ? 'badge-status-ok'
+          : p.status === 'em_execucao' ? 'badge-status-exec' : '';
+        const statusLabel = p.status === 'concluido'
+          ? 'Concluído'
+          : p.status === 'em_execucao' ? 'Em execução' : 'Pendente';
+
         return `
-          <article class="card" data-id="${p.id}">
+          <article class="card" data-id="${esc(p.id)}">
             <div class="card-top">
               <div>
-                <span class="badge">${p.area || 'Pessoal'}</span>
-                <span class="badge">${p.status === 'concluido' ? 'Concluído' : p.status === 'em_execucao' ? 'Em execução' : 'Pendente'}</span>
-                <h3 class="card-title">${p.titulo}</h3>
+                <div class="card-badges">
+                  <span class="badge badge-area">${ICONS[p.area] || ICONS['Pessoal']} ${esc(p.area || 'Pessoal')}</span>
+                  <span class="badge ${statusClass}">${statusLabel}</span>
+                </div>
+                <h3 class="card-title">${esc(p.titulo)}</h3>
               </div>
               <span class="drag-handle" title="Segure para mover">⠿</span>
             </div>
             <div class="card-valor">${formatBRL(calcularTotalProjeto(p))}</div>
-            ${p.notas ? `<p class="card-notes">${p.notas}</p>` : ''}
+            ${p.notas ? `<p class="card-notes">${esc(p.notas)}</p>` : ''}
             ${matsHtml}
             ${linkHtml}
             <div class="dates-row">
-              <span>Incluído: ${formatDataBR(p.dataInclusao)}</span>
+              <span class="date-item">${SVG_CAL} Incluído: ${formatDataBR(p.dataInclusao)}</span>
               ${conclusaoHtml}
             </div>
             <div class="card-actions">
-              <button type="button" class="btn" data-detalhes="${p.id}">Detalhes</button>
-              <button type="button" class="btn btn-primary" data-concluir="${p.id}">
-                ${p.status === 'concluido' ? 'Reabrir' : 'Concluído'}
+              <button type="button" class="btn" data-detalhes="${esc(p.id)}">${SVG_EYE} Detalhes</button>
+              <button type="button" class="btn btn-primary" data-concluir="${esc(p.id)}">
+                ${p.status === 'concluido' ? `${SVG_UNDO} Reabrir` : `${SVG_CHECK} Concluído`}
               </button>
             </div>
           </article>
         `;
       }).join('');
 
-      // Drag apenas pela alça ⠿
       container.querySelectorAll('.drag-handle').forEach(handle => {
-        handle.addEventListener('pointerdown', (e) => {
+        handle.addEventListener('pointerdown', () => {
           const card = handle.closest('.card');
           if (!card) return;
           dragId = card.dataset.id;
@@ -668,9 +844,9 @@
         return `<li style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);padding:7px 10px;border-radius:8px;font-size:0.85rem;">
           <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;color:var(--text);">
             <input type="checkbox" ${m.comprado ? 'checked' : ''} data-check="${idx}" style="width:auto;" />
-            <span><strong>${m.nome}</strong> — ${m.qtd} ${m.unidade} × ${formatBRL(m.valorUnit)} = <strong>${formatBRL(sub)}</strong></span>
+            <span><strong>${esc(m.nome)}</strong> — ${esc(m.qtd)} ${esc(m.unidade)} × ${formatBRL(m.valorUnit)} = <strong>${formatBRL(sub)}</strong></span>
           </label>
-          <button type="button" data-del="${idx}" style="background:none;border:none;color:var(--danger);cursor:pointer;font-weight:bold;">✕</button>
+          <button type="button" data-del="${idx}" style="background:none;border:none;color:var(--danger);cursor:pointer;display:inline-flex;align-items:center;">${SVG_TRASH}</button>
         </li>`;
       }).join('');
 
@@ -710,26 +886,30 @@
       const mats = Array.isArray(p.materiais) ? p.materiais : [];
 
       box.innerHTML = `
-        <h3 style="margin-top:0">${p.titulo}</h3>
-        <p style="color:var(--muted);margin:4px 0;">Área: ${p.area} • Total: <strong style="color:var(--accent-2)">${formatBRL(calcularTotalProjeto(p))}</strong></p>
+        <h3 style="margin-top:0">${esc(p.titulo)}</h3>
+        <p style="color:var(--muted);margin:4px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          ${ICONS[p.area] || ICONS['Pessoal']} ${esc(p.area)} • Total: <strong style="color:var(--accent-2)">${formatBRL(calcularTotalProjeto(p))}</strong>
+        </p>
         <p style="font-size:0.84rem;color:var(--muted);">
           Incluído em: ${formatDataBR(p.dataInclusao)}
           ${p.dataConclusao ? ` • Concluído em: ${formatDataBR(p.dataConclusao)}` : ''}
         </p>
         ${p.maoObra ? `<p style="font-size:0.88rem;">Mão de obra / serviço: ${formatBRL(p.maoObra)}</p>` : ''}
-        ${p.link ? `<p><a href="${p.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-2)">Abrir link do produto ↗</a></p>` : ''}
-        ${p.notas ? `<p style="white-space:pre-line;background:var(--bg);padding:10px;border-radius:8px;">${p.notas}</p>` : ''}
+        ${p.link ? `<p><a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer" class="link-out">Abrir link do produto ${SVG_LINK}</a></p>` : ''}
+        ${p.notas ? `<p style="white-space:pre-line;background:var(--bg);padding:10px;border-radius:8px;">${esc(p.notas)}</p>` : ''}
         ${mats.length ? `<div class="mats-box" style="margin-bottom:12px;">${mats.map(m => `
           <div class="mat-row ${m.comprado ? 'mat-done' : ''}">
-            <span>${m.comprado ? '☑' : '☐'} ${m.nome} (${m.qtd} ${m.unidade})</span>
+            <span class="mat-label">${m.comprado ? SVG_BOX_OK : SVG_BOX_EMPTY} ${esc(m.nome)} (${esc(m.qtd)} ${esc(m.unidade)})</span>
             <span>${formatBRL((m.qtd || 0) * (m.valorUnit || 0))}</span>
           </div>
         `).join('')}</div>` : ''}
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
           <button type="button" class="btn" id="det-fechar">Fechar</button>
-          <button type="button" class="btn" id="det-alterar">Alterar</button>
-          <button type="button" class="btn btn-primary" id="det-concluir">${p.status === 'concluido' ? 'Reabrir' : 'Concluir'}</button>
-          <button type="button" class="btn btn-danger" id="det-excluir">Excluir</button>
+          <button type="button" class="btn" id="det-alterar">${SVG_EDIT} Alterar</button>
+          <button type="button" class="btn btn-primary" id="det-concluir">
+            ${p.status === 'concluido' ? `${SVG_UNDO} Reabrir` : `${SVG_CHECK} Concluir`}
+          </button>
+          <button type="button" class="btn btn-danger" id="det-excluir">${SVG_TRASH} Excluir</button>
         </div>
       `;
 
@@ -758,7 +938,6 @@
       renderCards();
     }
 
-    // Eventos
     document.getElementById('btn-menu').addEventListener('click', () => {
       document.getElementById('sidebar').classList.toggle('open');
     });
